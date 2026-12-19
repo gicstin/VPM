@@ -80,24 +80,24 @@ namespace VPM
                         return;
                     }
                     
-                    SetStatus("Checking for package updates...");
+                    SetStatus("正在检查资源包更新…");
                 
                 // Load package source (local links.txt or Hub resources)
                 var sourceLoaded = await _updateChecker.LoadPackageSourceAsync();
                 if (!sourceLoaded)
                 {
-                    SetStatus("Failed to load package source for update checking");
+                    SetStatus("加载更新来源失败");
                     return;
                 }
                 
                 // Show which source is being used
                 if (_updateChecker.IsUsingLocalLinks)
                 {
-                    SetStatus("Checking for updates using local links.txt...");
+                    SetStatus("正在通过本地 links.txt 检查更新…");
                 }
                 else
                 {
-                    SetStatus("Checking for updates using Hub resources...");
+                    SetStatus("正在通过 Hub 检查资源包更新…");
                 }
                 
                 // CRITICAL FIX: Use the UNFILTERED package metadata, not the filtered UI collection!
@@ -156,7 +156,7 @@ namespace VPM
                 
                 if (onDiskPackages.Count == 0)
                 {
-                    SetStatus("No packages to check for updates");
+                    SetStatus("没有需要检查更新的包");
                     return;
                 }
                 
@@ -180,12 +180,14 @@ namespace VPM
                     UpdateCheckUpdatesButton();
                 });
                 
-                    // Only show status if updates found - otherwise keep "Ready" status
+                    // Report when the background update check has completed.
                     if (_updateCount > 0)
                     {
-                        var sourceInfo = _updateChecker.IsUsingLocalLinks ? " (from links.txt)" : " (from Hub)";
-                        SetStatus($"Found {_updateCount} package update(s) available{sourceInfo}");
+                        var sourceInfo = _updateChecker.IsUsingLocalLinks ? "（来自 links.txt）" : "（来自 Hub）";
+                        SetStatus($"发现 {_updateCount} 个可更新的包{sourceInfo}");
                     }
+                    else if (StatusText?.Text?.StartsWith("正在通过") == true)
+                        SetStatus("就绪");
                 }
                 finally
                 {
@@ -195,7 +197,7 @@ namespace VPM
             }
             catch (Exception)
             {
-                SetStatus("Error checking for updates");
+                SetStatus("检查更新失败");
             }
         }
         
@@ -310,7 +312,7 @@ namespace VPM
             try
             {
                 // Button removed from menu - this method is kept for compatibility
-                SetStatus("Checking for updates...");
+                SetStatus("正在检查更新…");
                 await CheckForPackageUpdatesAsync();
                 
                 // If no updates found, return early
@@ -322,8 +324,8 @@ namespace VPM
                 // Otherwise, button shows results - open downloads window if updates available
                 if (_availableUpdatePackages == null || _availableUpdatePackages.Count == 0)
                 {
-                    CustomMessageBox.Show("No updates available.",
-                        "No Updates", MessageBoxButton.OK, MessageBoxImage.Information);
+                    CustomMessageBox.Show("没有可用更新。",
+                        "没有更新", MessageBoxButton.OK, MessageBoxImage.Information);
                     return;
                 }
                 
@@ -331,8 +333,8 @@ namespace VPM
                 if (string.IsNullOrEmpty(_selectedFolder))
                 {
                     CustomMessageBox.Show(
-                        "Please select a VAM root folder first.",
-                        "No Folder Selected",
+                        "请先选择 VaM 根目录。",
+                        "未选择目录",
                         MessageBoxButton.OK,
                         MessageBoxImage.Information);
                     return;
@@ -407,7 +409,7 @@ namespace VPM
             catch (Exception ex)
             {
                 CustomMessageBox.Show($"Error opening downloads window: {ex.Message}", 
-                    "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    "错误", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         

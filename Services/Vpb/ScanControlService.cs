@@ -36,6 +36,8 @@ namespace VPM.Services.Vpb
         {
             get
             {
+                // A separate repository must never trigger a bulk move into AddonPackages.
+                if (!string.IsNullOrEmpty(_settings.VarRepositoryFolder)) return false;
                 return ConfiguredMode switch
                 {
                     ScanControlMode.Whitelist => VpbPresence.IsPluginInstalled(_vamRoot),
@@ -327,8 +329,7 @@ namespace VPM.Services.Vpb
             return path.Replace('\\', '/');
         }
 
-        private static bool IsAllPackagesPath(string path) =>
-            !string.IsNullOrEmpty(path) && path.Replace('\\', '/').Contains("AllPackages/", StringComparison.OrdinalIgnoreCase);
+        private bool IsAllPackagesPath(string path) => VarRepository.Contains(VarRepository.Folder(_settings), path);
 
         private static bool IsAddonPath(string path) =>
             !string.IsNullOrEmpty(path) && path.Replace('\\', '/').Contains("AddonPackages/", StringComparison.OrdinalIgnoreCase);

@@ -273,7 +273,7 @@ namespace VPM.Models
 
         // Display properties
         public string FileSizeFormatted => FormatHelper.FormatFileSize(FileSize);
-        public string DateFormatted => ModifiedDate?.ToString("MMM dd, yyyy") ?? "Unknown";
+        public string DateFormatted => ModifiedDate?.ToString("yyyy-MM-dd") ?? "Unknown";
         public int DependencyCount => Dependencies?.Count ?? 0;
         
         public string SourceIcon => Source switch
@@ -583,7 +583,7 @@ namespace VPM.Models
         // Display properties
         public int DependencyCount => Dependencies?.Count ?? 0;
         public string FileSizeFormatted => FormatHelper.FormatFileSize(FileSize);
-        public string DateFormatted => ModifiedDate?.ToString("MMM dd, yyyy") ?? "Unknown";
+        public string DateFormatted => ModifiedDate?.ToString("yyyy-MM-dd") ?? "Unknown";
 
         protected virtual bool SetProperty<T>(ref T backingStore, T value, [CallerMemberName] string propertyName = "")
         {

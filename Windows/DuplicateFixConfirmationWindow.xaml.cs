@@ -74,13 +74,13 @@ namespace VPM
                 var info = group.Value;
 
                 message.AppendLine("================================================================================");
-                message.AppendLine($" PACKAGE #{packageNum}: {info.BaseName}");
+                message.AppendLine($" 包 #{packageNum} {info.BaseName}");
                 message.AppendLine("================================================================================");
                 message.AppendLine();
 
                 if (info.FilesToKeep.Count > 0)
                 {
-                    message.AppendLine("  [KEEP] FILES TO KEEP:");
+                    message.AppendLine("  [保留] 以下文件将保留");
                     message.AppendLine("  ------------------------------------------------------------------------------");
                     foreach (var file in info.FilesToKeep.OrderBy(f => f))
                         AppendFileDetails(message, file);
@@ -88,19 +88,19 @@ namespace VPM
 
                 if (info.FilesToMove.Count > 0)
                 {
-                    message.AppendLine("  -> FILES TO MOVE:");
+                    message.AppendLine("  [移动] 以下文件将移动");
                     message.AppendLine("  ------------------------------------------------------------------------------");
                     foreach (var kvp in info.FilesToMove.OrderBy(m => m.Key))
                     {
                         AppendFileDetails(message, kvp.Key);
-                        message.AppendLine($"      TO:   {kvp.Value}");
+                        message.AppendLine($"      目标   {kvp.Value}");
                         message.AppendLine();
                     }
                 }
 
                 if (info.FilesToDelete.Count > 0)
                 {
-                    message.AppendLine("  [DEL] FILES TO DELETE:");
+                    message.AppendLine("  [删除] 以下文件将删除");
                     message.AppendLine("  ------------------------------------------------------------------------------");
                     foreach (var file in info.FilesToDelete.OrderBy(f => f))
                         AppendFileDetails(message, file);
@@ -110,7 +110,7 @@ namespace VPM
             }
 
             message.AppendLine("================================================================================");
-            message.AppendLine($"TOTAL SPACE TO BE FREED: {FormatHelper.FormatFileSize(totalSpaceFreed)}");
+            message.AppendLine($"预计释放空间 {FormatHelper.FormatFileSize(totalSpaceFreed)}");
             message.AppendLine("================================================================================");
 
             ContentText.Text = message.ToString();
@@ -139,14 +139,14 @@ namespace VPM
         private static void AppendFileDetails(StringBuilder message, string filePath)
         {
             message.AppendLine($"    • {Path.GetFileName(filePath)}");
-            message.AppendLine($"      Path: {filePath}");
+            message.AppendLine($"      路径 {filePath}");
 
             try
             {
                 if (File.Exists(filePath))
                 {
                     var fileInfo = new FileInfo(filePath);
-                    message.AppendLine($"      Size: {FormatHelper.FormatFileSize(fileInfo.Length),10} | Modified: {fileInfo.LastWriteTime:yyyy-MM-dd HH:mm}");
+                    message.AppendLine($"      大小 {FormatHelper.FormatFileSize(fileInfo.Length),10} | 修改时间 {fileInfo.LastWriteTime:yyyy-MM-dd HH:mm}");
                 }
             }
             catch { }

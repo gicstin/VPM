@@ -46,7 +46,7 @@ namespace VPM.Services
         public HubResourceDetailCache()
         {
             var appDataPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-            var cacheDir = Path.Combine(appDataPath, "VPM", "Cache");
+            var cacheDir = Path.Combine(appDataPath, "VPM-zhCN", "Cache");
             _cacheFilePath = Path.Combine(cacheDir, "HubResourceDetails.cache");
 
             _cache = new Dictionary<string, (HubResourceDetail, DateTime)>(StringComparer.OrdinalIgnoreCase);

@@ -77,7 +77,7 @@ namespace VPM
                         overview.SetVpmStatus(vpmResult);
                         
                         // Only set VPB status if we actually checked it (folder selected)
-                        // If we didn't check (vpbTask was null), IsInstalled is false, so it shows "Not Installed"
+                        // If we didn't check (vpbTask was null), IsInstalled is false, so it shows "未安装"
                         // This is acceptable behavior
                         overview.SetVpbStatus(vpbResult);
                         
@@ -94,7 +94,7 @@ namespace VPM
                     {
                         CustomMessageBox.Show(
                             $"Failed to check for updates: {ex.Message}",
-                            "Error",
+                            "错误",
                             MessageBoxButton.OK,
                             MessageBoxImage.Error);
                     });

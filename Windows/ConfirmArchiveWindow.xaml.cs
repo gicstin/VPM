@@ -20,18 +20,18 @@ namespace VPM
             _selectedCount = selectedCount;
             _totalOldCount = totalOldCount;
             
-            var message = $"Archive {selectedCount} selected old version package(s)?\n\n" +
-                         $"These packages will be moved to:\n" +
+            var message = $"归档选中的 {selectedCount} 个旧版本包吗？\n\n" +
+                         $"这些包将移到以下目录\n" +
                          $"{destinationPath}\n\n" +
-                         $"Do you want to continue?";
+                         $"确定继续吗？";
             
             MessageTextBlock.Text = message;
             
             // Update Archive All button text
             if (totalOldCount > selectedCount)
             {
-                ArchiveAllButton.Content = $"Archive All Old ({totalOldCount})";
-                ArchiveAllButton.ToolTip = $"Archive all {totalOldCount} old version packages";
+                ArchiveAllButton.Content = $"归档全部旧版 ({totalOldCount})";
+                ArchiveAllButton.ToolTip = $"归档全部 {totalOldCount} 个旧版本包";
             }
             else
             {

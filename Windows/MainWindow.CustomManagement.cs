@@ -63,7 +63,7 @@ namespace VPM
 
             if (show)
             {
-                CustomAtomLoadingText.Text = "Scanning custom content...";
+                CustomAtomLoadingText.Text = "正在扫描自定义内容…";
                 CustomAtomLoadingProgress.IsIndeterminate = true;
                 CustomAtomLoadingCount.Text = "";
                 CustomAtomLoadingOverlay.Visibility = Visibility.Visible;
@@ -132,7 +132,7 @@ namespace VPM
                         }
                         
                         CustomAtomItems.ReplaceAll(items);
-                        SetStatus($"Loaded {items.Count} custom item(s) (presets, scenes & appearances)");
+                        SetStatus($"已加载 {items.Count} 项自定义内容（预设、场景和外观）");
                         
                         // Populate custom content filters if we're in Custom mode
                         if (_currentContentMode == "Custom")
@@ -307,7 +307,7 @@ namespace VPM
                     // Update the details area
                     UpdatePackageButtonBar();
 
-                    SetStatus($"Selected {selectedItems.Count} custom atom item(s)");
+                    SetStatus($"已选中 {selectedItems.Count} 项自定义内容");
                 });
             });
         }
@@ -533,7 +533,7 @@ namespace VPM
                 // Create category tabs for presets
                 CreatePresetCategoryTabs(selectedItems);
 
-                SetStatus($"Found {Dependencies.Count} unique dependencies from {selectedItems.Count} preset(s)");
+                SetStatus($"从 {selectedItems.Count} 个预设中找到 {Dependencies.Count} 个不同的依赖项");
             }
             catch (Exception ex)
             {

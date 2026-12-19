@@ -15,7 +15,7 @@ namespace VPM
             InitializeComponent();
             Loaded += (s, e) => DarkTitleBarHelper.Apply(this);
             
-            MessageTextBlock.Text = $"The following {oldPackages.Count} old version package(s) will be moved to:\n{destinationPath}\n\nDo you want to continue?";
+            MessageTextBlock.Text = $"以下 {oldPackages.Count} 个旧版本包将移至\n{destinationPath}\n\n确定继续吗？";
             
             // Create display items
             var displayItems = oldPackages.Select(p => new

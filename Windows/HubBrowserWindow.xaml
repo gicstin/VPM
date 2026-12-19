@@ -3,10 +3,11 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:app="clr-namespace:VPM"
     xmlns:local="clr-namespace:VPM.Windows"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
-    Title="VPM - Hub Browser"
+    Title="VPM - Hub 浏览器"
     Width="1400"
     Height="900"
     Background="#FF202020"
@@ -16,6 +17,10 @@
     mc:Ignorable="d">
 
     <Window.Resources>
+        <app:ChineseLabels x:Key="ChineseLabels" />
+        <DataTemplate x:Key="OptionText">
+            <TextBlock Text="{Binding Converter={StaticResource ChineseLabels}}" />
+        </DataTemplate>
         <BooleanToVisibilityConverter x:Key="BoolToVis" />
         <local:InverseBooleanToVisibilityConverter x:Key="InverseBoolToVis" />
         <local:ProgressToArcConverter x:Key="ProgressToArc" />
@@ -394,7 +399,7 @@
                 Click="ToggleOverviewPanel_Click"
                 Content="◀"
                 FontSize="10"
-                ToolTip="Hide overview panel">
+                ToolTip="隐藏概览面板">
                 <Button.Resources>
                     <Style TargetType="Border">
                         <Setter Property="CornerRadius" Value="0,4,4,0" />
@@ -420,26 +425,26 @@
                         <RadioButton
                             x:Name="TabOverview"
                             Click="OverviewTab_Click"
-                            Content="📄 Overview"
+                            Content="📄 概览"
                             GroupName="OverviewTabs"
                             IsChecked="True"
                             Style="{StaticResource DetailTabStyle}" />
                         <RadioButton
                             x:Name="TabUpdates"
                             Click="OverviewTab_Click"
-                            Content="🔄 Updates"
+                            Content="🔄 更新"
                             GroupName="OverviewTabs"
                             Style="{StaticResource DetailTabStyle}" />
                         <RadioButton
                             x:Name="TabReviews"
                             Click="OverviewTab_Click"
-                            Content="⭐ Reviews"
+                            Content="⭐ 评价"
                             GroupName="OverviewTabs"
                             Style="{StaticResource DetailTabStyle}" />
                         <RadioButton
                             x:Name="TabDiscussion"
                             Click="OverviewTab_Click"
-                            Content="💬 Discussion"
+                            Content="💬 讨论"
                             GroupName="OverviewTabs"
                             Style="{StaticResource DetailTabStyle}" />
                     </StackPanel>
@@ -458,7 +463,7 @@
                                 HorizontalAlignment="Center"
                                 FontSize="14"
                                 Foreground="{StaticResource DarkText}"
-                                Text="Loading..." />
+                                Text="正在加载…" />
                             <ProgressBar
                                 Width="200"
                                 Height="4"
@@ -491,7 +496,7 @@
                                 HorizontalAlignment="Center"
                                 FontSize="14"
                                 Foreground="{StaticResource DarkTextSecondary}"
-                                Text="Select a resource to view its overview"
+                                Text="选择资源查看概览"
                                 TextAlignment="Center"
                                 TextWrapping="Wrap" />
                         </StackPanel>
@@ -517,7 +522,7 @@
                                 HorizontalAlignment="Center"
                                 FontSize="14"
                                 Foreground="{StaticResource DarkText}"
-                                Text="Unable to load content"
+                                Text="无法加载内容"
                                 TextAlignment="Center"
                                 TextWrapping="Wrap" />
                             <Button
@@ -525,7 +530,7 @@
                                 Margin="0,16,0,0"
                                 Padding="16,8"
                                 Click="OpenInBrowser_Click"
-                                Content="🔗 Open in Browser" />
+                                Content="🔗 在浏览器中打开" />
                         </StackPanel>
                     </Border>
                 </Grid>
@@ -600,25 +605,25 @@
                         <RadioButton
                             x:Name="TabWorkBrowse"
                             Click="WorkViewTab_Click"
-                            Content="Browse"
+                            Content="浏览"
                             GroupName="HubWorkView"
                             IsChecked="True"
                             Style="{StaticResource HubSegmentRadioStyle}"
-                            ToolTip="Browse Hub resources (Ctrl+1)" />
+                            ToolTip="浏览 Hub 资源 (Ctrl+1)" />
                         <RadioButton
                             x:Name="TabWorkUpdates"
                             Click="WorkViewTab_Click"
-                            Content="Updates"
+                            Content="更新"
                             GroupName="HubWorkView"
                             Style="{StaticResource HubSegmentRadioStyle}"
-                            ToolTip="Packages in your library with newer Hub versions (Ctrl+2)" />
+                            ToolTip="仓库中有新版的包 (Ctrl+2)" />
                         <RadioButton
                             x:Name="TabWorkMissing"
                             Click="WorkViewTab_Click"
-                            Content="Missing"
+                            Content="缺失"
                             GroupName="HubWorkView"
                             Style="{StaticResource HubSegmentRadioStyle}"
-                            ToolTip="Dependencies referenced by your library that are not on disk (Ctrl+3)" />
+                            ToolTip="本地缺失的依赖项 (Ctrl+3)" />
                     </StackPanel>
 
                     <Grid
@@ -646,7 +651,7 @@
                             FontSize="13"
                             Foreground="{StaticResource DarkTextSecondary}"
                             IsHitTestVisible="False"
-                            Text="Search titles, creators, tags..."
+                            Text="搜索标题、作者、标签…"
                             Visibility="Visible" />
                         <Button
                             x:Name="ClearSearchButton"
@@ -661,7 +666,7 @@
                             Content="✕"
                             FontSize="12"
                             Foreground="{StaticResource DarkTextSecondary}"
-                            ToolTip="Clear search"
+                            ToolTip="清除搜索"
                             Visibility="{Binding ClearSearchVisibility}">
                             <Button.Style>
                                 <Style TargetType="Button">
@@ -742,7 +747,7 @@
                                 </Style>
                             </Button.Style>
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="⬇ Downloads: " />
+                                <TextBlock Text="⬇ 下载 " />
                                 <TextBlock
                                     x:Name="DownloadQueueCountText"
                                     FontWeight="Bold"
@@ -759,10 +764,10 @@
                         Padding="12,0"
                         Command="{Binding RefreshCommand}"
                         FontSize="14"
-                        ToolTip="Refresh">
+                        ToolTip="刷新">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock x:Name="RefreshButtonIcon" Margin="0,0,6,0" Text="🔄" />
-                            <TextBlock x:Name="RefreshButtonLabel" Text="Refresh" />
+                            <TextBlock x:Name="RefreshButtonLabel" Text="刷新" />
                         </StackPanel>
                     </Button>
 
@@ -776,7 +781,7 @@
                             Margin="0,0,4,0"
                             Padding="12,0"
                             Command="{Binding PrevPageCommand}"
-                            Content="◀ Prev" />
+                            Content="◀ 上一页" />
                         <StackPanel
                             Margin="4,0"
                             VerticalAlignment="Center"
@@ -786,7 +791,7 @@
                                 Margin="0,0,4,0"
                                 VerticalAlignment="Center"
                                 Foreground="{StaticResource DarkText}"
-                                Text="Page" />
+                                Text="页" />
                             <TextBox
                                 x:Name="PageNumberBox"
                                 Width="40"
@@ -803,7 +808,7 @@
                                 Margin="4,0"
                                 VerticalAlignment="Center"
                                 Foreground="{StaticResource DarkText}"
-                                Text="of" />
+                                Text="/" />
                             <TextBlock
                                 x:Name="TotalPagesText"
                                 VerticalAlignment="Center"
@@ -815,7 +820,7 @@
                             Margin="4,0,0,0"
                             Padding="12,0"
                             Command="{Binding NextPageCommand}"
-                            Content="Next ▶" />
+                            Content="下一页 ▶" />
                         <TextBlock
                             x:Name="TotalCountText"
                             Margin="12,0,0,0"
@@ -841,10 +846,11 @@
                             Margin="0,0,4,0"
                             VerticalAlignment="Center"
                             Foreground="{StaticResource DarkText}"
-                            Text="Scope:" />
+                            Text="范围" />
                         <ComboBox
                             x:Name="HostedOptionFilter"
                             MinWidth="160"
+                            ItemTemplate="{StaticResource OptionText}"
                             ItemsSource="{Binding ScopeOptions}"
                             SelectedItem="{Binding Scope, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                             ToolTip="{Binding SelectedItem, RelativeSource={RelativeSource Self}}" />
@@ -859,10 +865,11 @@
                             Margin="0,0,4,0"
                             VerticalAlignment="Center"
                             Foreground="{StaticResource DarkText}"
-                            Text="Category:" />
+                            Text="分类" />
                         <ComboBox
                             x:Name="CategoryFilter"
                             Width="110"
+                            ItemTemplate="{StaticResource OptionText}"
                             ItemsSource="{Binding Categories}"
                             SelectedItem="{Binding Category, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                     </StackPanel>
@@ -876,7 +883,7 @@
                             Margin="0,0,4,0"
                             VerticalAlignment="Center"
                             Foreground="{StaticResource DarkText}"
-                            Text="Creator:" />
+                            Text="作者" />
                         <ComboBox
                             x:Name="CreatorFilter"
                             Width="160"
@@ -896,10 +903,11 @@
                             Margin="0,0,4,0"
                             VerticalAlignment="Center"
                             Foreground="{StaticResource DarkText}"
-                            Text="Type:" />
+                            Text="类型" />
                         <ComboBox
                             x:Name="PayTypeFilter"
                             Width="75"
+                            ItemTemplate="{StaticResource OptionText}"
                             ItemsSource="{Binding PayTypeOptions}"
                             SelectedItem="{Binding PayType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                     </StackPanel>
@@ -913,10 +921,11 @@
                             Margin="0,0,4,0"
                             VerticalAlignment="Center"
                             Foreground="{StaticResource DarkText}"
-                            Text="Sort:" />
+                            Text="排序" />
                         <ComboBox
                             x:Name="SortFilter"
                             Width="140"
+                            ItemTemplate="{StaticResource OptionText}"
                             ItemsSource="{Binding SortOptions}"
                             SelectedItem="{Binding Sort, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                     </StackPanel>
@@ -930,10 +939,11 @@
                             Margin="0,0,4,0"
                             VerticalAlignment="Center"
                             Foreground="{StaticResource DarkText}"
-                            Text="Then:" />
+                            Text="次序" />
                         <ComboBox
                             x:Name="SortSecondaryFilter"
                             Width="110"
+                            ItemTemplate="{StaticResource OptionText}"
                             ItemsSource="{Binding SortSecondaryOptions}"
                             SelectedItem="{Binding SortSecondary, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                     </StackPanel>
@@ -947,7 +957,7 @@
                             Margin="0,0,4,0"
                             VerticalAlignment="Center"
                             Foreground="{StaticResource DarkText}"
-                            Text="Tags:" />
+                            Text="标签" />
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="110" />
@@ -980,7 +990,7 @@
                                 </ToggleButton.Template>
                                 <TextBlock
                                     x:Name="TagsDisplayText"
-                                    Text="All"
+                                    Text="全部"
                                     TextTrimming="CharacterEllipsis" />
                             </ToggleButton>
 
@@ -1080,7 +1090,7 @@
                         x:Name="OnlyDownloadableCheck"
                         Margin="0,0,12,0"
                         VerticalAlignment="Center"
-                        Content="Only Downloadable"
+                        Content="仅可下载"
                         Foreground="{StaticResource DarkText}"
                         IsChecked="False"
                         IsEnabled="False"
@@ -1096,35 +1106,35 @@
                             VerticalAlignment="Center"
                             FontSize="12"
                             Foreground="{StaticResource DarkTextSecondary}"
-                            Text="Library:" />
+                            Text="仓库" />
                         <RadioButton
                             x:Name="FilterLibAll"
                             Click="LibraryFilter_Click"
-                            Content="All"
+                            Content="全部"
                             GroupName="HubLibraryFilter"
                             IsChecked="True"
                             Style="{StaticResource HubSegmentRadioStyle}" />
                         <RadioButton
                             x:Name="FilterLibNotInLibrary"
                             Click="LibraryFilter_Click"
-                            Content="Not in library"
+                            Content="仓库中没有"
                             GroupName="HubLibraryFilter"
                             Style="{StaticResource HubSegmentRadioStyle}"
-                            ToolTip="Hide resources already on disk" />
+                            ToolTip="隐藏本地已有的资源" />
                         <RadioButton
                             x:Name="FilterLibUpdates"
                             Click="LibraryFilter_Click"
-                            Content="Updates"
+                            Content="更新"
                             GroupName="HubLibraryFilter"
                             Style="{StaticResource HubSegmentRadioStyle}"
-                            ToolTip="Only resources on this page with a newer Hub version" />
+                            ToolTip="仅显示本页有新版的资源" />
                         <RadioButton
                             x:Name="FilterLibMissing"
                             Click="LibraryFilter_Click"
-                            Content="Missing deps"
+                            Content="缺失依赖"
                             GroupName="HubLibraryFilter"
                             Style="{StaticResource HubSegmentRadioStyle}"
-                            ToolTip="Only resources on this page with missing dependencies" />
+                            ToolTip="仅显示本页缺少依赖的资源" />
                     </StackPanel>
                 </WrapPanel>
 
@@ -1151,7 +1161,7 @@
                             Margin="0,0,8,0"
                             VerticalAlignment="Center"
                             Foreground="{StaticResource DarkTextSecondary}"
-                            Text="Active:" />
+                            Text="当前筛选" />
 
                         <ItemsControl x:Name="ActiveFiltersItems" Grid.Column="1">
                             <ItemsControl.ItemsPanel>
@@ -1183,7 +1193,7 @@
                             Margin="8,0,0,0"
                             Padding="12,4"
                             Click="ClearAllFilters_Click"
-                            Content="Clear all" />
+                            Content="全部清除" />
                     </Grid>
                 </Border>
 
@@ -1210,7 +1220,7 @@
                                     HorizontalAlignment="Center"
                                     FontSize="16"
                                     Foreground="{StaticResource DarkText}"
-                                    Text="Loading..." />
+                                    Text="正在加载…" />
                                 <ProgressBar
                                     Width="200"
                                     Height="20"
@@ -1239,20 +1249,20 @@
                                     HorizontalAlignment="Center"
                                     FontSize="16"
                                     Foreground="{StaticResource DarkText}"
-                                    Text="No results found"
+                                    Text="未找到结果"
                                     TextAlignment="Center" />
                                 <TextBlock
                                     Margin="0,6,0,0"
                                     HorizontalAlignment="Center"
                                     FontSize="12"
                                     Foreground="{StaticResource DarkTextSecondary}"
-                                    Text="Try adjusting filters or clearing search."
+                                    Text="请调整筛选条件或清空搜索。"
                                     TextAlignment="Center" />
                                 <Button
                                     Margin="0,14,0,0"
                                     Padding="16,0"
                                     Command="{Binding ClearAllFiltersCommand}"
-                                    Content="Clear All Filters" />
+                                    Content="清除全部筛选" />
                             </StackPanel>
                         </Border>
 
@@ -1276,7 +1286,7 @@
                                     HorizontalAlignment="Center"
                                     FontSize="16"
                                     Foreground="{StaticResource DarkText}"
-                                    Text="Could not load results"
+                                    Text="无法加载结果"
                                     TextAlignment="Center" />
                                 <TextBlock
                                     x:Name="ErrorResultsText"
@@ -1295,12 +1305,12 @@
                                     <Button
                                         Padding="16,8"
                                         Command="{Binding SearchCommand}"
-                                        Content="Retry" />
+                                        Content="重试" />
                                     <Button
                                         Margin="10,0,0,0"
                                         Padding="16,8"
                                         Command="{Binding ClearAllFiltersCommand}"
-                                        Content="Clear Filters" />
+                                        Content="清除筛选" />
                                 </StackPanel>
                             </StackPanel>
                         </Border>
@@ -1409,7 +1419,7 @@
                                                     HorizontalAlignment="Center"
                                                     VerticalAlignment="Center"
                                                     Foreground="#909090"
-                                                    Text="No preview">
+                                                    Text="暂无预览">
                                                     <TextBlock.Style>
                                                         <Style TargetType="TextBlock">
                                                             <Setter Property="Visibility" Value="Collapsed" />
@@ -1441,7 +1451,7 @@
                                                         <TextBlock
                                                             FontSize="10"
                                                             Foreground="White"
-                                                            Text="✓ In Library" />
+                                                            Text="✓ 已入库" />
                                                     </Border>
                                                     <Border
                                                         Margin="4,0,0,0"
@@ -1452,7 +1462,7 @@
                                                         <TextBlock
                                                             FontSize="10"
                                                             Foreground="White"
-                                                            Text="⬆ Update" />
+                                                            Text="⬆ 更新" />
                                                     </Border>
                                                 </StackPanel>
 
@@ -1492,12 +1502,12 @@
                                                         Padding="4,2"
                                                         Background="#795548"
                                                         CornerRadius="2"
-                                                        ToolTip="Requires external download"
+                                                        ToolTip="需要外部下载"
                                                         Visibility="{Binding IsExternallyHosted, Converter={StaticResource BoolToVis}}">
                                                         <TextBlock
                                                             FontSize="10"
                                                             Foreground="White"
-                                                            Text="🔗 External" />
+                                                            Text="🔗 外部链接" />
                                                     </Border>
                                                 </StackPanel>
 
@@ -1524,7 +1534,7 @@
                                                             FontSize="14"
                                                             FontWeight="SemiBold"
                                                             Foreground="#E0E0E0"
-                                                            ToolTip="Download or update package and dependencies"
+                                                            ToolTip="下载或更新资源包及其依赖"
                                                             Visibility="{Binding ShowsCardDownloadAll, Converter={StaticResource BoolToVis}}">
                                                             <Button.Template>
                                                                 <ControlTemplate TargetType="Button">
@@ -1636,7 +1646,7 @@
                                                         Padding="3,0"
                                                         Background="#607D8B"
                                                         CornerRadius="3"
-                                                        ToolTip="Open in system browser">
+                                                        ToolTip="在系统浏览器中打开">
                                                         <Border.Style>
                                                             <Style TargetType="Border">
                                                                 <Setter Property="Visibility" Value="Visible" />
@@ -1713,7 +1723,7 @@
                                                         Margin="0,0,10,0"
                                                         FontSize="11"
                                                         Foreground="{StaticResource DarkTextSecondary}"
-                                                        ToolTip="Download count">
+                                                        ToolTip="下载次数">
                                                         <Run Text="⬇" />
                                                         <Run Text="{Binding DownloadCount, Mode=OneWay}" />
                                                     </TextBlock>
@@ -1724,7 +1734,7 @@
                                                         Margin="0,0,10,0"
                                                         FontSize="11"
                                                         Foreground="{StaticResource DarkTextSecondary}"
-                                                        ToolTip="Rating (number of ratings)">
+                                                        ToolTip="评分（评分人数）">
                                                         <Run Text="⭐" />
                                                         <Run Text="{Binding RatingDisplay, Mode=OneWay}" />
                                                     </TextBlock>
@@ -1809,14 +1819,14 @@
                                     HorizontalAlignment="Center"
                                     FontSize="14"
                                     Foreground="{StaticResource DarkText}"
-                                    Text="No results match this library filter."
+                                    Text="没有资源符合当前仓库筛选条件。"
                                     TextAlignment="Center"
                                     TextWrapping="Wrap" />
                                 <Button
                                     Margin="0,14,0,0"
                                     Padding="16,0"
                                     Click="ShowAllLibraryFilter_Click"
-                                    Content="Show all on this page" />
+                                    Content="显示本页全部资源" />
                             </StackPanel>
                         </Border>
                             </Grid>
@@ -1846,32 +1856,32 @@
                                             VerticalAlignment="Center"
                                             FontSize="12"
                                             Foreground="{StaticResource DarkTextSecondary}"
-                                            Text="Checking for updates…" />
+                                            Text="正在检查更新…" />
                                     </StackPanel>
                                     <TextBlock
                                         VerticalAlignment="Center"
                                         FontSize="13"
                                         FontWeight="SemiBold"
                                         Foreground="{StaticResource DarkText}"
-                                        Text="Library updates" />
+                                        Text="仓库更新" />
                                     <Button
                                         x:Name="UpdatesDownloadSelectedButton"
                                         Margin="12,0,0,0"
                                         Padding="12,4"
                                         Click="DownloadSelectedUpdates_Click"
-                                        Content="Update selected" />
+                                        Content="更新所选项" />
                                     <Button
                                         x:Name="UpdatesDownloadAllButton"
                                         Margin="6,0,0,0"
                                         Padding="12,4"
                                         Click="DownloadAllUpdates_Click"
-                                        Content="Update all" />
+                                        Content="全部更新" />
                                     <Button
                                         x:Name="UpdatesRefreshButton"
                                         Margin="6,0,0,0"
                                         Padding="12,4"
                                         Click="RefreshUpdates_Click"
-                                        Content="Refresh" />
+                                        Content="刷新" />
                                 </DockPanel>
                                 <DataGrid
                                     x:Name="UpdatesWorkGrid"
@@ -1904,19 +1914,19 @@
                                         <DataGridTextColumn
                                             Width="*"
                                             Binding="{Binding Filename}"
-                                            Header="Package" />
+                                            Header="资源包" />
                                         <DataGridTextColumn
                                             Width="110"
                                             Binding="{Binding VersionChange}"
-                                            Header="Local → Hub" />
+                                            Header="本地 → Hub" />
                                         <DataGridTextColumn
                                             Width="90"
                                             Binding="{Binding FileSizeFormatted}"
-                                            Header="Size" />
+                                            Header="大小" />
                                         <DataGridTextColumn
                                             Width="160"
                                             Binding="{Binding Status}"
-                                            Header="Status" />
+                                            Header="状态" />
                                         <DataGridTemplateColumn Width="110" Header="">
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
@@ -1942,7 +1952,7 @@
                                         VerticalAlignment="Center"
                                         FontSize="14"
                                         Foreground="{StaticResource DarkText}"
-                                        Text="All packages are up to date."
+                                        Text="所有包均为最新版本。"
                                         TextAlignment="Center" />
                                 </Border>
                                 <Grid
@@ -1959,7 +1969,7 @@
                                             HorizontalAlignment="Center"
                                             FontSize="16"
                                             Foreground="{StaticResource DarkText}"
-                                            Text="Checking for updates…" />
+                                            Text="正在检查更新…" />
                                         <ProgressBar
                                             Width="200"
                                             Height="20"
@@ -1994,42 +2004,42 @@
                                             VerticalAlignment="Center"
                                             FontSize="12"
                                             Foreground="{StaticResource DarkTextSecondary}"
-                                            Text="Scanning for missing dependencies…" />
+                                            Text="正在查找缺失依赖…" />
                                     </StackPanel>
                                     <TextBlock
                                         VerticalAlignment="Center"
                                         FontSize="13"
                                         FontWeight="SemiBold"
                                         Foreground="{StaticResource DarkText}"
-                                        Text="Missing dependencies" />
+                                        Text="缺失的依赖" />
                                     <Button
                                         x:Name="MissingDownloadSelectedButton"
                                         Margin="12,0,0,0"
                                         Padding="12,4"
                                         Click="DownloadSelectedMissing_Click"
-                                        Content="Download selected" />
+                                        Content="下载所选项" />
                                     <Button
                                         x:Name="MissingDownloadAllButton"
                                         Margin="6,0,0,0"
                                         Padding="12,4"
                                         Click="DownloadAllMissing_Click"
-                                        Content="Download all on Hub" />
+                                        Content="下载 Hub 上的全部依赖" />
                                     <Button
                                         Margin="6,0,0,0"
                                         Padding="12,4"
                                         Click="MissingDepsSaveListButton_Click"
-                                        Content="Save list" />
+                                        Content="保存列表" />
                                     <Button
                                         Margin="6,0,0,0"
                                         Padding="12,4"
                                         Click="MissingDepsCopyListButton_Click"
-                                        Content="Copy list" />
+                                        Content="复制列表" />
                                     <Button
                                         x:Name="MissingRefreshButton"
                                         Margin="6,0,0,0"
                                         Padding="12,4"
                                         Click="RefreshMissing_Click"
-                                        Content="Refresh" />
+                                        Content="刷新" />
                                 </DockPanel>
                                 <DataGrid
                                     x:Name="MissingWorkGrid"
@@ -2062,15 +2072,15 @@
                                         <DataGridTextColumn
                                             Width="*"
                                             Binding="{Binding Filename}"
-                                            Header="Package" />
+                                            Header="资源包" />
                                         <DataGridTextColumn
                                             Width="90"
                                             Binding="{Binding FileSizeFormatted}"
-                                            Header="Size" />
+                                            Header="大小" />
                                         <DataGridTextColumn
                                             Width="140"
                                             Binding="{Binding Status}"
-                                            Header="Status" />
+                                            Header="状态" />
                                         <DataGridTemplateColumn Width="120" Header="">
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
@@ -2096,7 +2106,7 @@
                                         VerticalAlignment="Center"
                                         FontSize="14"
                                         Foreground="{StaticResource DarkText}"
-                                        Text="No missing dependencies."
+                                        Text="没有缺失的依赖。"
                                         TextAlignment="Center"
                                         TextWrapping="Wrap" />
                                 </Border>
@@ -2114,7 +2124,7 @@
                                             HorizontalAlignment="Center"
                                             FontSize="16"
                                             Foreground="{StaticResource DarkText}"
-                                            Text="Scanning for missing dependencies…" />
+                                            Text="正在查找缺失依赖…" />
                                         <ProgressBar
                                             Width="200"
                                             Height="20"
@@ -2163,16 +2173,16 @@
                                             FontSize="13"
                                             FontWeight="SemiBold"
                                             Foreground="{StaticResource DarkText}"
-                                            Text="📥 Download Queue" />
+                                            Text="📥 下载队列" />
                                         <Button
                                             x:Name="OpenDownloadingButton"
                                             Grid.Column="1"
                                             Margin="0,0,8,0"
                                             Padding="6,2"
                                             Click="OpenDownloading_Click"
-                                            Content="📂 View Details"
+                                            Content="📂 查看详情"
                                             FontSize="10"
-                                            ToolTip="Open detail panels for downloading resources"
+                                            ToolTip="打开下载资源的详情面板"
                                             Visibility="Collapsed">
                                             <Button.Style>
                                                 <Style TargetType="Button">
@@ -2263,7 +2273,7 @@
                                                             FontSize="14"
                                                             FontWeight="Bold"
                                                             Tag="{Binding}"
-                                                            ToolTip="Cancel Download"
+                                                            ToolTip="取消下载"
                                                             Visibility="{Binding CanCancel, Converter={StaticResource BoolToVis}}">
                                                             <Button.Style>
                                                                 <Style TargetType="Button">
@@ -2345,7 +2355,7 @@
                                         Padding="10,4"
                                         HorizontalAlignment="Right"
                                         Click="CancelAllDownloads_Click"
-                                        Content="Cancel All"
+                                        Content="全部取消"
                                         FontSize="11">
                                         <Button.Style>
                                             <Style TargetType="Button">
@@ -2402,7 +2412,7 @@
                     Click="TogglePanel_Click"
                     Content="▶"
                     FontSize="10"
-                    ToolTip="Hide details panel">
+                    ToolTip="隐藏详情面板">
                     <Button.Resources>
                         <Style TargetType="Border">
                             <Setter Property="CornerRadius" Value="4,0,0,4" />
@@ -2457,7 +2467,7 @@
                                         Click="OpenResourceLandingInBrowser_Click"
                                         Cursor="Hand"
                                         FontSize="12"
-                                        ToolTip="Open in system browser"
+                                        ToolTip="在系统浏览器中打开"
                                         Visibility="Collapsed">
                                         <Button.Style>
                                             <Style TargetType="Button">
@@ -2503,7 +2513,7 @@
                                         Click="CopyResourceLandingLink_Click"
                                         Cursor="Hand"
                                         FontSize="12"
-                                        ToolTip="Copy Hub link"
+                                        ToolTip="复制 Hub 链接"
                                         Visibility="Collapsed">
                                         <Button.Style>
                                             <Style TargetType="Button">
@@ -2578,7 +2588,7 @@
                                 MouseLeftButtonDown="DetailCreator_Click"
                                 Text=""
                                 TextDecorations="Underline"
-                                ToolTip="Click to filter by this creator" />
+                                ToolTip="点击按此作者筛选" />
                             <!--  Support Creator Link  -->
                             <TextBlock
                                 x:Name="SupportCreatorButton"
@@ -2588,9 +2598,9 @@
                                 FontSize="14"
                                 Foreground="#E85B9C"
                                 MouseLeftButtonDown="SupportCreator_Click"
-                                Text="( ♥️ Support Author )"
+                                Text="（♥️ 支持作者）"
                                 TextDecorations="Underline"
-                                ToolTip="Open creator's support/promotional page"
+                                ToolTip="打开作者的支持或推广页面"
                                 Visibility="Collapsed" />
                         </StackPanel>
 
@@ -2611,9 +2621,9 @@
                                 Padding="8,4"
                                 HorizontalAlignment="Stretch"
                                 Click="MissingDepsSaveListButton_Click"
-                                Content="💾 Save list to file"
+                                Content="💾 将列表保存到文件"
                                 FontSize="12"
-                                ToolTip="Save missing dependencies list to a text file" />
+                                ToolTip="将缺失的依赖列表保存为文本文件" />
                             <Button
                                 x:Name="MissingDepsCopyListButton"
                                 Grid.Column="1"
@@ -2621,9 +2631,9 @@
                                 Padding="8,4"
                                 HorizontalAlignment="Stretch"
                                 Click="MissingDepsCopyListButton_Click"
-                                Content="📋 Copy list to clipboard"
+                                Content="📋 复制列表到剪贴板"
                                 FontSize="12"
-                                ToolTip="Copy missing dependencies list to clipboard" />
+                                ToolTip="复制缺失的依赖列表到剪贴板" />
                         </Grid>
 
                         <!--  Navigation Stack Controls Row  -->
@@ -2650,7 +2660,7 @@
                                 Click="StackDropdownButton_Click"
                                 Content="▼"
                                 FontSize="9"
-                                ToolTip="Show all items in stack - click to navigate">
+                                ToolTip="显示全部历史记录，点击跳转">
                                 <Button.Style>
                                     <Style TargetType="Button">
                                         <Setter Property="Background" Value="Transparent" />
@@ -2689,7 +2699,7 @@
                                 Click="ClearStackButton_Click"
                                 Content="✕"
                                 FontSize="9"
-                                ToolTip="Clear navigation stack">
+                                ToolTip="清空历史记录">
                                 <Button.Style>
                                     <Style TargetType="Button">
                                         <Setter Property="Background" Value="Transparent" />
@@ -2808,7 +2818,7 @@
                                 <TextBlock
                                     FontSize="10"
                                     Foreground="White"
-                                    Text="✓ In Library" />
+                                    Text="✓ 已入库" />
                             </Border>
                             <Border
                                 x:Name="DetailUpdateBadge"
@@ -2820,7 +2830,7 @@
                                 <TextBlock
                                     FontSize="10"
                                     Foreground="White"
-                                    Text="⬆ Update Available" />
+                                    Text="⬆ 有可用更新" />
                             </Border>
                             <Border
                                 x:Name="DetailExternalBadge"
@@ -2828,12 +2838,12 @@
                                 Padding="6,3"
                                 Background="#795548"
                                 CornerRadius="3"
-                                ToolTip="Requires external download"
+                                ToolTip="需要外部下载"
                                 Visibility="Collapsed">
                                 <TextBlock
                                     FontSize="10"
                                     Foreground="White"
-                                    Text="🔗 External" />
+                                    Text="🔗 外部链接" />
                             </Border>
                         </WrapPanel>
 
@@ -2873,7 +2883,7 @@
                                 MouseLeftButtonDown="DetailCategory_Click"
                                 Text=""
                                 TextDecorations="Underline"
-                                ToolTip="Click to filter by this category"
+                                ToolTip="点击按此分类筛选"
                                 Visibility="Collapsed" />
                             <TextBlock
                                 x:Name="DetailDownloads"
@@ -2881,21 +2891,21 @@
                                 FontSize="12"
                                 Foreground="{StaticResource DarkTextSecondary}"
                                 Text=""
-                                ToolTip="Download count" />
+                                ToolTip="下载次数" />
                             <TextBlock
                                 x:Name="DetailRating"
                                 Margin="0,0,14,4"
                                 FontSize="12"
                                 Foreground="{StaticResource DarkTextSecondary}"
                                 Text=""
-                                ToolTip="Rating (number of ratings)" />
+                                ToolTip="评分（评分人数）" />
                             <TextBlock
                                 x:Name="DetailDependencies"
                                 Margin="0,0,14,4"
                                 FontSize="12"
                                 Foreground="#E57373"
                                 Text=""
-                                ToolTip="Number of dependencies required"
+                                ToolTip="所需依赖数量"
                                 Visibility="Collapsed" />
                             <TextBlock
                                 x:Name="DetailFileSize"
@@ -2903,7 +2913,7 @@
                                 FontSize="12"
                                 Foreground="{StaticResource DarkTextSecondary}"
                                 Text=""
-                                ToolTip="Total file size"
+                                ToolTip="文件总大小"
                                 Visibility="Collapsed" />
                             <TextBlock
                                 x:Name="DetailLastUpdate"
@@ -2911,7 +2921,7 @@
                                 FontSize="12"
                                 Foreground="#909090"
                                 Text=""
-                                ToolTip="Last updated"
+                                ToolTip="最后更新"
                                 Visibility="Collapsed" />
                         </WrapPanel>
 
@@ -2937,7 +2947,7 @@
                             FontSize="13"
                             FontWeight="SemiBold"
                             Foreground="{StaticResource DarkText}"
-                            Text="📦 Package Files" />
+                            Text="📦 包文件" />
 
                         <!--  Download All Button / Progress Bar  -->
                         <Grid x:Name="DownloadAllContainer" Margin="0,6,0,10">
@@ -2956,7 +2966,7 @@
                                 HorizontalAlignment="Stretch"
                                 VerticalContentAlignment="Center"
                                 Click="DownloadAll_Click"
-                                Content="⬇ Download All"
+                                Content="⬇ 全部下载"
                                 FontSize="12"
                                 FontWeight="SemiBold" />
 
@@ -2988,19 +2998,19 @@
                                             BorderBrush="{StaticResource DarkBorder}"
                                             Foreground="{StaticResource DarkText}">
                                             <TextBlock LineHeight="16" TextWrapping="Wrap">
-                                                <Run FontWeight="SemiBold" Text="No Change:" />
+                                                <Run FontWeight="SemiBold" Text="保持不变" />
                                                 <LineBreak />
-                                                <Run Text="Keep all old versions in their original location" />
-                                                <LineBreak />
-                                                <LineBreak />
-                                                <Run FontWeight="SemiBold" Text="Archive All Old:" />
-                                                <LineBreak />
-                                                <Run Text="Move all old versions to \ArchivedPackages\OldPackages\" />
+                                                <Run Text="所有旧版本保留在原位置" />
                                                 <LineBreak />
                                                 <LineBreak />
-                                                <Run FontWeight="SemiBold" Text="Discard All Old:" />
+                                                <Run FontWeight="SemiBold" Text="归档所有旧版" />
                                                 <LineBreak />
-                                                <Run Text="Move all old versions to \DeletedPackages\OldVersions\" />
+                                                <Run Text="将旧版本移到 ArchivedPackages\OldPackages 目录" />
+                                                <LineBreak />
+                                                <LineBreak />
+                                                <Run FontWeight="SemiBold" Text="丢弃所有旧版" />
+                                                <LineBreak />
+                                                <Run Text="将旧版本移到 DeletedPackages\OldVersions 目录" />
                                             </TextBlock>
                                         </ToolTip>
                                     </TextBlock.ToolTip>
@@ -3012,16 +3022,16 @@
                                     VerticalAlignment="Center"
                                     FontSize="11"
                                     Foreground="{StaticResource DarkTextSecondary}"
-                                    Text="After Update Complete -&gt;" />
+                                    Text="更新完成后 →" />
 
                                 <ComboBox
                                     x:Name="OldVersionHandlingDropdown"
                                     Grid.Column="2"
                                     HorizontalAlignment="Stretch"
                                     FontSize="11">
-                                    <ComboBoxItem Content="No Change" IsSelected="True" />
-                                    <ComboBoxItem Content="Archive All Old" />
-                                    <ComboBoxItem Content="Discard All Old" />
+                                    <ComboBoxItem Tag="No Change" Content="保持不变" IsSelected="True" />
+                                    <ComboBoxItem Tag="Archive All Old" Content="归档所有旧版" />
+                                    <ComboBoxItem Tag="Discard All Old" Content="丢弃所有旧版" />
                                 </ComboBox>
                             </Grid>
 
@@ -3029,18 +3039,18 @@
                                 <CheckBox
                                     x:Name="LoadAfterDownloadCheck"
                                     Checked="LoadAfterDownloadCheck_Changed"
-                                    Content=" Load Dependencies After Download"
+                                    Content=" 下载后加载依赖"
                                     Style="{StaticResource HubOptionCheckBoxStyle}"
-                                    ToolTip="After downloading a package, automatically load its dependencies."
+                                    ToolTip="下载资源包后自动加载它的依赖。"
                                     Unchecked="LoadAfterDownloadCheck_Changed" />
 
                                 <CheckBox
                                     x:Name="HideInstalledCheck"
                                     Margin="0,4,0,0"
                                     Checked="HideInstalledCheck_Changed"
-                                    Content=" Hide Installed Packages"
+                                    Content=" 隐藏已安装的包"
                                     Style="{StaticResource HubOptionCheckBoxStyle}"
-                                    ToolTip="Hide packages and dependencies that are already in your library."
+                                    ToolTip="隐藏仓库中已有的包和依赖。"
                                     Unchecked="HideInstalledCheck_Changed" />
                             </StackPanel>
 
@@ -3082,7 +3092,7 @@
                                                 FontSize="11"
                                                 FontWeight="SemiBold"
                                                 Foreground="White"
-                                                Text="Downloading..." />
+                                                Text="正在下载…" />
                                             <TextBlock
                                                 x:Name="DownloadProgressDetail"
                                                 HorizontalAlignment="Center"
@@ -3102,7 +3112,7 @@
                                     Click="CancelAllDetailDownloads_Click"
                                     FontSize="12"
                                     FontWeight="SemiBold"
-                                    ToolTip="Cancel all active downloads">
+                                    ToolTip="取消所有进行中的下载">
                                     <Button.Style>
                                         <Style TargetType="Button">
                                             <Setter Property="Background" Value="#FFCC3333" />
@@ -3123,7 +3133,7 @@
                                                                 FontSize="12"
                                                                 FontWeight="SemiBold"
                                                                 Foreground="White"
-                                                                Text="✕ Cancel" />
+                                                                Text="✕ 取消" />
                                                         </Border>
                                                         <ControlTemplate.Triggers>
                                                             <Trigger Property="IsMouseOver" Value="True">
@@ -3145,7 +3155,7 @@
                             Margin="0,12,0,6"
                             Padding="10,6"
                             Click="LoadSubDependenciesButton_Click"
-                            Content="🔍 Find Sub-Dependencies"
+                            Content="🔍 查找间接依赖"
                             FontSize="12"
                             FontWeight="SemiBold"
                             Visibility="Visible" />
@@ -3163,7 +3173,7 @@
                                 FontSize="13"
                                 FontWeight="SemiBold"
                                 Foreground="{StaticResource DarkText}"
-                                Text="🔗 Sub-dependencies (0)" />
+                                Text="🔗 间接依赖 (0)" />
                         </Border>
 
                         <!--  Sub-dependencies List  -->
@@ -3212,7 +3222,7 @@
                                                             <Setter Property="Background" Value="#FF333333" />
                                                             <Setter Property="Foreground" Value="#FFE0E0E0" />
                                                             <Setter Property="BorderBrush" Value="#FF4A4A4A" />
-                                                            <Setter Property="ToolTip" Value="Download" />
+                                                            <Setter Property="ToolTip" Value="下载" />
                                                             <Setter Property="Template">
                                                                 <Setter.Value>
                                                                     <ControlTemplate TargetType="Button">
@@ -3241,13 +3251,13 @@
                                                                 <DataTrigger Binding="{Binding HasUpdate}" Value="True">
                                                                     <Setter Property="Background" Value="#FFFF8C00" />
                                                                     <Setter Property="Foreground" Value="White" />
-                                                                    <Setter Property="ToolTip" Value="Download Update" />
+                                                                    <Setter Property="ToolTip" Value="下载更新" />
                                                                 </DataTrigger>
                                                                 <DataTrigger Binding="{Binding IsDownloading}" Value="True">
                                                                     <Setter Property="Background" Value="#FFCC3333" />
                                                                     <Setter Property="Foreground" Value="White" />
                                                                     <Setter Property="Content" Value="✕" />
-                                                                    <Setter Property="ToolTip" Value="Cancel Download" />
+                                                                    <Setter Property="ToolTip" Value="取消下载" />
                                                                     <Setter Property="FontWeight" Value="Bold" />
                                                                 </DataTrigger>
                                                             </Style.Triggers>
@@ -3263,7 +3273,7 @@
                                                     Content="📂"
                                                     FontSize="12"
                                                     Tag="{Binding}"
-                                                    ToolTip="Open in Explorer"
+                                                    ToolTip="在资源管理器中打开"
                                                     Visibility="Collapsed">
                                                     <Button.Style>
                                                         <Style TargetType="Button">
@@ -3316,7 +3326,7 @@
                                 FontSize="13"
                                 FontWeight="SemiBold"
                                 Foreground="{StaticResource DarkText}"
-                                Text="📄 Files" />
+                                Text="📄 文件" />
                             <Border
                                 Grid.Column="1"
                                 Width="150"
@@ -3341,7 +3351,7 @@
                                         FontSize="10"
                                         Foreground="#888888"
                                         IsHitTestVisible="False"
-                                        Text="Filter files..."
+                                        Text="筛选文件…"
                                         Visibility="{Binding Text, ElementName=DetailSearchBox, Converter={StaticResource NullToVis}, ConverterParameter=invert}" />
                                 </Grid>
                             </Border>
@@ -3404,7 +3414,7 @@
                                                             <Setter Property="Background" Value="#FF333333" />
                                                             <Setter Property="Foreground" Value="#FFE0E0E0" />
                                                             <Setter Property="BorderBrush" Value="#FF4A4A4A" />
-                                                            <Setter Property="ToolTip" Value="Download" />
+                                                            <Setter Property="ToolTip" Value="下载" />
                                                             <Setter Property="Template">
                                                                 <Setter.Value>
                                                                     <ControlTemplate TargetType="Button">
@@ -3433,13 +3443,13 @@
                                                                 <DataTrigger Binding="{Binding HasUpdate}" Value="True">
                                                                     <Setter Property="Background" Value="#FFFF8C00" />
                                                                     <Setter Property="Foreground" Value="White" />
-                                                                    <Setter Property="ToolTip" Value="Download Update" />
+                                                                    <Setter Property="ToolTip" Value="下载更新" />
                                                                 </DataTrigger>
                                                                 <DataTrigger Binding="{Binding IsDownloading}" Value="True">
                                                                     <Setter Property="Background" Value="#FFCC3333" />
                                                                     <Setter Property="Foreground" Value="White" />
                                                                     <Setter Property="Content" Value="✕" />
-                                                                    <Setter Property="ToolTip" Value="Cancel Download" />
+                                                                    <Setter Property="ToolTip" Value="取消下载" />
                                                                     <Setter Property="FontWeight" Value="Bold" />
                                                                 </DataTrigger>
                                                             </Style.Triggers>
@@ -3456,7 +3466,7 @@
                                                     Content="📂"
                                                     FontSize="12"
                                                     Tag="{Binding}"
-                                                    ToolTip="Open in Explorer"
+                                                    ToolTip="在资源管理器中打开"
                                                     Visibility="Collapsed">
                                                     <Button.Style>
                                                         <Style TargetType="Button">
@@ -3505,7 +3515,7 @@
                             FontWeight="SemiBold"
                             Foreground="{StaticResource DarkText}"
                             Visibility="Collapsed">
-                            <Run x:Name="DependenciesHeaderText" Text="🔗 Dependencies" />
+                            <Run x:Name="DependenciesHeaderText" Text="🔗 依赖项" />
                         </TextBlock>
 
                         <ItemsControl x:Name="DetailDependenciesControl" Margin="0,6,0,0">
@@ -3557,7 +3567,7 @@
                                                             <Setter Property="Background" Value="#FF333333" />
                                                             <Setter Property="Foreground" Value="#FFE0E0E0" />
                                                             <Setter Property="BorderBrush" Value="#FF4A4A4A" />
-                                                            <Setter Property="ToolTip" Value="Download" />
+                                                            <Setter Property="ToolTip" Value="下载" />
                                                             <Setter Property="Template">
                                                                 <Setter.Value>
                                                                     <ControlTemplate TargetType="Button">
@@ -3586,13 +3596,13 @@
                                                                 <DataTrigger Binding="{Binding HasUpdate}" Value="True">
                                                                     <Setter Property="Background" Value="#FFFF8C00" />
                                                                     <Setter Property="Foreground" Value="White" />
-                                                                    <Setter Property="ToolTip" Value="Download Update" />
+                                                                    <Setter Property="ToolTip" Value="下载更新" />
                                                                 </DataTrigger>
                                                                 <DataTrigger Binding="{Binding IsDownloading}" Value="True">
                                                                     <Setter Property="Background" Value="#FFCC3333" />
                                                                     <Setter Property="Foreground" Value="White" />
                                                                     <Setter Property="Content" Value="✕" />
-                                                                    <Setter Property="ToolTip" Value="Cancel Download" />
+                                                                    <Setter Property="ToolTip" Value="取消下载" />
                                                                     <Setter Property="FontWeight" Value="Bold" />
                                                                 </DataTrigger>
                                                             </Style.Triggers>
@@ -3609,7 +3619,7 @@
                                                     Content="📂"
                                                     FontSize="12"
                                                     Tag="{Binding}"
-                                                    ToolTip="Open in Explorer"
+                                                    ToolTip="在资源管理器中打开"
                                                     Visibility="Collapsed">
                                                     <Button.Style>
                                                         <Style TargetType="Button">
@@ -3679,14 +3689,14 @@
                         FontSize="13"
                         FontWeight="SemiBold"
                         Foreground="{StaticResource DarkText}"
-                        Text="Downloads" />
+                        Text="下载" />
                     <Button
                         x:Name="DownloadDockCancelAll"
                         Grid.Column="1"
                         Margin="0,0,8,0"
                         Padding="12,4"
                         Click="CancelAllDownloads_Click"
-                        Content="Cancel all"
+                        Content="全部取消"
                         FontSize="12" />
                     <Button
                         x:Name="DownloadDockToggle"
@@ -3696,7 +3706,7 @@
                         Click="DownloadDockToggle_Click"
                         Content="▼"
                         FontSize="11"
-                        ToolTip="Collapse or expand download list" />
+                        ToolTip="折叠或展开下载列表" />
                 </Grid>
                 <ScrollViewer
                     x:Name="DownloadDockBody"
@@ -3733,7 +3743,7 @@
                                         Grid.Column="2"
                                         Padding="8,2"
                                         Click="CancelDownload_Click"
-                                        Content="Cancel"
+                                        Content="取消"
                                         FontSize="11"
                                         Tag="{Binding}"
                                         Visibility="{Binding CanCancel, Converter={StaticResource BoolToVis}}" />

@@ -136,7 +136,7 @@ namespace VPM
             var version = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;
             if (version != null)
             {
-                MenuButton.Header = $"☰ VPM v{version.Major}.{version.Minor}.{version.Build}";
+                MenuButton.Header = $"☰ VPM 中文版 {version.Major}.{version.Minor}.{version.Build}";
             }
 
             // Initialize collections
@@ -185,7 +185,7 @@ namespace VPM
             // Now initialize PackageManager with PackageFileManager reference
             _packageManager = new PackageManager(_cacheFolder, _imageManager.PreviewImageIndex, _packageFileManager);
 
-            _filterManager = new FilterManager();
+            _filterManager = new FilterManager { RepositoryFolder = RepositoryFolder };
             _reactiveFilterManager = new ReactiveFilterManager(_filterManager);
             _filterManager.HasCustomDependentsFunc = HasCustomDependents;
             
@@ -251,7 +251,7 @@ namespace VPM
             // App starts in Packages mode, so dropdown should show "Packages"
             if (ContentModeDropdown != null && ContentModeDropdown.Items.Count > 0)
             {
-                ContentModeDropdown.SelectedIndex = 0; // Select "📦 Packages"
+                ContentModeDropdown.SelectedIndex = 0; // Select "📦 资源包"
             }
 
             // Initialize selection debouncers for scene and preset modes

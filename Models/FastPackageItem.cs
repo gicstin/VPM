@@ -47,7 +47,7 @@ namespace VPM.Models
                 // Pre-compute all display values
                 DisplayName = name,
                 FileSizeFormatted = FormatHelper.FormatFileSize(fileSize),
-                DateFormatted = modifiedDate?.ToString("MMM dd, yyyy") ?? "Unknown",
+                DateFormatted = modifiedDate?.ToString("yyyy-MM-dd") ?? "Unknown",
                 StatusIcon = GetStatusIcon(status),
                 StatusColorHex = GetStatusColorHex(status)
             };

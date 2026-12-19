@@ -1,7 +1,7 @@
 ﻿<Window x:Class="VPM.CustomMessageBox"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Message"
+        Title="消息"
         Height="Auto"
         Width="450"
         WindowStartupLocation="CenterOwner"

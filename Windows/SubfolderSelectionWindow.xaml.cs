@@ -137,7 +137,7 @@ namespace VPM
         
         private void UpdateStatusText()
         {
-            StatusText.Text = $"Found {_packageVersions.Count} version(s). Select one to keep - others will be deleted.";
+            StatusText.Text = $"找到 {_packageVersions.Count} 个版本。请选择一份保留，其他版本将被删除。";
         }
         
         private void DataGrid_PreventGripperAutoCollapse(object sender, MouseButtonEventArgs e)

@@ -155,16 +155,16 @@ namespace VPM.Models
                 var elapsed = DateTime.Now - LastUpdate;
                 
                 if (elapsed.TotalMinutes < 60)
-                    return $"{(int)elapsed.TotalMinutes}m ago";
+                    return $"{(int)elapsed.TotalMinutes} 分钟前";
                 if (elapsed.TotalHours < 24)
-                    return $"{(int)elapsed.TotalHours}h ago";
+                    return $"{(int)elapsed.TotalHours} 小时前";
                 if (elapsed.TotalDays < 7)
-                    return $"{(int)elapsed.TotalDays}d ago";
+                    return $"{(int)elapsed.TotalDays} 天前";
                 if (elapsed.TotalDays < 30)
-                    return $"{(int)(elapsed.TotalDays / 7)}w ago";
+                    return $"{(int)(elapsed.TotalDays / 7)} 周前";
                 if (elapsed.TotalDays < 365)
-                    return LastUpdate.ToString("MMM d");
-                return LastUpdate.ToString("MMM d, yyyy");
+                    return LastUpdate.ToString("M月d日");
+                return LastUpdate.ToString("yyyy-MM-dd");
             }
         }
 

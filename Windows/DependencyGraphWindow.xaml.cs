@@ -59,7 +59,7 @@ namespace VPM.Windows
         {
             // Show loading overlay
             LoadingOverlay.Visibility = Visibility.Visible;
-            LoadingText.Text = "Building dependency graph...";
+            LoadingText.Text = "正在生成依赖关系图…";
             
             try
             {
@@ -85,7 +85,7 @@ namespace VPM.Windows
                 });
                 
                 // Update UI on main thread
-                LoadingText.Text = "Rendering graph...";
+                LoadingText.Text = "正在绘制关系图…";
                 await Task.Delay(50); // Allow UI to update
                 
                 // Set graph and layout
@@ -500,7 +500,7 @@ namespace VPM.Windows
             if (!_isInitialized) return;
             if (LayoutComboBox?.SelectedItem is ComboBoxItem item)
             {
-                _layoutAlgorithm = item.Content.ToString();
+                _layoutAlgorithm = item.Tag as string ?? item.Content.ToString();
                 if (GraphLayout != null && _graph != null)
                 {
                     if (_layoutAlgorithm == "Grid")
@@ -532,7 +532,7 @@ namespace VPM.Windows
             if (!_isInitialized) return;
             if (ViewModeComboBox?.SelectedItem is ComboBoxItem item)
             {
-                _viewMode = item.Content.ToString();
+                _viewMode = item.Tag as string ?? item.Content.ToString();
                 await BuildAndDisplayGraphAsync();
             }
         }

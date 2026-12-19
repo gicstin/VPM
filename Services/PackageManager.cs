@@ -158,6 +158,7 @@ namespace VPM.Services
         }
 
         private PackageFileManager _packageFileManager;
+        internal PackageFileManager FileManager { get => _packageFileManager; set => _packageFileManager = value; }
 
         public PackageManager(string cacheFolder, ConcurrentDictionary<string, List<ImageLocation>> previewImageIndex = null, PackageFileManager packageFileManager = null)
         {

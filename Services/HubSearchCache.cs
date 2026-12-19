@@ -34,7 +34,7 @@ namespace VPM.Services
             _ttl = ttl;
             _maxEntries = Math.Max(1, maxEntries);
 
-            _cacheDirectory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "VPM", "Cache");
+            _cacheDirectory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "VPM-zhCN", "Cache");
             _cacheFilePath = Path.Combine(_cacheDirectory, "HubSearch.cache");
 
             try

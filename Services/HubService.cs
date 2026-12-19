@@ -144,7 +144,7 @@ namespace VPM.Services
             _detailCache = new HubResourceDetailCache();
             Task.Run(() => _detailCache.LoadFromDisk());
 
-            _cacheDirectory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "VPM", "Cache");
+            _cacheDirectory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "VPM-zhCN", "Cache");
             Directory.CreateDirectory(_cacheDirectory);
             _persistentDependencyCachePath = Path.Combine(_cacheDirectory, "DependencyResolution.json");
             LoadPersistentDependencyCache();

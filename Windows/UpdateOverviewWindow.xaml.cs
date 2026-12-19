@@ -20,7 +20,7 @@ namespace VPM.Windows
         {
             if (info.IsUpdateAvailable)
             {
-                VpmStatusText.Text = "Update Available";
+                VpmStatusText.Text = "有可用更新";
                 VpmStatusText.Foreground = System.Windows.Media.Brushes.Green;
                 VpmVersionText.Text = $"{info.CurrentVersion} ➜ {info.LatestVersion}";
                 VpmVersionText.Visibility = Visibility.Visible;
@@ -29,9 +29,9 @@ namespace VPM.Windows
             }
             else
             {
-                VpmStatusText.Text = "Up to Date";
+                VpmStatusText.Text = "已是最新";
                 VpmStatusText.Foreground = System.Windows.Media.Brushes.Gray;
-                VpmVersionText.Text = $"Version: {info.CurrentVersion}";
+                VpmVersionText.Text = $"版本 {info.CurrentVersion}";
                 VpmVersionText.Visibility = Visibility.Visible;
                 VpmUpdateButton.Visibility = Visibility.Collapsed;
             }
@@ -43,12 +43,12 @@ namespace VPM.Windows
             
             if (info.IsUpdateAvailable)
             {
-                VpbStatusText.Text = "Version Mismatch";
+                VpbStatusText.Text = "版本不一致";
                 VpbStatusText.Foreground = System.Windows.Media.Brushes.Orange;
                 
                 string details = "";
                 if (!string.IsNullOrEmpty(info.LocalVersion))
-                    details += $"Local: v{info.LocalVersion}  ";
+                    details += $"本地 v{info.LocalVersion}  ";
                 
                 if (info.RemoteLastModified.HasValue)
                     details += $"GitHub: {info.RemoteLastModified.Value.ToLocalTime():yyyy-MM-dd}";
@@ -57,27 +57,27 @@ namespace VPM.Windows
                 VpbDetailsText.Visibility = Visibility.Visible;
                 
                 VpbUpdateButton.Visibility = Visibility.Visible;
-                VpbUpdateButton.Content = "Sync"; // "Sync" implies matching remote state, up or down
+                VpbUpdateButton.Content = "同步"; // "Sync" implies matching remote state, up or down
                 VpbDownloadUrl = info.DownloadUrl;
             }
             else if (!info.IsInstalled)
             {
-                VpbStatusText.Text = "Not Installed";
+                VpbStatusText.Text = "未安装";
                 VpbStatusText.Foreground = System.Windows.Media.Brushes.Orange;
-                VpbUpdateButton.Content = "Install";
+                VpbUpdateButton.Content = "安装";
                 VpbUpdateButton.Visibility = Visibility.Visible;
                 VpbDownloadUrl = info.DownloadUrl;
                 VpbDetailsText.Visibility = Visibility.Collapsed;
             }
             else
             {
-                VpbStatusText.Text = "Up to Date";
+                VpbStatusText.Text = "已是最新";
                 VpbStatusText.Foreground = System.Windows.Media.Brushes.Gray;
                 VpbUpdateButton.Visibility = Visibility.Collapsed;
                 
                 string details = "";
                 if (!string.IsNullOrEmpty(info.LocalVersion))
-                    details += $"Local: v{info.LocalVersion}";
+                    details += $"本地 v{info.LocalVersion}";
                 VpbDetailsText.Text = details;
                 VpbDetailsText.Visibility = string.IsNullOrEmpty(details) ? Visibility.Collapsed : Visibility.Visible;
             }
@@ -97,7 +97,7 @@ namespace VPM.Windows
                 }
                 catch (Exception ex)
                 {
-                    CustomMessageBox.Show($"Failed to open browser: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    CustomMessageBox.Show($"打开浏览器失败 {ex.Message}", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
         }
@@ -122,7 +122,7 @@ namespace VPM.Windows
                 }
                 catch (Exception ex)
                 {
-                    CustomMessageBox.Show($"Failed to open browser: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    CustomMessageBox.Show($"打开浏览器失败 {ex.Message}", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
         }

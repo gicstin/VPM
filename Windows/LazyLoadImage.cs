@@ -765,7 +765,7 @@ namespace VPM.Windows
             {
                 if (string.IsNullOrWhiteSpace(InternalImagePath) || string.IsNullOrWhiteSpace(VarFilePath))
                 {
-                    MessageBox.Show("Cannot determine image location.", "Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show("Cannot determine image location.", "错误", MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
 
@@ -793,7 +793,7 @@ namespace VPM.Windows
                     }
                     catch (Exception dirEx)
                     {
-                        MessageBox.Show($"Cannot create temporary directory: {dirEx.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        MessageBox.Show($"Cannot create temporary directory: {dirEx.Message}", "错误", MessageBoxButton.OK, MessageBoxImage.Warning);
                         return;
                     }
                 }
@@ -814,7 +814,7 @@ namespace VPM.Windows
                     }
                     catch (Exception saveEx)
                     {
-                        MessageBox.Show($"Failed to save image to temporary location: {saveEx.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        MessageBox.Show($"Failed to save image to temporary location: {saveEx.Message}", "错误", MessageBoxButton.OK, MessageBoxImage.Warning);
                         return;
                     }
                 }
@@ -828,7 +828,7 @@ namespace VPM.Windows
                     }
                     catch (OperationCanceledException)
                     {
-                        MessageBox.Show("Image loading timed out.", "Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        MessageBox.Show("Image loading timed out.", "错误", MessageBoxButton.OK, MessageBoxImage.Warning);
                         return;
                     }
                     
@@ -846,26 +846,26 @@ namespace VPM.Windows
                         }
                         catch (Exception saveEx)
                         {
-                            MessageBox.Show($"Failed to save image to temporary location: {saveEx.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                            MessageBox.Show($"Failed to save image to temporary location: {saveEx.Message}", "错误", MessageBoxButton.OK, MessageBoxImage.Warning);
                             return;
                         }
                     }
                     else
                     {
-                        MessageBox.Show("Failed to load image.", "Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        MessageBox.Show("Failed to load image.", "错误", MessageBoxButton.OK, MessageBoxImage.Warning);
                         return;
                     }
                 }
                 else
                 {
-                    MessageBox.Show("Cannot load image.", "Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show("Cannot load image.", "错误", MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
 
                 // Verify the file was created before trying to open it
                 if (!File.Exists(tempFilePath))
                 {
-                    MessageBox.Show($"Failed to create temporary image file at: {tempFilePath}", "Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show($"Failed to create temporary image file at: {tempFilePath}", "错误", MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
 
@@ -880,12 +880,12 @@ namespace VPM.Windows
                 }
                 catch (Exception processEx)
                 {
-                    MessageBox.Show($"Failed to open image viewer: {processEx.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show($"Failed to open image viewer: {processEx.Message}", "错误", MessageBoxButton.OK, MessageBoxImage.Warning);
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Failed to open image: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Failed to open image: {ex.Message}", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
     }

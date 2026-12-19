@@ -2,7 +2,7 @@
     x:Class="VPM.SupportWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    Title="Support VPM"
+    Title="支持 VPM"
     Width="500"
     Height="500"
     MinWidth="400"
@@ -116,13 +116,13 @@
                     FontSize="24"
                     FontWeight="Bold"
                     Foreground="White"
-                    Text="Support VPM" />
+                    Text="支持 VPM" />
                 <TextBlock
                     Margin="0,5,0,0"
                     HorizontalAlignment="Center"
                     FontSize="14"
                     Foreground="#FFE0E0E0"
-                    Text="Help keep the project alive!" />
+                    Text="帮助项目持续维护！" />
             </StackPanel>
         </Border>
 
@@ -136,7 +136,7 @@
                 Click="PatreonButton_Click"
                 Style="{StaticResource ModernButton}">
                 <StackPanel Orientation="Horizontal">
-                    <TextBlock FontSize="14" Text="Become a Patron" />
+                    <TextBlock FontSize="14" Text="成为赞助者" />
                 </StackPanel>
             </Button>
             <TextBlock
@@ -145,7 +145,7 @@
                 HorizontalAlignment="Center"
                 FontSize="10"
                 Foreground="Gray"
-                Text="(Link will appear here)"
+                Text="（链接将在此显示）"
                 Visibility="Collapsed" />
         </StackPanel>
 
@@ -157,7 +157,7 @@
                 DockPanel.Dock="Top"
                 FontSize="14"
                 FontWeight="SemiBold"
-                Text="Our Awesome Supporters:" />
+                Text="感谢以下支持者" />
 
             <Grid>
                 <Border
@@ -201,7 +201,7 @@
                         <TextBlock
                             FontSize="16"
                             Foreground="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"
-                            Text="Loading..." />
+                            Text="正在加载…" />
                     </StackPanel>
                 </Border>
             </Grid>
@@ -215,6 +215,6 @@
             Margin="0,0,0,20"
             HorizontalAlignment="Center"
             Click="CloseButton_Click"
-            Content="Close" />
+            Content="关闭" />
     </Grid>
 </Window>

@@ -19,6 +19,7 @@ namespace VPM.Models
         private int _imageColumns = 3;
         private bool _imageMatchWidth = false;
         private string _selectedFolder = "";
+        private string _varRepositoryFolder = "";
         private string _cacheFolder = "";
         private bool _cascadeFiltering = true;
         
@@ -210,6 +211,12 @@ namespace VPM.Models
         {
             get => _preferredImageAreaTab;
             set => SetProperty(ref _preferredImageAreaTab, value ?? "Images");
+        }
+
+        public string VarRepositoryFolder
+        {
+            get => _varRepositoryFolder;
+            set => SetProperty(ref _varRepositoryFolder, value ?? "");
         }
 
         public string SelectedFolder

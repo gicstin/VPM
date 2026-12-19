@@ -81,7 +81,7 @@ namespace VPM.Services.Vpb
             var archived = string.Equals(meta.Status, "Archived", StringComparison.OrdinalIgnoreCase);
             if (path.Contains("AddonPackages/", StringComparison.OrdinalIgnoreCase))
                 return archived ? 2 : 3;
-            if (path.Contains("AllPackages/", StringComparison.OrdinalIgnoreCase))
+            if (meta.Status == "Available" || path.Contains("AllPackages/", StringComparison.OrdinalIgnoreCase))
                 return archived ? 0 : 1;
             return 0;
         }

@@ -150,7 +150,7 @@ namespace VPM.Windows
             {
                 resource.InLibrary = status.InLibrary;
                 resource.UpdateAvailable = status.UpdateAvailable;
-                resource.UpdateMessage = status.UpdateAvailable ? "Update available" : null;
+                resource.UpdateMessage = status.UpdateAvailable ? "有可用更新" : null;
                 ApplyDependencyStatus(resource, depStatus);
                 resource.CardDownloadStatusReady = true;
             }), DispatcherPriority.Normal).Task.ConfigureAwait(false);
@@ -471,9 +471,9 @@ namespace VPM.Windows
                     _hasLoadedResultsOnce = true;
                     HasEmptyResults = TotalResources == 0;
                     
-                    // Show as "Updating..." instead of "Loading..."
+                    // Show as "正在更新…" instead of "正在加载…"
                     IsLoading = false; 
-                    StatusText = "Updating...";
+                    StatusText = "正在更新…";
                 }
 
                 await filterTask;
@@ -531,7 +531,7 @@ namespace VPM.Windows
         {
             try
             {
-                StatusText = "Loading filter options...";
+                StatusText = "正在加载筛选项…";
                 var result = await _hubService.GetFilterOptionsResultAsync();
 
                 if (!result.Success)
@@ -566,11 +566,11 @@ namespace VPM.Windows
                     SortSecondaryOptions.Add(s);
 
                 if (result.Success)
-                    StatusText = "Ready";
+                    StatusText = "就绪";
             }
             catch (Exception ex)
             {
-                StatusText = $"Error loading filter options: {ex.Message}";
+                StatusText = $"加载筛选条件失败 {ex.Message}";
             }
         }
 
@@ -626,7 +626,7 @@ namespace VPM.Windows
                 var showOverlay = (explicitSearch && !suppressOverlay) || (!_hasLoadedResultsOnce && !suppressOverlay) || HasError;
                 
                 IsLoading = showOverlay;
-                StatusText = showOverlay ? "Loading..." : "Updating...";
+                StatusText = showOverlay ? "正在加载…" : "正在更新…";
 
                 var searchParams = BuildSearchParams();
 
@@ -673,7 +673,7 @@ namespace VPM.Windows
                     
                     if (!IsLoading)
                     {
-                        StatusText = "Up to date";
+                        StatusText = "已是最新";
                     }
                 }
                 else
@@ -750,7 +750,7 @@ namespace VPM.Windows
                                 {
                                     resource.InLibrary = status.InLibrary;
                                     resource.UpdateAvailable = status.UpdateAvailable;
-                                    resource.UpdateMessage = status.UpdateAvailable ? "Update available" : null;
+                                    resource.UpdateMessage = status.UpdateAvailable ? "有可用更新" : null;
                                     ApplyDependencyStatus(resource, depStatus);
                                     resource.CardDownloadStatusReady = true;
                                 }), DispatcherPriority.Background).Task.ConfigureAwait(false);

@@ -104,19 +104,19 @@ namespace VPM.Models
 
             return FilterType switch
             {
-                DateFilterType.AllTime => "Showing packages from all time periods",
-                DateFilterType.Today => "Showing packages modified today",
-                DateFilterType.PastWeek => "Showing packages modified in the past 7 days",
-                DateFilterType.PastMonth => "Showing packages modified in the past 30 days",
-                DateFilterType.Past3Months => "Showing packages modified in the past 90 days",
-                DateFilterType.PastYear => "Showing packages modified in the past year",
+                DateFilterType.AllTime => "全部时间",
+                DateFilterType.Today => "今天修改的包",
+                DateFilterType.PastWeek => "最近 7 天修改的包",
+                DateFilterType.PastMonth => "最近 30 天修改的包",
+                DateFilterType.Past3Months => "最近 90 天修改的包",
+                DateFilterType.PastYear => "最近一年修改的包",
                 DateFilterType.CustomRange when startDate.HasValue && endDate.HasValue => 
-                    $"Showing packages from {startDate.Value:MMM dd, yyyy} to {endDate.Value:MMM dd, yyyy}",
+                    $"{startDate.Value:yyyy-MM-dd} 至 {endDate.Value:yyyy-MM-dd}",
                 DateFilterType.CustomRange when startDate.HasValue => 
-                    $"Showing packages from {startDate.Value:MMM dd, yyyy} onwards",
+                    $"从 {startDate.Value:yyyy-MM-dd} 起",
                 DateFilterType.CustomRange when endDate.HasValue => 
-                    $"Showing packages up to {endDate.Value:MMM dd, yyyy}",
-                _ => "Showing packages from all time periods"
+                    $"截至 {endDate.Value:yyyy-MM-dd}",
+                _ => "全部时间"
             };
         }
     }

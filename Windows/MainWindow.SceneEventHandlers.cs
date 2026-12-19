@@ -30,11 +30,11 @@ namespace VPM
             {
                 string content = selectedItem.Content.ToString();
                 
-                // Extract mode from content (e.g., "📦 Packages" -> "Packages")
+                // Extract mode from content (e.g., "📦 资源包" -> "Packages")
                 string newMode = content switch
                 {
-                    "📦 Packages" => "Packages",
-                    "🎨 Custom" => "Custom",
+                    "📦 资源包" => "Packages",
+                    "🎨 自定义" => "Custom",
                     _ => "Packages"
                 };
                 
@@ -100,9 +100,9 @@ namespace VPM
             {
                 string displayText = mode switch
                 {
-                    "Packages" => "📦 Packages",
-                    "Custom" => "🎨 Custom",
-                    _ => "📦 Packages"
+                    "Packages" => "📦 资源包",
+                    "Custom" => "🎨 自定义",
+                    _ => "📦 资源包"
                 };
                 
                 for (int i = 0; i < ContentModeDropdown.Items.Count; i++)
@@ -193,7 +193,7 @@ namespace VPM
                     CustomAtomSearchClearButton.Visibility = Visibility.Collapsed;
                 
                 PackageSortButton.IsEnabled = true;
-                PackageSortButton.ToolTip = "Sort (Scroll to navigate)";
+                PackageSortButton.ToolTip = "排序（滚轮切换）";
                 
                 DependenciesTabsContainer.Visibility = Visibility.Visible;
                 DependentsTab.Visibility = Visibility.Collapsed;
@@ -617,7 +617,7 @@ namespace VPM
 
             var contextMenu = new ContextMenu();
 
-            var copyItem = new MenuItem { Header = "Copy" };
+            var copyItem = new MenuItem { Header = "复制" };
             copyItem.Click += (s, e) => CopySceneContent(dataGrid);
             contextMenu.Items.Add(copyItem);
 
@@ -1865,7 +1865,7 @@ namespace VPM
                     {
                         // Open folder and select the file
                         OpenFolderAndSelectFile(scene.FilePath);
-                        SetStatus($"Opened folder for: {scene.DisplayName}");
+                        SetStatus($"已打开所在目录 {scene.DisplayName}");
                         e.Handled = true;
                     }
                     else
@@ -1913,7 +1913,7 @@ namespace VPM
                     {
                         // Open folder and select the file
                         OpenFolderAndSelectFile(item.FilePath);
-                        SetStatus($"Opened folder for: {item.DisplayName}");
+                        SetStatus($"已打开所在目录 {item.DisplayName}");
                         e.Handled = true;
                     }
                     else

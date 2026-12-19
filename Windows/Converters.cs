@@ -84,7 +84,7 @@ namespace VPM.Windows
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
             if (value == null)
-                return "📥 Load";
+                return "📥 加载";
 
             try
             {
@@ -95,7 +95,7 @@ namespace VPM.Windows
             }
             catch
             {
-                return "📥 Load";
+                return "📥 加载";
             }
         }
 

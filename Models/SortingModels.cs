@@ -8,39 +8,39 @@ namespace VPM.Models
     /// </summary>
     public enum PackageSortOption
     {
-        [Description("Name")]
+        [Description("名称")]
         Name,
-        [Description("Date")]
+        [Description("日期")]
         Date,
-        [Description("Size")]
+        [Description("大小")]
         Size,
-        [Description("Dependencies")]
+        [Description("依赖项")]
         Dependencies,
-        [Description("Dependents")]
+        [Description("引用方")]
         Dependents,
-        [Description("Status")]
+        [Description("状态")]
         Status,
-        [Description("Morphs")]
+        [Description("变形")]
         Morphs,
-        [Description("Hair")]
+        [Description("毛发")]
         Hair,
-        [Description("Clothing")]
+        [Description("服装")]
         Clothing,
-        [Description("Scenes")]
+        [Description("场景")]
         Scenes,
-        [Description("Looks")]
+        [Description("外观")]
         Looks,
-        [Description("Poses")]
+        [Description("姿势")]
         Poses,
-        [Description("Assets")]
+        [Description("资产")]
         Assets,
-        [Description("Scripts")]
+        [Description("脚本")]
         Scripts,
-        [Description("Plugins")]
+        [Description("插件")]
         Plugins,
-        [Description("SubScenes")]
+        [Description("子场景")]
         SubScenes,
-        [Description("Skins")]
+        [Description("皮肤")]
         Skins
     }
 
@@ -49,15 +49,15 @@ namespace VPM.Models
     /// </summary>
     public enum SceneSortOption
     {
-        [Description("Name")]
+        [Description("名称")]
         Name,
-        [Description("Date")]
+        [Description("日期")]
         Date,
-        [Description("Size")]
+        [Description("大小")]
         Size,
-        [Description("Dependencies")]
+        [Description("依赖项")]
         Dependencies,
-        [Description("Atoms")]
+        [Description("原子数")]
         Atoms
     }
 
@@ -66,17 +66,17 @@ namespace VPM.Models
     /// </summary>
     public enum PresetSortOption
     {
-        [Description("Name")]
+        [Description("名称")]
         Name,
-        [Description("Date")]
+        [Description("日期")]
         Date,
-        [Description("Size")]
+        [Description("大小")]
         Size,
-        [Description("Category")]
+        [Description("分类")]
         Category,
-        [Description("Subfolder")]
+        [Description("子目录")]
         Subfolder,
-        [Description("Status")]
+        [Description("状态")]
         Status
     }
 
@@ -85,9 +85,9 @@ namespace VPM.Models
     /// </summary>
     public enum DependencySortOption
     {
-        [Description("Name")]
+        [Description("名称")]
         Name,
-        [Description("Status")]
+        [Description("状态")]
         Status
     }
 
@@ -96,9 +96,9 @@ namespace VPM.Models
     /// </summary>
     public enum FilterSortOption
     {
-        [Description("Name")]
+        [Description("名称")]
         Name,
-        [Description("Count")]
+        [Description("数量")]
         Count
     }
 

@@ -62,7 +62,7 @@ namespace VPM.Windows
             
             InitializeComponent();
             if (_scanControl?.IsWhitelistMode == true && UnloadOthersCheckBox != null)
-                UnloadOthersCheckBox.Content = "Exclusive: replace scan set";
+                UnloadOthersCheckBox.Content = "独占模式，替换当前扫描列表";
             LoadPlaylists();
             _hasUnsavedChanges = false;
             UpdateUIState();
@@ -181,7 +181,7 @@ namespace VPM.Windows
 
             if (_playlistPackagesView == null)
             {
-                PackageCountTextBlock.Text = "0 items";
+                PackageCountTextBlock.Text = "0 项";
                 return;
             }
 
@@ -222,7 +222,7 @@ namespace VPM.Windows
             PlaylistDescriptionTextBox.Text = "";
             UnloadOthersCheckBox.IsChecked = false;
             PlaylistPackagesListBox.ItemsSource = null;
-            PackageCountTextBlock.Text = "0 items";
+            PackageCountTextBlock.Text = "0 项";
 
             if (PlaylistPackagesSearchBox != null)
                 PlaylistPackagesSearchBox.Text = "";
@@ -519,8 +519,8 @@ namespace VPM.Windows
                 return;
 
             var result = DarkMessageBox.Show(
-                $"Are you sure you want to delete the playlist \"{_currentPlaylist.Name}\"?",
-                "Delete Playlist",
+                $"确定删除播放列表“{_currentPlaylist.Name}”吗？",
+                "删除播放列表",
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Question);
 
@@ -549,8 +549,8 @@ namespace VPM.Windows
                 return;
 
             var result = DarkMessageBox.Show(
-                $"Are you sure you want to delete the playlist \"{playlist.Name}\"?",
-                "Delete Playlist",
+                $"确定删除播放列表“{playlist.Name}”吗？",
+                "删除播放列表",
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Question);
 
@@ -621,8 +621,8 @@ namespace VPM.Windows
             if (_hasUnsavedChanges)
             {
                 var saveResult = DarkMessageBox.Show(
-                    "You have unsaved changes.\n\nYes = Save & Activate\nNo = Activate Without Saving\nCancel = Go Back",
-                    "Unsaved Changes",
+                    "有未保存的更改。\n\n选择“是”保存并激活，选择“否”直接激活，选择“取消”返回。",
+                    "未保存的更改",
                     MessageBoxButton.YesNoCancel,
                     MessageBoxImage.Question);
 
@@ -649,13 +649,13 @@ namespace VPM.Windows
             }
 
             var result = DarkMessageBox.Show(
-                $"Activate playlist \"{_currentPlaylist.Name}\"?\n\n" +
+                $"激活播放列表“{_currentPlaylist.Name}”吗？\n\n" +
                 (_scanControl?.IsWhitelistMode == true
-                    ? $"This writes the VaM scan set from {_currentPlaylist.PackageKeys.Count} packages and their dependencies."
-                        + (_currentPlaylist.UnloadOtherPackages ? "\n\nExclusive: replaces the current scan set." : "\n\nAdditive: unions into the current scan set.")
-                    : $"This will load {_currentPlaylist.PackageKeys.Count} packages and their dependencies."
-                        + (_currentPlaylist.UnloadOtherPackages ? "\n\nPackages not in this playlist will be unloaded." : "")),
-                "Activate Playlist",
+                    ? $"将 {_currentPlaylist.PackageKeys.Count} 个包和依赖写入 VaM 扫描列表。"
+                        + (_currentPlaylist.UnloadOtherPackages ? "\n\n独占模式将替换当前扫描列表。" : "\n\n追加模式将合并到当前扫描列表。")
+                    : $"将加载 {_currentPlaylist.PackageKeys.Count} 个包及其依赖。"
+                        + (_currentPlaylist.UnloadOtherPackages ? "\n\n不在此播放列表中的包将被卸载。" : "")),
+                "激活播放列表",
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Question);
 
@@ -677,14 +677,14 @@ namespace VPM.Windows
                 var activationResult = await ActivatePlaylistAsync(_currentPlaylist);
 
                 var unloadText = _currentPlaylist.UnloadOtherPackages
-                    ? (_scanControl?.IsWhitelistMode == true ? "Exclusive: Yes" : "Unload others: Yes")
-                    : (_scanControl?.IsWhitelistMode == true ? "Exclusive: No" : "Unload others: No");
+                    ? (_scanControl?.IsWhitelistMode == true ? "独占模式已启用" : "卸载其他包")
+                    : (_scanControl?.IsWhitelistMode == true ? "独占模式已关闭" : "保留其他包");
                 var details = _scanControl?.IsWhitelistMode == true
                     ? $"{activationResult.Message}\n{unloadText}"
                     : $"Loaded: {activationResult.LoadedCount:N0}\nUnloaded: {activationResult.UnloadedCount:N0}\n{unloadText}";
 
                 DarkMessageBox.Show(
-                    $"Playlist activated successfully!\n\n{details}",
+                    $"播放列表已激活！\n\n{details}",
                     "Success",
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
@@ -692,7 +692,7 @@ namespace VPM.Windows
             }
             catch (Exception ex)
             {
-                DarkMessageBox.Show($"Error activating playlist: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                DarkMessageBox.Show($"激活播放列表失败 {ex.Message}", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
             }
             finally
             {
@@ -808,8 +808,8 @@ namespace VPM.Windows
             if (_hasUnsavedChanges)
             {
                 var result = DarkMessageBox.Show(
-                    "You have unsaved changes. Do you want to save before closing?",
-                    "Unsaved Changes",
+                    "有未保存的更改，关闭前保存吗？",
+                    "未保存的更改",
                     MessageBoxButton.YesNoCancel,
                     MessageBoxImage.Question);
 

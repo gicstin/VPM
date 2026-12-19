@@ -82,28 +82,28 @@ namespace VPM
             if (!installed)
             {
                 gold = true;
-                content = "🧩 Install VPB";
-                tooltip = "Install VPB plugin for VaM";
+                content = "🧩 安装 VPB";
+                tooltip = "为 VaM 安装 VPB 插件";
             }
             else if (pinned)
             {
                 gold = false;
-                content = "🧩 VPB pinned";
+                content = "🧩 VPB 已固定";
                 tooltip = string.IsNullOrWhiteSpace(pinnedVersion)
-                    ? "Pinned to an earlier VPB build — open to manage versions"
-                    : $"Pinned to VPB {pinnedVersion} — open to manage versions";
+                    ? "已固定到较早版本，点击管理版本"
+                    : $"已固定到 VPB {pinnedVersion}，点击管理版本";
             }
             else if (updateAvailable)
             {
                 gold = false;
-                content = "🧩 Update VPB";
-                tooltip = "Update VPB plugin";
+                content = "🧩 更新 VPB";
+                tooltip = "更新 VPB 插件";
             }
             else
             {
                 gold = false;
-                content = "🧩 Patch VaM";
-                tooltip = "Open VPB patcher";
+                content = "🧩 管理 VPB";
+                tooltip = "打开 VPB 补丁管理器";
             }
 
             VpbPatchToolbarButton.Content = content;
@@ -230,8 +230,8 @@ namespace VPM
             var sb = new System.Text.StringBuilder(lead);
             if (sb.Length > 0) sb.Append('\n');
             sb.Append(look.HasAnything
-                ? $"{look.CoveredPackageCount:N0} packages matched by VPB's data packs."
-                : "No data packs applied yet — apply them in VPB's gallery settings.");
+                ? $"VPB 数据包已匹配 {look.CoveredPackageCount:N0} 个包。"
+                : "尚未应用数据包，请在 VPB 图库设置中应用。");
 
             var provenance = look.ProvenanceBlock();
             if (provenance.Length > 0) sb.Append('\n').Append(provenance);
@@ -247,27 +247,27 @@ namespace VPM
             if (VpbLookSearchMenuItem != null)
             {
                 VpbLookSearchMenuItem.ToolTip = VpbDataPackTooltip(
-                    "Search the \"this looks like\" subject and category VPB's Look-A-Pedia data pack matched to "
-                    + "each package, so searching Jinx finds a look named Kinx.");
+                    "搜索 VPB 的 Look-A-Pedia 数据包匹配到的相似人物和分类。"
+                    + "例如搜索 Jinx 可以找到名为 Kinx 的外观。");
             }
 
             if (VpbLookFilterExpandedGrid != null)
             {
                 VpbLookFilterExpandedGrid.ToolTip = VpbDataPackTooltip(
-                    "Filter by the \"this looks like\" subject Look-A-Pedia matched to each package.");
+                    "按 Look-A-Pedia 匹配到的相似人物筛选。");
             }
 
             if (VpbHubCategoryFilterExpandedGrid != null)
             {
                 VpbHubCategoryFilterExpandedGrid.ToolTip = VpbDataPackTooltip(
-                    "Filter by the category the creator uploaded the var under on the Hub — so Scenes means "
-                    + "real scenes, and a clothing var shipped inside a scene still reads as Clothing.");
+                    "按作者上传资源时指定的 Hub 分类筛选。"
+                    + "例如，场景附带的服装仍归为服装。");
             }
 
             if (VpbHubTagFilterExpandedGrid != null)
             {
                 VpbHubTagFilterExpandedGrid.ToolTip = VpbDataPackTooltip(
-                    "Filter by the tags the creator put on the Hub resource this package came from.");
+                    "按作者添加到 Hub 资源页的标签筛选。");
             }
         }
 
@@ -704,7 +704,7 @@ namespace VPM
             var result = VpbRatingWriter.SetRatings(_selectedFolder, changes);
             if (!result.Success)
             {
-                DarkMessageBox.Show(result.Message, "VPB rating", MessageBoxButton.OK, MessageBoxImage.Warning);
+                DarkMessageBox.Show(result.Message, "VPB 评分", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -738,7 +738,7 @@ namespace VPM
             var result = VpbRatingWriter.SetFileRatings(_selectedFolder, changes);
             if (!result.Success)
             {
-                DarkMessageBox.Show(result.Message, "VPB rating", MessageBoxButton.OK, MessageBoxImage.Warning);
+                DarkMessageBox.Show(result.Message, "VPB 评分", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -777,7 +777,7 @@ namespace VPM
                 "VPB loads ratings once when VaM starts and rewrites the whole file when it saves, so a " +
                 "rating set here can be overwritten if you also rate something inside VPB before closing VaM.\n\n" +
                 "Rate anyway?",
-                "VaM is running",
+                "VaM 正在运行",
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Warning);
 
@@ -800,7 +800,7 @@ namespace VPM
                 rateMenuItem.IsEnabled = customTargets.Count > 0 && !string.IsNullOrEmpty(_selectedFolder);
                 if (!rateMenuItem.IsEnabled) return;
 
-                rateMenuItem.Header = customTargets.Count > 1 ? $"⭐ Rate {customTargets.Count} items in VPB" : "⭐ Rate in VPB";
+                rateMenuItem.Header = customTargets.Count > 1 ? $"⭐ 为 {customTargets.Count} 项评分" : "⭐ 在 VPB 中评分";
                 FillVpbRateMenuItems(rateMenuItem, customTargets.Select(t => t.VpbRating).Distinct().ToList());
                 return;
             }
@@ -809,7 +809,7 @@ namespace VPM
             rateMenuItem.IsEnabled = targets.Count > 0 && !string.IsNullOrEmpty(_selectedFolder);
             if (!rateMenuItem.IsEnabled) return;
 
-            rateMenuItem.Header = targets.Count > 1 ? $"⭐ Rate {targets.Count} packages in VPB" : "⭐ Rate in VPB";
+            rateMenuItem.Header = targets.Count > 1 ? $"⭐ 为 {targets.Count} 个包评分" : "⭐ 在 VPB 中评分";
             FillVpbRateMenuItems(rateMenuItem, targets.Select(t => t.VpbRating).Distinct().ToList());
         }
 
@@ -830,7 +830,7 @@ namespace VPM
             }
 
             rateMenuItem.Items.Add(new Separator());
-            var clear = new MenuItem { Header = "Clear rating", Tag = 0, IsChecked = current == 0 };
+            var clear = new MenuItem { Header = "清除评分", Tag = 0, IsChecked = current == 0 };
             clear.Click += VpbRate_Click;
             rateMenuItem.Items.Add(clear);
         }
@@ -850,9 +850,9 @@ namespace VPM
             tagsMenuItem.IsEnabled = keys.Count > 0 && !string.IsNullOrEmpty(_selectedFolder);
             if (!tagsMenuItem.IsEnabled) return;
 
-            tagsMenuItem.Header = count > 1 ? $"🏷 VPB Tags ({count} {noun})" : "🏷 VPB Tags";
+            tagsMenuItem.Header = count > 1 ? $"🏷 VPB 标签（{count} 项）" : "🏷 VPB 标签";
 
-            var editItem = new MenuItem { Header = "🏷 Edit tags…" };
+            var editItem = new MenuItem { Header = "🏷 编辑标签…" };
             editItem.Click += EditVpbTags_Click;
             tagsMenuItem.Items.Add(editItem);
 
@@ -876,7 +876,7 @@ namespace VPM
                     : keys.Count(u => _vpbData.HasTag(u, tag));
                 var item = new MenuItem
                 {
-                    Header = carrying > 0 && carrying < keys.Count ? $"{tag}  ({carrying} of {keys.Count})" : tag,
+                    Header = carrying > 0 && carrying < keys.Count ? $"{tag}  ({carrying}/{keys.Count})" : tag,
                     Tag = tag,
                     IsCheckable = false,
                     IsChecked = carrying == keys.Count
@@ -1127,7 +1127,7 @@ namespace VPM
             {
                 VpbTagsScopeText.Text = _currentContentMode == "Custom"
                     ? "Select an item to manage its VPB tags"
-                    : "Select a package to manage its VPB tags";
+                    : "选择一个包管理其 VPB 标签";
                 if (VpbCurrentTagsPanel != null) VpbCurrentTagsPanel.ItemsSource = null;
                 if (VpbTagSuggestionList != null) VpbTagSuggestionList.ItemsSource = null;
                 if (VpbHubTagsPanel != null) VpbHubTagsPanel.ItemsSource = null;
