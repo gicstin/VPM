@@ -94,7 +94,7 @@ namespace VPM
                     {
                         CustomMessageBox.Show(
                             $"Failed to check for updates: {ex.Message}",
-                            "错误",
+                            UiText.Get("Error"),
                             MessageBoxButton.OK,
                             MessageBoxImage.Error);
                     });

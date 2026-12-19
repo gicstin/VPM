@@ -259,7 +259,7 @@ namespace VPM
                     var imageInfo = new TextBlock
                     {
                         Text = $"Dimensions: {bitmap.PixelWidth} × {bitmap.PixelHeight}\n" +
-                               $"大小　{FormatHelper.FormatFileSize(imageBytes.Length)}\n" +
+                               (UiText.IsChinese ? $"大小　{FormatHelper.FormatFileSize(imageBytes.Length)}\n" : $"Size: {FormatHelper.FormatFileSize(imageBytes.Length)}\n") +
                                $"Format: {Path.GetExtension(filePath).ToUpperInvariant()}",
                         FontSize = 11,
                         Foreground = Brushes.Gray,
@@ -294,8 +294,8 @@ namespace VPM
                 // Audio file info
                 var audioInfo = new TextBlock
                 {
-                    Text = $"音频文件　{Path.GetFileName(filePath)}\n" +
-                           $"大小　{FormatHelper.FormatFileSize(audioBytes.Length)}\n" +
+                    Text = (UiText.IsChinese ? $"音频文件　{Path.GetFileName(filePath)}\n" : $"Audio File: {Path.GetFileName(filePath)}\n") +
+                           (UiText.IsChinese ? $"大小　{FormatHelper.FormatFileSize(audioBytes.Length)}\n" : $"Size: {FormatHelper.FormatFileSize(audioBytes.Length)}\n") +
                            $"Format: {Path.GetExtension(filePath).ToUpperInvariant()}",
                     FontSize = 12,
                     Margin = new Thickness(0, 0, 0, 16),
@@ -305,7 +305,7 @@ namespace VPM
                 // Play button
                 var playButton = new Button
                 {
-                    Content = "▶ 播放音频",
+                    Content = UiText.Get("PlayAudio"),
                     Width = 120,
                     Height = 35,
                     FontSize = 12,
@@ -317,7 +317,7 @@ namespace VPM
                 // Note about external player
                 var note = new TextBlock
                 {
-                    Text = "将在默认播放器中打开音频",
+                    Text = UiText.Get("AudioWillOpenInYourDefaultMediaPlayer"),
                     FontSize = 10,
                     Foreground = Brushes.Gray,
                     FontStyle = FontStyles.Italic,
@@ -781,7 +781,7 @@ namespace VPM
                 {
                     Text = $"File: {Path.GetFileName(filePath)}\n" +
                            $"Type: {Path.GetExtension(filePath).ToUpperInvariant()}\n" +
-                           $"大小　{FormatHelper.FormatFileSize(fileSize)}\n\n" +
+                           (UiText.IsChinese ? $"大小　{FormatHelper.FormatFileSize(fileSize)}\n\n" : $"Size: {FormatHelper.FormatFileSize(fileSize)}\n\n") +
                            "Preview not available for this file type",
                     FontSize = 12,
                     TextAlignment = TextAlignment.Center,
@@ -790,7 +790,7 @@ namespace VPM
 
                 var openButton = new Button
                 {
-                    Content = "打开文件",
+                    Content = UiText.Get("OpenFile"),
                     Width = 100,
                     Height = 30,
                     Margin = new Thickness(0, 16, 0, 0)

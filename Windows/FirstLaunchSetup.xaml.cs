@@ -43,11 +43,11 @@ namespace VPM
                     DetectedPathText.Text = $"📝 {_selectedPath}";
                     
                     // Update manual selection title
-                    ManualSelectionTitle.Text = "或选择其他目录";
+                    ManualSelectionTitle.Text = UiText.Get("OrChooseADifferentFolder");
                     
                     // Enable continue button
                     ContinueButton.IsEnabled = true;
-                    StatusText.Text = "✓ 可使用检测到的目录继续";
+                    StatusText.Text = UiText.Get("ReadyToContinueWithDetectedPath");
                 }
                 else
                 {
@@ -65,10 +65,10 @@ namespace VPM
                             
                             AutoDetectedPanel.Visibility = Visibility.Visible;
                             DetectedPathText.Text = $"📝 {_selectedPath}";
-                            ManualSelectionTitle.Text = "或选择其他目录";
+                            ManualSelectionTitle.Text = UiText.Get("OrChooseADifferentFolder");
                             
                             ContinueButton.IsEnabled = true;
-                            StatusText.Text = "✓ 可使用检测到的目录继续";
+                            StatusText.Text = UiText.Get("ReadyToContinueWithDetectedPath");
                         }
                     }
                 }
@@ -105,7 +105,7 @@ namespace VPM
             // Use FolderBrowserDialog (Windows Forms) for better folder selection
             using (var dialog = new System.Windows.Forms.FolderBrowserDialog())
             {
-                dialog.Description = "选择包含 VaM.exe 和 AddonPackages 的 VaM 游戏目录";
+                dialog.Description = UiText.Get("SelectYourVaMGameFolderContainsVaMExe");
                 dialog.ShowNewFolderButton = false;
 
                 if (dialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
@@ -122,20 +122,20 @@ namespace VPM
 
                         // Enable continue button
                         ContinueButton.IsEnabled = true;
-                        StatusText.Text = "✓ 已选择有效的游戏目录";
+                        StatusText.Text = UiText.Get("ValidGameFolderSelected");
                     }
                     else
                     {
                         MessageBox.Show(
-                            "所选目录不是有效的 VaM 游戏目录。\n\n" +
-                            "请选择包含以下内容的目录\n" +
+                            UiText.Get("TheSelectedFolderDoesnTAppearToBe") +
+                            UiText.Get("PleaseSelectTheFolderThatContains") +
                             "• VaM.exe\n" +
-                            "• AddonPackages 文件夹",
-                            "游戏目录无效",
+                            UiText.Get("AddonPackagesFolder"),
+                            UiText.Get("InvalidGameFolder"),
                             MessageBoxButton.OK,
                             MessageBoxImage.Warning);
 
-                        StatusText.Text = "目录无效，请重新选择。";
+                        StatusText.Text = UiText.Get("InvalidFolderSelectedPleaseTryAgain");
                     }
                 }
             }
@@ -151,8 +151,8 @@ namespace VPM
             else
             {
                 MessageBox.Show(
-                    "请先选择有效的 VaM 游戏目录。",
-                    "未选择目录",
+                    UiText.Get("PleaseSelectAValidVaMGameFolderBefore"),
+                    UiText.Get("NoFolderSelected"),
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
             }

@@ -7,7 +7,7 @@
     xmlns:local="clr-namespace:VPM.Windows"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
-    Title="VPM - Hub 浏览器"
+    Title="{DynamicResource Ui.VPMHubBrowser}"
     Width="1400"
     Height="900"
     Background="#FF202020"
@@ -17,9 +17,16 @@
     mc:Ignorable="d">
 
     <Window.Resources>
-        <app:ChineseLabels x:Key="ChineseLabels" />
+        <app:LocalizedLabelConverter x:Key="LocalizedLabelConverter" />
         <DataTemplate x:Key="OptionText">
-            <TextBlock Text="{Binding Converter={StaticResource ChineseLabels}}" />
+            <TextBlock>
+                <TextBlock.Text>
+                    <MultiBinding Converter="{StaticResource LocalizedLabelConverter}" ConverterParameter="Hub" Mode="OneWay">
+                        <Binding />
+                        <Binding Source="{x:Static app:UiText.Current}" Path="Language" />
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
         </DataTemplate>
         <BooleanToVisibilityConverter x:Key="BoolToVis" />
         <local:InverseBooleanToVisibilityConverter x:Key="InverseBoolToVis" />
@@ -399,7 +406,7 @@
                 Click="ToggleOverviewPanel_Click"
                 Content="◀"
                 FontSize="10"
-                ToolTip="隐藏概览面板">
+                ToolTip="{DynamicResource Ui.HideOverviewPanel}">
                 <Button.Resources>
                     <Style TargetType="Border">
                         <Setter Property="CornerRadius" Value="0,4,4,0" />
@@ -425,26 +432,26 @@
                         <RadioButton
                             x:Name="TabOverview"
                             Click="OverviewTab_Click"
-                            Content="📄 概览"
+                            Content="{DynamicResource Ui.Overview}"
                             GroupName="OverviewTabs"
                             IsChecked="True"
                             Style="{StaticResource DetailTabStyle}" />
                         <RadioButton
                             x:Name="TabUpdates"
                             Click="OverviewTab_Click"
-                            Content="🔄 更新"
+                            Content="{DynamicResource Ui.Updates}"
                             GroupName="OverviewTabs"
                             Style="{StaticResource DetailTabStyle}" />
                         <RadioButton
                             x:Name="TabReviews"
                             Click="OverviewTab_Click"
-                            Content="⭐ 评价"
+                            Content="{DynamicResource Ui.Reviews}"
                             GroupName="OverviewTabs"
                             Style="{StaticResource DetailTabStyle}" />
                         <RadioButton
                             x:Name="TabDiscussion"
                             Click="OverviewTab_Click"
-                            Content="💬 讨论"
+                            Content="{DynamicResource Ui.Discussion}"
                             GroupName="OverviewTabs"
                             Style="{StaticResource DetailTabStyle}" />
                     </StackPanel>
@@ -463,7 +470,7 @@
                                 HorizontalAlignment="Center"
                                 FontSize="14"
                                 Foreground="{StaticResource DarkText}"
-                                Text="正在加载…" />
+                                Text="{DynamicResource Ui.Loading}" />
                             <ProgressBar
                                 Width="200"
                                 Height="4"
@@ -496,7 +503,7 @@
                                 HorizontalAlignment="Center"
                                 FontSize="14"
                                 Foreground="{StaticResource DarkTextSecondary}"
-                                Text="选择资源查看概览"
+                                Text="{DynamicResource Ui.SelectAResourceToViewItsOverview}"
                                 TextAlignment="Center"
                                 TextWrapping="Wrap" />
                         </StackPanel>
@@ -522,7 +529,7 @@
                                 HorizontalAlignment="Center"
                                 FontSize="14"
                                 Foreground="{StaticResource DarkText}"
-                                Text="无法加载内容"
+                                Text="{DynamicResource Ui.UnableToLoadContent}"
                                 TextAlignment="Center"
                                 TextWrapping="Wrap" />
                             <Button
@@ -530,7 +537,7 @@
                                 Margin="0,16,0,0"
                                 Padding="16,8"
                                 Click="OpenInBrowser_Click"
-                                Content="🔗 在浏览器中打开" />
+                                Content="{DynamicResource Ui.OpenInBrowser}" />
                         </StackPanel>
                     </Border>
                 </Grid>
@@ -605,25 +612,25 @@
                         <RadioButton
                             x:Name="TabWorkBrowse"
                             Click="WorkViewTab_Click"
-                            Content="浏览"
+                            Content="{DynamicResource Ui.Browse}"
                             GroupName="HubWorkView"
                             IsChecked="True"
                             Style="{StaticResource HubSegmentRadioStyle}"
-                            ToolTip="浏览 Hub 资源 (Ctrl+1)" />
+                            ToolTip="{DynamicResource Ui.BrowseHubResourcesCtrl1}" />
                         <RadioButton
                             x:Name="TabWorkUpdates"
                             Click="WorkViewTab_Click"
-                            Content="更新"
+                            Content="{DynamicResource Ui.Updates2}"
                             GroupName="HubWorkView"
                             Style="{StaticResource HubSegmentRadioStyle}"
-                            ToolTip="仓库中有新版的包 (Ctrl+2)" />
+                            ToolTip="{DynamicResource Ui.PackagesInYourLibraryWithNewerHubVersions}" />
                         <RadioButton
                             x:Name="TabWorkMissing"
                             Click="WorkViewTab_Click"
-                            Content="缺失"
+                            Content="{DynamicResource Ui.Missing}"
                             GroupName="HubWorkView"
                             Style="{StaticResource HubSegmentRadioStyle}"
-                            ToolTip="本地缺失的依赖项 (Ctrl+3)" />
+                            ToolTip="{DynamicResource Ui.DependenciesReferencedByYourLibraryThatAreNot}" />
                     </StackPanel>
 
                     <Grid
@@ -651,7 +658,7 @@
                             FontSize="13"
                             Foreground="{StaticResource DarkTextSecondary}"
                             IsHitTestVisible="False"
-                            Text="搜索标题、作者、标签…"
+                            Text="{DynamicResource Ui.SearchTitlesCreatorsTags}"
                             Visibility="Visible" />
                         <Button
                             x:Name="ClearSearchButton"
@@ -666,7 +673,7 @@
                             Content="✕"
                             FontSize="12"
                             Foreground="{StaticResource DarkTextSecondary}"
-                            ToolTip="清除搜索"
+                            ToolTip="{DynamicResource Ui.ClearSearch}"
                             Visibility="{Binding ClearSearchVisibility}">
                             <Button.Style>
                                 <Style TargetType="Button">
@@ -747,7 +754,7 @@
                                 </Style>
                             </Button.Style>
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="⬇ 下载 " />
+                                <TextBlock Text="{DynamicResource Ui.Downloads}" />
                                 <TextBlock
                                     x:Name="DownloadQueueCountText"
                                     FontWeight="Bold"
@@ -764,10 +771,10 @@
                         Padding="12,0"
                         Command="{Binding RefreshCommand}"
                         FontSize="14"
-                        ToolTip="刷新">
+                        ToolTip="{DynamicResource Ui.Refresh}">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock x:Name="RefreshButtonIcon" Margin="0,0,6,0" Text="🔄" />
-                            <TextBlock x:Name="RefreshButtonLabel" Text="刷新" />
+                            <TextBlock x:Name="RefreshButtonLabel" Text="{DynamicResource Ui.Refresh}" />
                         </StackPanel>
                     </Button>
 
@@ -781,7 +788,7 @@
                             Margin="0,0,4,0"
                             Padding="12,0"
                             Command="{Binding PrevPageCommand}"
-                            Content="◀ 上一页" />
+                            Content="{DynamicResource Ui.Prev}" />
                         <StackPanel
                             Margin="4,0"
                             VerticalAlignment="Center"
@@ -791,7 +798,7 @@
                                 Margin="0,0,4,0"
                                 VerticalAlignment="Center"
                                 Foreground="{StaticResource DarkText}"
-                                Text="页" />
+                                Text="{DynamicResource Ui.Page}" />
                             <TextBox
                                 x:Name="PageNumberBox"
                                 Width="40"
@@ -820,7 +827,7 @@
                             Margin="4,0,0,0"
                             Padding="12,0"
                             Command="{Binding NextPageCommand}"
-                            Content="下一页 ▶" />
+                            Content="{DynamicResource Ui.Next}" />
                         <TextBlock
                             x:Name="TotalCountText"
                             Margin="12,0,0,0"
@@ -846,7 +853,7 @@
                             Margin="0,0,4,0"
                             VerticalAlignment="Center"
                             Foreground="{StaticResource DarkText}"
-                            Text="范围" />
+                            Text="{DynamicResource Ui.Scope}" />
                         <ComboBox
                             x:Name="HostedOptionFilter"
                             MinWidth="160"
@@ -865,7 +872,7 @@
                             Margin="0,0,4,0"
                             VerticalAlignment="Center"
                             Foreground="{StaticResource DarkText}"
-                            Text="分类" />
+                            Text="{DynamicResource Ui.Category}" />
                         <ComboBox
                             x:Name="CategoryFilter"
                             Width="110"
@@ -883,7 +890,7 @@
                             Margin="0,0,4,0"
                             VerticalAlignment="Center"
                             Foreground="{StaticResource DarkText}"
-                            Text="作者" />
+                            Text="{DynamicResource Ui.Creator}" />
                         <ComboBox
                             x:Name="CreatorFilter"
                             Width="160"
@@ -903,7 +910,7 @@
                             Margin="0,0,4,0"
                             VerticalAlignment="Center"
                             Foreground="{StaticResource DarkText}"
-                            Text="类型" />
+                            Text="{DynamicResource Ui.Type}" />
                         <ComboBox
                             x:Name="PayTypeFilter"
                             Width="75"
@@ -921,7 +928,7 @@
                             Margin="0,0,4,0"
                             VerticalAlignment="Center"
                             Foreground="{StaticResource DarkText}"
-                            Text="排序" />
+                            Text="{DynamicResource Ui.Sort}" />
                         <ComboBox
                             x:Name="SortFilter"
                             Width="140"
@@ -939,7 +946,7 @@
                             Margin="0,0,4,0"
                             VerticalAlignment="Center"
                             Foreground="{StaticResource DarkText}"
-                            Text="次序" />
+                            Text="{DynamicResource Ui.Then}" />
                         <ComboBox
                             x:Name="SortSecondaryFilter"
                             Width="110"
@@ -957,7 +964,7 @@
                             Margin="0,0,4,0"
                             VerticalAlignment="Center"
                             Foreground="{StaticResource DarkText}"
-                            Text="标签" />
+                            Text="{DynamicResource Ui.Tags}" />
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="110" />
@@ -990,7 +997,7 @@
                                 </ToggleButton.Template>
                                 <TextBlock
                                     x:Name="TagsDisplayText"
-                                    Text="全部"
+                                    Text="{DynamicResource Ui.All}"
                                     TextTrimming="CharacterEllipsis" />
                             </ToggleButton>
 
@@ -1090,7 +1097,7 @@
                         x:Name="OnlyDownloadableCheck"
                         Margin="0,0,12,0"
                         VerticalAlignment="Center"
-                        Content="仅可下载"
+                        Content="{DynamicResource Ui.OnlyDownloadable}"
                         Foreground="{StaticResource DarkText}"
                         IsChecked="False"
                         IsEnabled="False"
@@ -1106,35 +1113,35 @@
                             VerticalAlignment="Center"
                             FontSize="12"
                             Foreground="{StaticResource DarkTextSecondary}"
-                            Text="仓库" />
+                            Text="{DynamicResource Ui.Library}" />
                         <RadioButton
                             x:Name="FilterLibAll"
                             Click="LibraryFilter_Click"
-                            Content="全部"
+                            Content="{DynamicResource Ui.All}"
                             GroupName="HubLibraryFilter"
                             IsChecked="True"
                             Style="{StaticResource HubSegmentRadioStyle}" />
                         <RadioButton
                             x:Name="FilterLibNotInLibrary"
                             Click="LibraryFilter_Click"
-                            Content="仓库中没有"
+                            Content="{DynamicResource Ui.NotInLibrary}"
                             GroupName="HubLibraryFilter"
                             Style="{StaticResource HubSegmentRadioStyle}"
-                            ToolTip="隐藏本地已有的资源" />
+                            ToolTip="{DynamicResource Ui.HideResourcesAlreadyOnDisk}" />
                         <RadioButton
                             x:Name="FilterLibUpdates"
                             Click="LibraryFilter_Click"
-                            Content="更新"
+                            Content="{DynamicResource Ui.Updates2}"
                             GroupName="HubLibraryFilter"
                             Style="{StaticResource HubSegmentRadioStyle}"
-                            ToolTip="仅显示本页有新版的资源" />
+                            ToolTip="{DynamicResource Ui.OnlyResourcesOnThisPageWithANewer}" />
                         <RadioButton
                             x:Name="FilterLibMissing"
                             Click="LibraryFilter_Click"
-                            Content="缺失依赖"
+                            Content="{DynamicResource Ui.MissingDeps}"
                             GroupName="HubLibraryFilter"
                             Style="{StaticResource HubSegmentRadioStyle}"
-                            ToolTip="仅显示本页缺少依赖的资源" />
+                            ToolTip="{DynamicResource Ui.OnlyResourcesOnThisPageWithMissingDependencies}" />
                     </StackPanel>
                 </WrapPanel>
 
@@ -1161,7 +1168,7 @@
                             Margin="0,0,8,0"
                             VerticalAlignment="Center"
                             Foreground="{StaticResource DarkTextSecondary}"
-                            Text="当前筛选" />
+                            Text="{DynamicResource Ui.Active}" />
 
                         <ItemsControl x:Name="ActiveFiltersItems" Grid.Column="1">
                             <ItemsControl.ItemsPanel>
@@ -1193,7 +1200,7 @@
                             Margin="8,0,0,0"
                             Padding="12,4"
                             Click="ClearAllFilters_Click"
-                            Content="全部清除" />
+                            Content="{DynamicResource Ui.ClearAll}" />
                     </Grid>
                 </Border>
 
@@ -1220,7 +1227,7 @@
                                     HorizontalAlignment="Center"
                                     FontSize="16"
                                     Foreground="{StaticResource DarkText}"
-                                    Text="正在加载…" />
+                                    Text="{DynamicResource Ui.Loading}" />
                                 <ProgressBar
                                     Width="200"
                                     Height="20"
@@ -1249,20 +1256,20 @@
                                     HorizontalAlignment="Center"
                                     FontSize="16"
                                     Foreground="{StaticResource DarkText}"
-                                    Text="未找到结果"
+                                    Text="{DynamicResource Ui.NoResultsFound}"
                                     TextAlignment="Center" />
                                 <TextBlock
                                     Margin="0,6,0,0"
                                     HorizontalAlignment="Center"
                                     FontSize="12"
                                     Foreground="{StaticResource DarkTextSecondary}"
-                                    Text="请调整筛选条件或清空搜索。"
+                                    Text="{DynamicResource Ui.TryAdjustingFiltersOrClearingSearch}"
                                     TextAlignment="Center" />
                                 <Button
                                     Margin="0,14,0,0"
                                     Padding="16,0"
                                     Command="{Binding ClearAllFiltersCommand}"
-                                    Content="清除全部筛选" />
+                                    Content="{DynamicResource Ui.ClearAllFilters}" />
                             </StackPanel>
                         </Border>
 
@@ -1286,7 +1293,7 @@
                                     HorizontalAlignment="Center"
                                     FontSize="16"
                                     Foreground="{StaticResource DarkText}"
-                                    Text="无法加载结果"
+                                    Text="{DynamicResource Ui.CouldNotLoadResults}"
                                     TextAlignment="Center" />
                                 <TextBlock
                                     x:Name="ErrorResultsText"
@@ -1305,12 +1312,12 @@
                                     <Button
                                         Padding="16,8"
                                         Command="{Binding SearchCommand}"
-                                        Content="重试" />
+                                        Content="{DynamicResource Ui.Retry}" />
                                     <Button
                                         Margin="10,0,0,0"
                                         Padding="16,8"
                                         Command="{Binding ClearAllFiltersCommand}"
-                                        Content="清除筛选" />
+                                        Content="{DynamicResource Ui.ClearFilters}" />
                                 </StackPanel>
                             </StackPanel>
                         </Border>
@@ -1419,7 +1426,7 @@
                                                     HorizontalAlignment="Center"
                                                     VerticalAlignment="Center"
                                                     Foreground="#909090"
-                                                    Text="暂无预览">
+                                                    Text="{DynamicResource Ui.NoPreview}">
                                                     <TextBlock.Style>
                                                         <Style TargetType="TextBlock">
                                                             <Setter Property="Visibility" Value="Collapsed" />
@@ -1451,7 +1458,7 @@
                                                         <TextBlock
                                                             FontSize="10"
                                                             Foreground="White"
-                                                            Text="✓ 已入库" />
+                                                            Text="{DynamicResource Ui.InLibrary}" />
                                                     </Border>
                                                     <Border
                                                         Margin="4,0,0,0"
@@ -1462,7 +1469,7 @@
                                                         <TextBlock
                                                             FontSize="10"
                                                             Foreground="White"
-                                                            Text="⬆ 更新" />
+                                                            Text="{DynamicResource Ui.Update}" />
                                                     </Border>
                                                 </StackPanel>
 
@@ -1502,12 +1509,12 @@
                                                         Padding="4,2"
                                                         Background="#795548"
                                                         CornerRadius="2"
-                                                        ToolTip="需要外部下载"
+                                                        ToolTip="{DynamicResource Ui.RequiresExternalDownload}"
                                                         Visibility="{Binding IsExternallyHosted, Converter={StaticResource BoolToVis}}">
                                                         <TextBlock
                                                             FontSize="10"
                                                             Foreground="White"
-                                                            Text="🔗 外部链接" />
+                                                            Text="{DynamicResource Ui.External2}" />
                                                     </Border>
                                                 </StackPanel>
 
@@ -1534,7 +1541,7 @@
                                                             FontSize="14"
                                                             FontWeight="SemiBold"
                                                             Foreground="#E0E0E0"
-                                                            ToolTip="下载或更新资源包及其依赖"
+                                                            ToolTip="{DynamicResource Ui.DownloadOrUpdatePackageAndDependencies}"
                                                             Visibility="{Binding ShowsCardDownloadAll, Converter={StaticResource BoolToVis}}">
                                                             <Button.Template>
                                                                 <ControlTemplate TargetType="Button">
@@ -1646,7 +1653,7 @@
                                                         Padding="3,0"
                                                         Background="#607D8B"
                                                         CornerRadius="3"
-                                                        ToolTip="在系统浏览器中打开">
+                                                        ToolTip="{DynamicResource Ui.OpenInSystemBrowser}">
                                                         <Border.Style>
                                                             <Style TargetType="Border">
                                                                 <Setter Property="Visibility" Value="Visible" />
@@ -1723,7 +1730,7 @@
                                                         Margin="0,0,10,0"
                                                         FontSize="11"
                                                         Foreground="{StaticResource DarkTextSecondary}"
-                                                        ToolTip="下载次数">
+                                                        ToolTip="{DynamicResource Ui.DownloadCount}">
                                                         <Run Text="⬇" />
                                                         <Run Text="{Binding DownloadCount, Mode=OneWay}" />
                                                     </TextBlock>
@@ -1734,7 +1741,7 @@
                                                         Margin="0,0,10,0"
                                                         FontSize="11"
                                                         Foreground="{StaticResource DarkTextSecondary}"
-                                                        ToolTip="评分（评分人数）">
+                                                        ToolTip="{DynamicResource Ui.RatingNumberOfRatings}">
                                                         <Run Text="⭐" />
                                                         <Run Text="{Binding RatingDisplay, Mode=OneWay}" />
                                                     </TextBlock>
@@ -1819,14 +1826,14 @@
                                     HorizontalAlignment="Center"
                                     FontSize="14"
                                     Foreground="{StaticResource DarkText}"
-                                    Text="没有资源符合当前仓库筛选条件。"
+                                    Text="{DynamicResource Ui.NoResultsMatchThisLibraryFilter}"
                                     TextAlignment="Center"
                                     TextWrapping="Wrap" />
                                 <Button
                                     Margin="0,14,0,0"
                                     Padding="16,0"
                                     Click="ShowAllLibraryFilter_Click"
-                                    Content="显示本页全部资源" />
+                                    Content="{DynamicResource Ui.ShowAllOnThisPage}" />
                             </StackPanel>
                         </Border>
                             </Grid>
@@ -1856,32 +1863,32 @@
                                             VerticalAlignment="Center"
                                             FontSize="12"
                                             Foreground="{StaticResource DarkTextSecondary}"
-                                            Text="正在检查更新…" />
+                                            Text="{DynamicResource Ui.CheckingForUpdates}" />
                                     </StackPanel>
                                     <TextBlock
                                         VerticalAlignment="Center"
                                         FontSize="13"
                                         FontWeight="SemiBold"
                                         Foreground="{StaticResource DarkText}"
-                                        Text="仓库更新" />
+                                        Text="{DynamicResource Ui.LibraryUpdates}" />
                                     <Button
                                         x:Name="UpdatesDownloadSelectedButton"
                                         Margin="12,0,0,0"
                                         Padding="12,4"
                                         Click="DownloadSelectedUpdates_Click"
-                                        Content="更新所选项" />
+                                        Content="{DynamicResource Ui.UpdateSelected}" />
                                     <Button
                                         x:Name="UpdatesDownloadAllButton"
                                         Margin="6,0,0,0"
                                         Padding="12,4"
                                         Click="DownloadAllUpdates_Click"
-                                        Content="全部更新" />
+                                        Content="{DynamicResource Ui.UpdateAll}" />
                                     <Button
                                         x:Name="UpdatesRefreshButton"
                                         Margin="6,0,0,0"
                                         Padding="12,4"
                                         Click="RefreshUpdates_Click"
-                                        Content="刷新" />
+                                        Content="{DynamicResource Ui.Refresh}" />
                                 </DockPanel>
                                 <DataGrid
                                     x:Name="UpdatesWorkGrid"
@@ -1914,19 +1921,19 @@
                                         <DataGridTextColumn
                                             Width="*"
                                             Binding="{Binding Filename}"
-                                            Header="资源包" />
+                                            Header="{DynamicResource Ui.Package}" />
                                         <DataGridTextColumn
                                             Width="110"
                                             Binding="{Binding VersionChange}"
-                                            Header="本地 → Hub" />
+                                            Header="{DynamicResource Ui.LocalHub}" />
                                         <DataGridTextColumn
                                             Width="90"
                                             Binding="{Binding FileSizeFormatted}"
-                                            Header="大小" />
+                                            Header="{DynamicResource Ui.Size}" />
                                         <DataGridTextColumn
                                             Width="160"
                                             Binding="{Binding Status}"
-                                            Header="状态" />
+                                            Header="{DynamicResource Ui.Status}" />
                                         <DataGridTemplateColumn Width="110" Header="">
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
@@ -1952,7 +1959,7 @@
                                         VerticalAlignment="Center"
                                         FontSize="14"
                                         Foreground="{StaticResource DarkText}"
-                                        Text="所有包均为最新版本。"
+                                        Text="{DynamicResource Ui.AllPackagesAreUpToDate}"
                                         TextAlignment="Center" />
                                 </Border>
                                 <Grid
@@ -1969,7 +1976,7 @@
                                             HorizontalAlignment="Center"
                                             FontSize="16"
                                             Foreground="{StaticResource DarkText}"
-                                            Text="正在检查更新…" />
+                                            Text="{DynamicResource Ui.CheckingForUpdates}" />
                                         <ProgressBar
                                             Width="200"
                                             Height="20"
@@ -2004,42 +2011,42 @@
                                             VerticalAlignment="Center"
                                             FontSize="12"
                                             Foreground="{StaticResource DarkTextSecondary}"
-                                            Text="正在查找缺失依赖…" />
+                                            Text="{DynamicResource Ui.ScanningForMissingDependencies}" />
                                     </StackPanel>
                                     <TextBlock
                                         VerticalAlignment="Center"
                                         FontSize="13"
                                         FontWeight="SemiBold"
                                         Foreground="{StaticResource DarkText}"
-                                        Text="缺失的依赖" />
+                                        Text="{DynamicResource Ui.MissingDependencies}" />
                                     <Button
                                         x:Name="MissingDownloadSelectedButton"
                                         Margin="12,0,0,0"
                                         Padding="12,4"
                                         Click="DownloadSelectedMissing_Click"
-                                        Content="下载所选项" />
+                                        Content="{DynamicResource Ui.DownloadSelected}" />
                                     <Button
                                         x:Name="MissingDownloadAllButton"
                                         Margin="6,0,0,0"
                                         Padding="12,4"
                                         Click="DownloadAllMissing_Click"
-                                        Content="下载 Hub 上的全部依赖" />
+                                        Content="{DynamicResource Ui.DownloadAllOnHub}" />
                                     <Button
                                         Margin="6,0,0,0"
                                         Padding="12,4"
                                         Click="MissingDepsSaveListButton_Click"
-                                        Content="保存列表" />
+                                        Content="{DynamicResource Ui.SaveList}" />
                                     <Button
                                         Margin="6,0,0,0"
                                         Padding="12,4"
                                         Click="MissingDepsCopyListButton_Click"
-                                        Content="复制列表" />
+                                        Content="{DynamicResource Ui.CopyList}" />
                                     <Button
                                         x:Name="MissingRefreshButton"
                                         Margin="6,0,0,0"
                                         Padding="12,4"
                                         Click="RefreshMissing_Click"
-                                        Content="刷新" />
+                                        Content="{DynamicResource Ui.Refresh}" />
                                 </DockPanel>
                                 <DataGrid
                                     x:Name="MissingWorkGrid"
@@ -2072,15 +2079,15 @@
                                         <DataGridTextColumn
                                             Width="*"
                                             Binding="{Binding Filename}"
-                                            Header="资源包" />
+                                            Header="{DynamicResource Ui.Package}" />
                                         <DataGridTextColumn
                                             Width="90"
                                             Binding="{Binding FileSizeFormatted}"
-                                            Header="大小" />
+                                            Header="{DynamicResource Ui.Size}" />
                                         <DataGridTextColumn
                                             Width="140"
                                             Binding="{Binding Status}"
-                                            Header="状态" />
+                                            Header="{DynamicResource Ui.Status}" />
                                         <DataGridTemplateColumn Width="120" Header="">
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
@@ -2106,7 +2113,7 @@
                                         VerticalAlignment="Center"
                                         FontSize="14"
                                         Foreground="{StaticResource DarkText}"
-                                        Text="没有缺失的依赖。"
+                                        Text="{DynamicResource Ui.NoMissingDependencies}"
                                         TextAlignment="Center"
                                         TextWrapping="Wrap" />
                                 </Border>
@@ -2124,7 +2131,7 @@
                                             HorizontalAlignment="Center"
                                             FontSize="16"
                                             Foreground="{StaticResource DarkText}"
-                                            Text="正在查找缺失依赖…" />
+                                            Text="{DynamicResource Ui.ScanningForMissingDependencies}" />
                                         <ProgressBar
                                             Width="200"
                                             Height="20"
@@ -2173,16 +2180,16 @@
                                             FontSize="13"
                                             FontWeight="SemiBold"
                                             Foreground="{StaticResource DarkText}"
-                                            Text="📥 下载队列" />
+                                            Text="{DynamicResource Ui.DownloadQueue}" />
                                         <Button
                                             x:Name="OpenDownloadingButton"
                                             Grid.Column="1"
                                             Margin="0,0,8,0"
                                             Padding="6,2"
                                             Click="OpenDownloading_Click"
-                                            Content="📂 查看详情"
+                                            Content="{DynamicResource Ui.ViewDetails}"
                                             FontSize="10"
-                                            ToolTip="打开下载资源的详情面板"
+                                            ToolTip="{DynamicResource Ui.OpenDetailPanelsForDownloadingResources}"
                                             Visibility="Collapsed">
                                             <Button.Style>
                                                 <Style TargetType="Button">
@@ -2273,7 +2280,7 @@
                                                             FontSize="14"
                                                             FontWeight="Bold"
                                                             Tag="{Binding}"
-                                                            ToolTip="取消下载"
+                                                            ToolTip="{DynamicResource Ui.CancelDownload}"
                                                             Visibility="{Binding CanCancel, Converter={StaticResource BoolToVis}}">
                                                             <Button.Style>
                                                                 <Style TargetType="Button">
@@ -2355,7 +2362,7 @@
                                         Padding="10,4"
                                         HorizontalAlignment="Right"
                                         Click="CancelAllDownloads_Click"
-                                        Content="全部取消"
+                                        Content="{DynamicResource Ui.CancelAll}"
                                         FontSize="11">
                                         <Button.Style>
                                             <Style TargetType="Button">
@@ -2412,7 +2419,7 @@
                     Click="TogglePanel_Click"
                     Content="▶"
                     FontSize="10"
-                    ToolTip="隐藏详情面板">
+                    ToolTip="{DynamicResource Ui.HideDetailsPanel}">
                     <Button.Resources>
                         <Style TargetType="Border">
                             <Setter Property="CornerRadius" Value="4,0,0,4" />
@@ -2467,7 +2474,7 @@
                                         Click="OpenResourceLandingInBrowser_Click"
                                         Cursor="Hand"
                                         FontSize="12"
-                                        ToolTip="在系统浏览器中打开"
+                                        ToolTip="{DynamicResource Ui.OpenInSystemBrowser}"
                                         Visibility="Collapsed">
                                         <Button.Style>
                                             <Style TargetType="Button">
@@ -2513,7 +2520,7 @@
                                         Click="CopyResourceLandingLink_Click"
                                         Cursor="Hand"
                                         FontSize="12"
-                                        ToolTip="复制 Hub 链接"
+                                        ToolTip="{DynamicResource Ui.CopyHubLink}"
                                         Visibility="Collapsed">
                                         <Button.Style>
                                             <Style TargetType="Button">
@@ -2588,7 +2595,7 @@
                                 MouseLeftButtonDown="DetailCreator_Click"
                                 Text=""
                                 TextDecorations="Underline"
-                                ToolTip="点击按此作者筛选" />
+                                ToolTip="{DynamicResource Ui.ClickToFilterByThisCreator}" />
                             <!--  Support Creator Link  -->
                             <TextBlock
                                 x:Name="SupportCreatorButton"
@@ -2598,9 +2605,9 @@
                                 FontSize="14"
                                 Foreground="#E85B9C"
                                 MouseLeftButtonDown="SupportCreator_Click"
-                                Text="（♥️ 支持作者）"
+                                Text="{DynamicResource Ui.SupportAuthor}"
                                 TextDecorations="Underline"
-                                ToolTip="打开作者的支持或推广页面"
+                                ToolTip="{DynamicResource Ui.OpenCreatorSSupportPromotionalPage}"
                                 Visibility="Collapsed" />
                         </StackPanel>
 
@@ -2621,9 +2628,9 @@
                                 Padding="8,4"
                                 HorizontalAlignment="Stretch"
                                 Click="MissingDepsSaveListButton_Click"
-                                Content="💾 将列表保存到文件"
+                                Content="{DynamicResource Ui.SaveListToFile}"
                                 FontSize="12"
-                                ToolTip="将缺失的依赖列表保存为文本文件" />
+                                ToolTip="{DynamicResource Ui.SaveMissingDependenciesListToATextFile}" />
                             <Button
                                 x:Name="MissingDepsCopyListButton"
                                 Grid.Column="1"
@@ -2631,9 +2638,9 @@
                                 Padding="8,4"
                                 HorizontalAlignment="Stretch"
                                 Click="MissingDepsCopyListButton_Click"
-                                Content="📋 复制列表到剪贴板"
+                                Content="{DynamicResource Ui.CopyListToClipboard}"
                                 FontSize="12"
-                                ToolTip="复制缺失的依赖列表到剪贴板" />
+                                ToolTip="{DynamicResource Ui.CopyMissingDependenciesListToClipboard}" />
                         </Grid>
 
                         <!--  Navigation Stack Controls Row  -->
@@ -2660,7 +2667,7 @@
                                 Click="StackDropdownButton_Click"
                                 Content="▼"
                                 FontSize="9"
-                                ToolTip="显示全部历史记录，点击跳转">
+                                ToolTip="{DynamicResource Ui.ShowAllItemsInStackClickToNavigate}">
                                 <Button.Style>
                                     <Style TargetType="Button">
                                         <Setter Property="Background" Value="Transparent" />
@@ -2699,7 +2706,7 @@
                                 Click="ClearStackButton_Click"
                                 Content="✕"
                                 FontSize="9"
-                                ToolTip="清空历史记录">
+                                ToolTip="{DynamicResource Ui.ClearNavigationStack}">
                                 <Button.Style>
                                     <Style TargetType="Button">
                                         <Setter Property="Background" Value="Transparent" />
@@ -2818,7 +2825,7 @@
                                 <TextBlock
                                     FontSize="10"
                                     Foreground="White"
-                                    Text="✓ 已入库" />
+                                    Text="{DynamicResource Ui.InLibrary}" />
                             </Border>
                             <Border
                                 x:Name="DetailUpdateBadge"
@@ -2830,7 +2837,7 @@
                                 <TextBlock
                                     FontSize="10"
                                     Foreground="White"
-                                    Text="⬆ 有可用更新" />
+                                    Text="{DynamicResource Ui.UpdateAvailable}" />
                             </Border>
                             <Border
                                 x:Name="DetailExternalBadge"
@@ -2838,12 +2845,12 @@
                                 Padding="6,3"
                                 Background="#795548"
                                 CornerRadius="3"
-                                ToolTip="需要外部下载"
+                                ToolTip="{DynamicResource Ui.RequiresExternalDownload}"
                                 Visibility="Collapsed">
                                 <TextBlock
                                     FontSize="10"
                                     Foreground="White"
-                                    Text="🔗 外部链接" />
+                                    Text="{DynamicResource Ui.External2}" />
                             </Border>
                         </WrapPanel>
 
@@ -2883,7 +2890,7 @@
                                 MouseLeftButtonDown="DetailCategory_Click"
                                 Text=""
                                 TextDecorations="Underline"
-                                ToolTip="点击按此分类筛选"
+                                ToolTip="{DynamicResource Ui.ClickToFilterByThisCategory}"
                                 Visibility="Collapsed" />
                             <TextBlock
                                 x:Name="DetailDownloads"
@@ -2891,21 +2898,21 @@
                                 FontSize="12"
                                 Foreground="{StaticResource DarkTextSecondary}"
                                 Text=""
-                                ToolTip="下载次数" />
+                                ToolTip="{DynamicResource Ui.DownloadCount}" />
                             <TextBlock
                                 x:Name="DetailRating"
                                 Margin="0,0,14,4"
                                 FontSize="12"
                                 Foreground="{StaticResource DarkTextSecondary}"
                                 Text=""
-                                ToolTip="评分（评分人数）" />
+                                ToolTip="{DynamicResource Ui.RatingNumberOfRatings}" />
                             <TextBlock
                                 x:Name="DetailDependencies"
                                 Margin="0,0,14,4"
                                 FontSize="12"
                                 Foreground="#E57373"
                                 Text=""
-                                ToolTip="所需依赖数量"
+                                ToolTip="{DynamicResource Ui.NumberOfDependenciesRequired}"
                                 Visibility="Collapsed" />
                             <TextBlock
                                 x:Name="DetailFileSize"
@@ -2913,7 +2920,7 @@
                                 FontSize="12"
                                 Foreground="{StaticResource DarkTextSecondary}"
                                 Text=""
-                                ToolTip="文件总大小"
+                                ToolTip="{DynamicResource Ui.TotalFileSize}"
                                 Visibility="Collapsed" />
                             <TextBlock
                                 x:Name="DetailLastUpdate"
@@ -2921,7 +2928,7 @@
                                 FontSize="12"
                                 Foreground="#909090"
                                 Text=""
-                                ToolTip="最后更新"
+                                ToolTip="{DynamicResource Ui.LastUpdated}"
                                 Visibility="Collapsed" />
                         </WrapPanel>
 
@@ -2947,7 +2954,7 @@
                             FontSize="13"
                             FontWeight="SemiBold"
                             Foreground="{StaticResource DarkText}"
-                            Text="📦 包文件" />
+                            Text="{DynamicResource Ui.PackageFiles}" />
 
                         <!--  Download All Button / Progress Bar  -->
                         <Grid x:Name="DownloadAllContainer" Margin="0,6,0,10">
@@ -2966,7 +2973,7 @@
                                 HorizontalAlignment="Stretch"
                                 VerticalContentAlignment="Center"
                                 Click="DownloadAll_Click"
-                                Content="⬇ 全部下载"
+                                Content="{DynamicResource Ui.DownloadAll}"
                                 FontSize="12"
                                 FontWeight="SemiBold" />
 
@@ -2998,19 +3005,19 @@
                                             BorderBrush="{StaticResource DarkBorder}"
                                             Foreground="{StaticResource DarkText}">
                                             <TextBlock LineHeight="16" TextWrapping="Wrap">
-                                                <Run FontWeight="SemiBold" Text="保持不变" />
+                                                <Run FontWeight="SemiBold" Text="{DynamicResource Ui.NoChange}" />
                                                 <LineBreak />
-                                                <Run Text="所有旧版本保留在原位置" />
-                                                <LineBreak />
-                                                <LineBreak />
-                                                <Run FontWeight="SemiBold" Text="归档所有旧版" />
-                                                <LineBreak />
-                                                <Run Text="将旧版本移到 ArchivedPackages\OldPackages 目录" />
+                                                <Run Text="{DynamicResource Ui.KeepAllOldVersionsInTheirOriginalLocation}" />
                                                 <LineBreak />
                                                 <LineBreak />
-                                                <Run FontWeight="SemiBold" Text="丢弃所有旧版" />
+                                                <Run FontWeight="SemiBold" Text="{DynamicResource Ui.ArchiveAllOld2}" />
                                                 <LineBreak />
-                                                <Run Text="将旧版本移到 DeletedPackages\OldVersions 目录" />
+                                                <Run Text="{DynamicResource Ui.MoveAllOldVersionsToArchivedPackagesOldPackages}" />
+                                                <LineBreak />
+                                                <LineBreak />
+                                                <Run FontWeight="SemiBold" Text="{DynamicResource Ui.DiscardAllOld}" />
+                                                <LineBreak />
+                                                <Run Text="{DynamicResource Ui.MoveAllOldVersionsToDeletedPackagesOldVersions}" />
                                             </TextBlock>
                                         </ToolTip>
                                     </TextBlock.ToolTip>
@@ -3022,16 +3029,16 @@
                                     VerticalAlignment="Center"
                                     FontSize="11"
                                     Foreground="{StaticResource DarkTextSecondary}"
-                                    Text="更新完成后 →" />
+                                    Text="{DynamicResource Ui.AfterUpdateComplete}" />
 
                                 <ComboBox
                                     x:Name="OldVersionHandlingDropdown"
                                     Grid.Column="2"
                                     HorizontalAlignment="Stretch"
                                     FontSize="11">
-                                    <ComboBoxItem Tag="No Change" Content="保持不变" IsSelected="True" />
-                                    <ComboBoxItem Tag="Archive All Old" Content="归档所有旧版" />
-                                    <ComboBoxItem Tag="Discard All Old" Content="丢弃所有旧版" />
+                                    <ComboBoxItem Tag="No Change" Content="{DynamicResource Ui.NoChange2}" IsSelected="True" />
+                                    <ComboBoxItem Tag="Archive All Old" Content="{DynamicResource Ui.ArchiveAllOld}" />
+                                    <ComboBoxItem Tag="Discard All Old" Content="{DynamicResource Ui.DiscardAllOld2}" />
                                 </ComboBox>
                             </Grid>
 
@@ -3039,18 +3046,18 @@
                                 <CheckBox
                                     x:Name="LoadAfterDownloadCheck"
                                     Checked="LoadAfterDownloadCheck_Changed"
-                                    Content=" 下载后加载依赖"
+                                    Content="{DynamicResource Ui.LoadDependenciesAfterDownload}"
                                     Style="{StaticResource HubOptionCheckBoxStyle}"
-                                    ToolTip="下载资源包后自动加载它的依赖。"
+                                    ToolTip="{DynamicResource Ui.AfterDownloadingAPackageAutomaticallyLoadItsDependencies}"
                                     Unchecked="LoadAfterDownloadCheck_Changed" />
 
                                 <CheckBox
                                     x:Name="HideInstalledCheck"
                                     Margin="0,4,0,0"
                                     Checked="HideInstalledCheck_Changed"
-                                    Content=" 隐藏已安装的包"
+                                    Content="{DynamicResource Ui.HideInstalledPackages}"
                                     Style="{StaticResource HubOptionCheckBoxStyle}"
-                                    ToolTip="隐藏仓库中已有的包和依赖。"
+                                    ToolTip="{DynamicResource Ui.HidePackagesAndDependenciesThatAreAlreadyIn}"
                                     Unchecked="HideInstalledCheck_Changed" />
                             </StackPanel>
 
@@ -3092,7 +3099,7 @@
                                                 FontSize="11"
                                                 FontWeight="SemiBold"
                                                 Foreground="White"
-                                                Text="正在下载…" />
+                                                Text="{DynamicResource Ui.Downloading}" />
                                             <TextBlock
                                                 x:Name="DownloadProgressDetail"
                                                 HorizontalAlignment="Center"
@@ -3112,7 +3119,7 @@
                                     Click="CancelAllDetailDownloads_Click"
                                     FontSize="12"
                                     FontWeight="SemiBold"
-                                    ToolTip="取消所有进行中的下载">
+                                    ToolTip="{DynamicResource Ui.CancelAllActiveDownloads}">
                                     <Button.Style>
                                         <Style TargetType="Button">
                                             <Setter Property="Background" Value="#FFCC3333" />
@@ -3133,7 +3140,7 @@
                                                                 FontSize="12"
                                                                 FontWeight="SemiBold"
                                                                 Foreground="White"
-                                                                Text="✕ 取消" />
+                                                                Text="{DynamicResource Ui.Cancel2}" />
                                                         </Border>
                                                         <ControlTemplate.Triggers>
                                                             <Trigger Property="IsMouseOver" Value="True">
@@ -3155,7 +3162,7 @@
                             Margin="0,12,0,6"
                             Padding="10,6"
                             Click="LoadSubDependenciesButton_Click"
-                            Content="🔍 查找间接依赖"
+                            Content="{DynamicResource Ui.FindSubDependencies}"
                             FontSize="12"
                             FontWeight="SemiBold"
                             Visibility="Visible" />
@@ -3173,7 +3180,7 @@
                                 FontSize="13"
                                 FontWeight="SemiBold"
                                 Foreground="{StaticResource DarkText}"
-                                Text="🔗 间接依赖 (0)" />
+                                Text="{DynamicResource Ui.SubDependencies0}" />
                         </Border>
 
                         <!--  Sub-dependencies List  -->
@@ -3222,7 +3229,7 @@
                                                             <Setter Property="Background" Value="#FF333333" />
                                                             <Setter Property="Foreground" Value="#FFE0E0E0" />
                                                             <Setter Property="BorderBrush" Value="#FF4A4A4A" />
-                                                            <Setter Property="ToolTip" Value="下载" />
+                                                            <Setter Property="ToolTip" Value="{DynamicResource Ui.Download}" />
                                                             <Setter Property="Template">
                                                                 <Setter.Value>
                                                                     <ControlTemplate TargetType="Button">
@@ -3251,13 +3258,13 @@
                                                                 <DataTrigger Binding="{Binding HasUpdate}" Value="True">
                                                                     <Setter Property="Background" Value="#FFFF8C00" />
                                                                     <Setter Property="Foreground" Value="White" />
-                                                                    <Setter Property="ToolTip" Value="下载更新" />
+                                                                    <Setter Property="ToolTip" Value="{DynamicResource Ui.DownloadUpdate}" />
                                                                 </DataTrigger>
                                                                 <DataTrigger Binding="{Binding IsDownloading}" Value="True">
                                                                     <Setter Property="Background" Value="#FFCC3333" />
                                                                     <Setter Property="Foreground" Value="White" />
                                                                     <Setter Property="Content" Value="✕" />
-                                                                    <Setter Property="ToolTip" Value="取消下载" />
+                                                                    <Setter Property="ToolTip" Value="{DynamicResource Ui.CancelDownload}" />
                                                                     <Setter Property="FontWeight" Value="Bold" />
                                                                 </DataTrigger>
                                                             </Style.Triggers>
@@ -3273,7 +3280,7 @@
                                                     Content="📂"
                                                     FontSize="12"
                                                     Tag="{Binding}"
-                                                    ToolTip="在资源管理器中打开"
+                                                    ToolTip="{DynamicResource Ui.OpenInExplorer}"
                                                     Visibility="Collapsed">
                                                     <Button.Style>
                                                         <Style TargetType="Button">
@@ -3326,7 +3333,7 @@
                                 FontSize="13"
                                 FontWeight="SemiBold"
                                 Foreground="{StaticResource DarkText}"
-                                Text="📄 文件" />
+                                Text="{DynamicResource Ui.Files}" />
                             <Border
                                 Grid.Column="1"
                                 Width="150"
@@ -3351,7 +3358,7 @@
                                         FontSize="10"
                                         Foreground="#888888"
                                         IsHitTestVisible="False"
-                                        Text="筛选文件…"
+                                        Text="{DynamicResource Ui.FilterFiles}"
                                         Visibility="{Binding Text, ElementName=DetailSearchBox, Converter={StaticResource NullToVis}, ConverterParameter=invert}" />
                                 </Grid>
                             </Border>
@@ -3414,7 +3421,7 @@
                                                             <Setter Property="Background" Value="#FF333333" />
                                                             <Setter Property="Foreground" Value="#FFE0E0E0" />
                                                             <Setter Property="BorderBrush" Value="#FF4A4A4A" />
-                                                            <Setter Property="ToolTip" Value="下载" />
+                                                            <Setter Property="ToolTip" Value="{DynamicResource Ui.Download}" />
                                                             <Setter Property="Template">
                                                                 <Setter.Value>
                                                                     <ControlTemplate TargetType="Button">
@@ -3443,13 +3450,13 @@
                                                                 <DataTrigger Binding="{Binding HasUpdate}" Value="True">
                                                                     <Setter Property="Background" Value="#FFFF8C00" />
                                                                     <Setter Property="Foreground" Value="White" />
-                                                                    <Setter Property="ToolTip" Value="下载更新" />
+                                                                    <Setter Property="ToolTip" Value="{DynamicResource Ui.DownloadUpdate}" />
                                                                 </DataTrigger>
                                                                 <DataTrigger Binding="{Binding IsDownloading}" Value="True">
                                                                     <Setter Property="Background" Value="#FFCC3333" />
                                                                     <Setter Property="Foreground" Value="White" />
                                                                     <Setter Property="Content" Value="✕" />
-                                                                    <Setter Property="ToolTip" Value="取消下载" />
+                                                                    <Setter Property="ToolTip" Value="{DynamicResource Ui.CancelDownload}" />
                                                                     <Setter Property="FontWeight" Value="Bold" />
                                                                 </DataTrigger>
                                                             </Style.Triggers>
@@ -3466,7 +3473,7 @@
                                                     Content="📂"
                                                     FontSize="12"
                                                     Tag="{Binding}"
-                                                    ToolTip="在资源管理器中打开"
+                                                    ToolTip="{DynamicResource Ui.OpenInExplorer}"
                                                     Visibility="Collapsed">
                                                     <Button.Style>
                                                         <Style TargetType="Button">
@@ -3515,7 +3522,7 @@
                             FontWeight="SemiBold"
                             Foreground="{StaticResource DarkText}"
                             Visibility="Collapsed">
-                            <Run x:Name="DependenciesHeaderText" Text="🔗 依赖项" />
+                            <Run x:Name="DependenciesHeaderText" Text="{DynamicResource Ui.Dependencies2}" />
                         </TextBlock>
 
                         <ItemsControl x:Name="DetailDependenciesControl" Margin="0,6,0,0">
@@ -3567,7 +3574,7 @@
                                                             <Setter Property="Background" Value="#FF333333" />
                                                             <Setter Property="Foreground" Value="#FFE0E0E0" />
                                                             <Setter Property="BorderBrush" Value="#FF4A4A4A" />
-                                                            <Setter Property="ToolTip" Value="下载" />
+                                                            <Setter Property="ToolTip" Value="{DynamicResource Ui.Download}" />
                                                             <Setter Property="Template">
                                                                 <Setter.Value>
                                                                     <ControlTemplate TargetType="Button">
@@ -3596,13 +3603,13 @@
                                                                 <DataTrigger Binding="{Binding HasUpdate}" Value="True">
                                                                     <Setter Property="Background" Value="#FFFF8C00" />
                                                                     <Setter Property="Foreground" Value="White" />
-                                                                    <Setter Property="ToolTip" Value="下载更新" />
+                                                                    <Setter Property="ToolTip" Value="{DynamicResource Ui.DownloadUpdate}" />
                                                                 </DataTrigger>
                                                                 <DataTrigger Binding="{Binding IsDownloading}" Value="True">
                                                                     <Setter Property="Background" Value="#FFCC3333" />
                                                                     <Setter Property="Foreground" Value="White" />
                                                                     <Setter Property="Content" Value="✕" />
-                                                                    <Setter Property="ToolTip" Value="取消下载" />
+                                                                    <Setter Property="ToolTip" Value="{DynamicResource Ui.CancelDownload}" />
                                                                     <Setter Property="FontWeight" Value="Bold" />
                                                                 </DataTrigger>
                                                             </Style.Triggers>
@@ -3619,7 +3626,7 @@
                                                     Content="📂"
                                                     FontSize="12"
                                                     Tag="{Binding}"
-                                                    ToolTip="在资源管理器中打开"
+                                                    ToolTip="{DynamicResource Ui.OpenInExplorer}"
                                                     Visibility="Collapsed">
                                                     <Button.Style>
                                                         <Style TargetType="Button">
@@ -3689,14 +3696,14 @@
                         FontSize="13"
                         FontWeight="SemiBold"
                         Foreground="{StaticResource DarkText}"
-                        Text="下载" />
+                        Text="{DynamicResource Ui.Downloads2}" />
                     <Button
                         x:Name="DownloadDockCancelAll"
                         Grid.Column="1"
                         Margin="0,0,8,0"
                         Padding="12,4"
                         Click="CancelAllDownloads_Click"
-                        Content="全部取消"
+                        Content="{DynamicResource Ui.CancelAll2}"
                         FontSize="12" />
                     <Button
                         x:Name="DownloadDockToggle"
@@ -3706,7 +3713,7 @@
                         Click="DownloadDockToggle_Click"
                         Content="▼"
                         FontSize="11"
-                        ToolTip="折叠或展开下载列表" />
+                        ToolTip="{DynamicResource Ui.CollapseOrExpandDownloadList}" />
                 </Grid>
                 <ScrollViewer
                     x:Name="DownloadDockBody"
@@ -3743,7 +3750,7 @@
                                         Grid.Column="2"
                                         Padding="8,2"
                                         Click="CancelDownload_Click"
-                                        Content="取消"
+                                        Content="{DynamicResource Ui.Cancel}"
                                         FontSize="11"
                                         Tag="{Binding}"
                                         Visibility="{Binding CanCancel, Converter={StaticResource BoolToVis}}" />

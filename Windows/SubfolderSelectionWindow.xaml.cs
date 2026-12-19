@@ -137,7 +137,7 @@ namespace VPM
         
         private void UpdateStatusText()
         {
-            StatusText.Text = $"找到 {_packageVersions.Count} 个版本。请选择一份保留，其他版本将被删除。";
+            StatusText.Text = (UiText.IsChinese ? $"找到 {_packageVersions.Count} 个版本。请选择一份保留，其他版本将被删除。" : $"Found {_packageVersions.Count} version(s). Select one to keep - others will be deleted.");
         }
         
         private void DataGrid_PreventGripperAutoCollapse(object sender, MouseButtonEventArgs e)

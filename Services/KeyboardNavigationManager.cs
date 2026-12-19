@@ -583,33 +583,7 @@ namespace VPM.Services
         /// </summary>
         public string GetKeyboardShortcutsHelp()
         {
-            return @"键盘快捷键
-
-全局
-• F5 — 刷新资源包
-• Ctrl+F — 搜索资源包
-• Ctrl+/- — 调整图片列数
-• Ctrl+Alt++ / Ctrl+Alt+- — 调整界面缩放（5%）
-• Ctrl+Alt+0 — 恢复 100% 缩放
-• F1 — 显示此列表
-• Esc — 清空当前搜索框
-• Ctrl+← / Ctrl+→ — 在包、依赖和筛选区之间切换
-
-资源包列表
-• 空格 — 加入或移出白名单，移动文件模式下为加载或卸载
-• Ctrl+空格 — 批量操作选中的包
-• Shift+空格 — 连同依赖一起加入白名单或加载
-• C — 按所选包的作者筛选（仅限单选）
-• Delete — 丢弃所选项
-
-筛选列表
-• 空格 — 切换当前筛选项
-
-场景和预设
-• 空格 — 加载可用依赖
-• Delete — 丢弃所选项
-
-Tab 和 Shift+Tab 按 Windows 默认顺序切换焦点。";
+            return UiText.Get("KeyboardShortcutsGlobalF5RefreshPackagesCtrlF");
         }
     }
 }

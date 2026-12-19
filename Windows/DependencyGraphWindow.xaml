@@ -4,7 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:graphshape="clr-namespace:GraphShape.Controls;assembly=GraphShape.Controls"
     xmlns:local="clr-namespace:VPM.Windows"
-    Title="依赖关系图"
+    Title="{DynamicResource Ui.DependencyGraph}"
     Width="1300"
     Height="850"
     MinWidth="800"
@@ -256,7 +256,7 @@
                             VerticalAlignment="Center"
                             FontSize="13"
                             Foreground="#A0A0A0"
-                            Text="依赖关系图 - " />
+                            Text="{DynamicResource Ui.DependencyGraph2}" />
                         <TextBlock
                             x:Name="PackageNameText"
                             VerticalAlignment="Center"
@@ -272,18 +272,18 @@
                             Click="MinimizeWindow_Click"
                             Content="─"
                             Style="{StaticResource TitleBarButton}"
-                            ToolTip="最小化" />
+                            ToolTip="{DynamicResource Ui.Minimize}" />
                         <Button
                             x:Name="MaximizeRestoreButton"
                             Click="MaximizeRestoreWindow_Click"
                             Content="□"
                             Style="{StaticResource TitleBarButton}"
-                            ToolTip="最大化" />
+                            ToolTip="{DynamicResource Ui.Maximize}" />
                         <Button
                             Click="CloseWindow_Click"
                             Content="✕"
                             Style="{StaticResource TitleBarCloseButton}"
-                            ToolTip="关闭" />
+                            ToolTip="{DynamicResource Ui.Close}" />
                     </StackPanel>
                 </Grid>
 
@@ -296,7 +296,7 @@
                         Margin="0,0,8,0"
                         VerticalAlignment="Center"
                         Foreground="#A0A0A0"
-                        Text="布局" />
+                        Text="{DynamicResource Ui.Layout}" />
                     <ComboBox
                         x:Name="LayoutComboBox"
                         Width="120"
@@ -304,10 +304,10 @@
                         SelectedIndex="0"
                         SelectionChanged="LayoutComboBox_SelectionChanged"
                         Style="{StaticResource DarkComboBox}">
-                        <ComboBoxItem Tag="Grid" Content="网格" />
+                        <ComboBoxItem Tag="Grid" Content="{DynamicResource Ui.Grid}" />
                         <ComboBoxItem Content="Sugiyama" />
-                        <ComboBoxItem Tag="Tree" Content="树状" />
-                        <ComboBoxItem Tag="Circular" Content="环形" />
+                        <ComboBoxItem Tag="Tree" Content="{DynamicResource Ui.Tree}" />
+                        <ComboBoxItem Tag="Circular" Content="{DynamicResource Ui.Circular}" />
                         <ComboBoxItem Content="FR" />
                         <ComboBoxItem Content="CompoundFDP" />
                     </ComboBox>
@@ -316,7 +316,7 @@
                         Margin="16,0,8,0"
                         VerticalAlignment="Center"
                         Foreground="#A0A0A0"
-                        Text="深度" />
+                        Text="{DynamicResource Ui.Depth}" />
                     <ComboBox
                         x:Name="DepthComboBox"
                         Width="50"
@@ -333,7 +333,7 @@
                         Margin="16,0,8,0"
                         VerticalAlignment="Center"
                         Foreground="#A0A0A0"
-                        Text="视图" />
+                        Text="{DynamicResource Ui.View}" />
                     <ComboBox
                         x:Name="ViewModeComboBox"
                         Width="140"
@@ -341,9 +341,9 @@
                         SelectedIndex="0"
                         SelectionChanged="ViewModeComboBox_SelectionChanged"
                         Style="{StaticResource DarkComboBox}">
-                        <ComboBoxItem Tag="Dependencies" Content="依赖项" />
-                        <ComboBoxItem Tag="Dependents" Content="引用方" />
-                        <ComboBoxItem Tag="Both" Content="双向" />
+                        <ComboBoxItem Tag="Dependencies" Content="{DynamicResource Ui.Dependencies}" />
+                        <ComboBoxItem Tag="Dependents" Content="{DynamicResource Ui.Dependents}" />
+                        <ComboBoxItem Tag="Both" Content="{DynamicResource Ui.Both}" />
                     </ComboBox>
 
                     <Button
@@ -351,7 +351,7 @@
                         Margin="12,0,0,0"
                         Padding="10,4"
                         Click="Relayout_Click"
-                        Content="🔄 重新布局"
+                        Content="{DynamicResource Ui.Relayout}"
                         Style="{StaticResource DarkButton}" />
                     <Button
                         Width="36"
@@ -360,7 +360,7 @@
                         Click="ZoomIn_Click"
                         Content="➕"
                         Style="{StaticResource DarkButton}"
-                        ToolTip="放大" />
+                        ToolTip="{DynamicResource Ui.ZoomIn}" />
                     <Button
                         Width="36"
                         Height="36"
@@ -368,14 +368,14 @@
                         Click="ZoomOut_Click"
                         Content="➖"
                         Style="{StaticResource DarkButton}"
-                        ToolTip="缩小" />
+                        ToolTip="{DynamicResource Ui.ZoomOut}" />
                     <Button
                         Width="36"
                         Height="36"
                         Click="ResetView_Click"
                         Content="⟲"
                         Style="{StaticResource DarkButton}"
-                        ToolTip="重置视图" />
+                        ToolTip="{DynamicResource Ui.ResetView}" />
                 </StackPanel>
             </Grid>
         </Border>
@@ -619,7 +619,7 @@
                         HorizontalAlignment="Center"
                         FontSize="16"
                         Foreground="#E0E0E0"
-                        Text="正在加载依赖关系图…" />
+                        Text="{DynamicResource Ui.LoadingDependencyGraph}" />
                     <ProgressBar
                         x:Name="LoadingProgress"
                         Width="300"
@@ -654,7 +654,7 @@
                         Margin="0,0,20,0"
                         VerticalAlignment="Center"
                         Foreground="#A0A0A0"
-                        Text="根节点" />
+                        Text="{DynamicResource Ui.Root}" />
 
                     <Border
                         Width="12"
@@ -666,7 +666,7 @@
                         Margin="0,0,20,0"
                         VerticalAlignment="Center"
                         Foreground="#A0A0A0"
-                        Text="依赖项" />
+                        Text="{DynamicResource Ui.Dependency}" />
 
                     <Border
                         Width="12"
@@ -678,7 +678,7 @@
                         Margin="0,0,20,0"
                         VerticalAlignment="Center"
                         Foreground="#A0A0A0"
-                        Text="引用方" />
+                        Text="{DynamicResource Ui.Dependent}" />
 
                     <Border
                         Width="12"
@@ -690,7 +690,7 @@
                         Margin="0,0,20,0"
                         VerticalAlignment="Center"
                         Foreground="#A0A0A0"
-                        Text="缺失" />
+                        Text="{DynamicResource Ui.Missing}" />
 
                     <TextBlock
                         Margin="0,0,10,0"
@@ -701,7 +701,7 @@
                         VerticalAlignment="Center"
                         FontSize="11"
                         Foreground="#606060"
-                        Text="💡 滚轮缩放 • 拖动平移 • 拖动节点调整位置" />
+                        Text="{DynamicResource Ui.ScrollToZoomDragToPanDragNodes}" />
                 </StackPanel>
 
                 <TextBlock
@@ -709,7 +709,7 @@
                     Grid.Column="1"
                     VerticalAlignment="Center"
                     Foreground="#808080"
-                    Text="节点 0 │ 连线 0" />
+                    Text="{DynamicResource Ui.Nodes0Edges0}" />
             </Grid>
         </Border>
     </Grid>

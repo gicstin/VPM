@@ -14,6 +14,7 @@ namespace VPM.Models
         private bool _isFirstLaunch = true;
         
         // UI Settings
+        private string _uiLanguage = UiText.Chinese;
         private string _theme = "System";
         private double _uiScale = 1.0;
         private int _imageColumns = 3;
@@ -182,6 +183,12 @@ namespace VPM.Models
         }
 
         // UI Settings Properties
+        public string UiLanguage
+        {
+            get => _uiLanguage;
+            set => SetProperty(ref _uiLanguage, UiText.Normalize(value));
+        }
+
         public string Theme
         {
             get => _theme;

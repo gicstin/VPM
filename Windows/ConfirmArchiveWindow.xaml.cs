@@ -20,18 +20,18 @@ namespace VPM
             _selectedCount = selectedCount;
             _totalOldCount = totalOldCount;
             
-            var message = $"归档选中的 {selectedCount} 个旧版本包吗？\n\n" +
-                         $"这些包将移到以下目录\n" +
+            var message = (UiText.IsChinese ? $"归档选中的 {selectedCount} 个旧版本包吗？\n\n" : $"Archive {selectedCount} selected old version package(s)?\n\n") +
+                         (UiText.IsChinese ? $"这些包将移到以下目录\n" : $"These packages will be moved to:\n") +
                          $"{destinationPath}\n\n" +
-                         $"确定继续吗？";
+                         (UiText.IsChinese ? $"确定继续吗？" : $"Do you want to continue?");
             
             MessageTextBlock.Text = message;
             
             // Update Archive All button text
             if (totalOldCount > selectedCount)
             {
-                ArchiveAllButton.Content = $"归档全部旧版 ({totalOldCount})";
-                ArchiveAllButton.ToolTip = $"归档全部 {totalOldCount} 个旧版本包";
+                ArchiveAllButton.Content = (UiText.IsChinese ? $"归档全部旧版 ({totalOldCount})" : $"Archive All Old ({totalOldCount})");
+                ArchiveAllButton.ToolTip = (UiText.IsChinese ? $"归档全部 {totalOldCount} 个旧版本包" : $"Archive all {totalOldCount} old version packages");
             }
             else
             {

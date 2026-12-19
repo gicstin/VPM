@@ -1113,11 +1113,11 @@ namespace VPM
             // Update status with folder and package count info
             if (string.IsNullOrEmpty(_selectedFolder))
             {
-                SetStatus("就绪，请先选择 VaM 目录");
+                SetStatus(UiText.Get("ReadySelectAVAMFolderToBegin"));
             }
             else
             {
-                SetStatus($"{Packages.Count} 个包 - {Path.GetFileName(_selectedFolder)}");
+                SetStatus((UiText.IsChinese ? $"{Packages.Count} 个包 - {Path.GetFileName(_selectedFolder)}" : $"{Packages.Count} packages - {Path.GetFileName(_selectedFolder)}"));
                 
                 // Load scenes in background
                 _ = LoadScenesAsync();
@@ -1139,7 +1139,7 @@ namespace VPM
             
             if (string.IsNullOrEmpty(_selectedFolder))
             {
-                MessageBox.Show("请先选择 VaM 根目录。", "未选择目录",
+                MessageBox.Show(UiText.Get("PleaseSelectAVAMRootFolderFirst"), UiText.Get("NoFolderSelected"),
                                MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
@@ -1148,7 +1148,7 @@ namespace VPM
             _isLoadingPackages = true;
             DisableHubButtons();
             
-            SetStatus("正在扫描 VAR 文件…");
+            SetStatus(UiText.Get("ScanningVARFiles"));
 
             try
             {
@@ -1159,7 +1159,7 @@ namespace VPM
                 if (!string.IsNullOrEmpty(_settingsManager.Settings.VarRepositoryFolder))
                     VarRepository.Validate(_selectedFolder, allPackagesFolder);
                 if (_packageFileManager == null)
-                    throw new IOException("无法初始化包管理器，请检查 VaM 和仓库目录的访问权限。");
+                    throw new IOException(UiText.Get("CouldNotInitializeThePackageManagerCheckPermissions"));
 
                 // Get ALL external destinations for scanning (we always scan all, visibility is controlled in UI)
                 var allDestinations = _settingsManager?.Settings?.MoveToDestinations ?? new List<MoveToDestination>();
@@ -1178,12 +1178,12 @@ namespace VPM
 
 
                 var externalCount = externalFiles.Values.Sum(l => l.Count);
-                SetStatus($"找到 {installedFiles.Count + availableFiles.Count + externalCount} 个 VAR 文件，正在处理…");
+                SetStatus((UiText.IsChinese ? $"找到 {installedFiles.Count + availableFiles.Count + externalCount} 个 VAR 文件，正在处理…" : $"Found {installedFiles.Count + availableFiles.Count + externalCount} VAR files. Processing..."));
 
                 // Update package mapping with progress
                 var progress = new Progress<(int current, int total)>(p =>
                 {
-                    SetStatus($"正在处理资源包… {p.current}/{p.total} ({(double)p.current/p.total*100:F1}%)");
+                    SetStatus((UiText.IsChinese ? $"正在处理资源包… {p.current}/{p.total} ({(double)p.current/p.total*100:F1}%)" : $"Processing packages... {p.current}/{p.total} ({(double)p.current/p.total*100:F1}%)"));
                 });
 
                 // Use synchronous fast method with proper progress reporting
@@ -1269,14 +1269,14 @@ namespace VPM
                 {
                 }
 
-                SetStatus("就绪");
+                SetStatus(UiText.Get("Ready"));
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"刷新资源包失败\n{ex.Message}", "错误",
+                MessageBox.Show((UiText.IsChinese ? $"刷新资源包失败\n{ex.Message}" : $"Error refreshing packages: {ex.Message}"), UiText.Get("Error"),
                                MessageBoxButton.OK, MessageBoxImage.Error);
                 _isLoadingPackages = false;
-                SetStatus("刷新资源包失败");
+                SetStatus(UiText.Get("PackageRefreshFailed"));
             }
             finally
             {
@@ -1362,7 +1362,7 @@ namespace VPM
             // Full refresh - clear and reload
             Packages.Clear();
             Dependencies.Clear();
-            SetStatus("正在加载资源包…");
+            SetStatus(UiText.Get("LoadingPackages"));
             
             // Load packages in background
             _ = Task.Run(async () =>
@@ -1542,8 +1542,8 @@ namespace VPM
                             .Distinct(StringComparer.OrdinalIgnoreCase).Count();
 
                         SetStatus(allKeys.Count == processedCount
-                            ? $"显示全部 {allKeys.Count:N0} 项（去重后 {uniquePackageCount:N0} 个包）"
-                            : $"显示 {allKeys.Count:N0}/{processedCount:N0} 项（去重后 {uniquePackageCount:N0}/{uniqueTotalCount:N0} 个包）");
+                            ? (UiText.IsChinese ? $"显示全部 {allKeys.Count:N0} 项（去重后 {uniquePackageCount:N0} 个包）" : $"Showing all {allKeys.Count:N0} entries ({uniquePackageCount:N0} unique packages)")
+                            : (UiText.IsChinese ? $"显示 {allKeys.Count:N0}/{processedCount:N0} 项（去重后 {uniquePackageCount:N0}/{uniqueTotalCount:N0} 个包）" : $"Showing {allKeys.Count:N0} of {processedCount:N0} entries ({uniquePackageCount:N0} of {uniqueTotalCount:N0} unique packages)"));
                         
                         // Refresh filter lists AFTER packages are loaded
                         // NOTE: _isLoadingPackages will be set to false at the END of RefreshFilterLists
@@ -1562,7 +1562,7 @@ namespace VPM
                 {
                     await Application.Current.Dispatcher.InvokeAsync(() =>
                     {
-                        SetStatus("加载资源包出错");
+                        SetStatus(UiText.Get("ErrorLoadingPackages"));
                         _isLoadingPackages = false;
                     });
                 }
@@ -1794,8 +1794,8 @@ namespace VPM
                 var visibleCount = Packages.Count;
                 var totalCount = _packageManager.PackageMetadata.Count;
                 SetStatus(totalCount == visibleCount 
-                    ? $"显示全部 {totalCount:N0} 个包"
-                    : $"显示 {visibleCount:N0}/{totalCount:N0} 个包");
+                    ? (UiText.IsChinese ? $"显示全部 {totalCount:N0} 个包" : $"Showing all {totalCount:N0} packages")
+                    : (UiText.IsChinese ? $"显示 {visibleCount:N0}/{totalCount:N0} 个包" : $"Showing {visibleCount:N0} of {totalCount:N0} packages"));
                 
                 // Restore scroll position
                 var scrollViewer = PackageDataGrid != null ? FindVisualChild<ScrollViewer>(PackageDataGrid) : null;
@@ -2824,7 +2824,7 @@ namespace VPM
         private void UpdateStatusBarMeta()
         {
             if (StatusModeText != null)
-                StatusModeText.Text = ChineseLabels.Label(_currentContentMode ?? "Packages");
+                StatusModeText.Text = LocalizedLabelConverter.Label(_currentContentMode ?? "Packages");
 
             if (StatusSelectionText == null)
                 return;
@@ -2837,7 +2837,7 @@ namespace VPM
             else
                 n = PackageDataGrid?.SelectedItems?.Count ?? 0;
 
-            StatusSelectionText.Text = n == 0 ? "" : $"选中 {n} 项";
+            StatusSelectionText.Text = n == 0 ? "" : (UiText.IsChinese ? $"选中 {n} 项" : $"{n} selected");
         }
 
         /// <summary>

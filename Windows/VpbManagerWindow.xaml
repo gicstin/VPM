@@ -454,7 +454,7 @@
                 Grid.Column="1"
                 VerticalAlignment="Center"
                 Click="Refresh_Click"
-                Content="↻  重新检查"
+                Content="{DynamicResource Ui.CheckAgain}"
                 IsEnabled="{Binding NotBusy}"
                 Style="{StaticResource VpbQuietButton}" />
         </Grid>
@@ -522,7 +522,7 @@
                         Content="{Binding ReturnToLatestText}"
                         IsEnabled="{Binding NotBusy}"
                         Style="{StaticResource VpbQuietButton}"
-                        ToolTip="取消固定版本，重新跟随分支更新。"
+                        ToolTip="{DynamicResource Ui.StopFollowingThePinnedBuildAndTrackThe}"
                         Visibility="{Binding ReturnToLatestVisibility}" />
                 </StackPanel>
 
@@ -577,7 +577,7 @@
                 </Grid.ColumnDefinitions>
 
                 <StackPanel Grid.Column="0" VerticalAlignment="Bottom">
-                    <TextBlock Style="{StaticResource VpbSectionLabel}" Text="版本" />
+                    <TextBlock Style="{StaticResource VpbSectionLabel}" Text="{DynamicResource Ui.VERSIONS}" />
                     <TextBlock
                         Margin="0,3,0,0"
                         Foreground="{DynamicResource SecondaryTextBrush}"
@@ -598,7 +598,7 @@
                         VerticalAlignment="Center"
                         Foreground="{DynamicResource SecondaryTextBrush}"
                         FontSize="12"
-                        Text="分支" />
+                        Text="{DynamicResource Ui.Branch}" />
                     <ComboBox
                         Width="160"
                         Height="32"
@@ -607,7 +607,7 @@
                         ItemsSource="{Binding Branches}"
                         SelectedItem="{Binding SelectedBranch, Mode=TwoWay}"
                         Style="{StaticResource VpbComboBox}"
-                        ToolTip="各分支独立发布。切换分支会取消已固定的版本。" />
+                        ToolTip="{DynamicResource Ui.EachBranchPublishesItsOwnBuildsSwitchingBranch}" />
                 </StackPanel>
 
                 <Grid
@@ -626,7 +626,7 @@
                         Foreground="{DynamicResource SecondaryTextBrush}"
                         FontSize="12"
                         IsHitTestVisible="False"
-                        Text="按版本或说明筛选">
+                        Text="{DynamicResource Ui.FilterByVersionOrNotes}">
                         <TextBlock.Style>
                             <Style TargetType="TextBlock">
                                 <Setter Property="Visibility" Value="Collapsed" />
@@ -728,7 +728,7 @@
                                         Foreground="{DynamicResource SecondaryTextBrush}"
                                         FontSize="11"
                                         FontStyle="Italic"
-                                        Text="低于可回退的最低版本"
+                                        Text="{DynamicResource Ui.BelowTheRollbackFloor}"
                                         TextWrapping="Wrap"
                                         Visibility="{Binding BlockedVisibility}" />
                                 </Grid>
@@ -760,7 +760,7 @@
             Margin="0,14,0,0"
             Collapsed="Advanced_Collapsed"
             Expanded="Advanced_Expanded"
-            Header="高级"
+            Header="{DynamicResource Ui.Advanced}"
             IsExpanded="False"
             Style="{StaticResource VpbExpander}">
             <Border
@@ -791,7 +791,7 @@
                                 VerticalAlignment="Center"
                                 Foreground="{DynamicResource SecondaryTextBrush}"
                                 FontSize="12"
-                                Text="分支" />
+                                Text="{DynamicResource Ui.Branch}" />
                             <ComboBox
                                 Width="190"
                                 Height="34"
@@ -801,14 +801,14 @@
                                 ItemsSource="{Binding Branches}"
                                 SelectedItem="{Binding SelectedBranch, Mode=TwoWay}"
                                 Style="{StaticResource VpbComboBox}"
-                                ToolTip="各分支独立发布。切换分支会取消已固定的版本。" />
+                                ToolTip="{DynamicResource Ui.EachBranchPublishesItsOwnBuildsSwitchingBranch}" />
                         </StackPanel>
 
                         <CheckBox
                             Grid.Column="1"
                             Margin="24,0,0,0"
                             VerticalAlignment="Center"
-                            Content="强制重装，即使校验值相同也重写所有补丁文件"
+                            Content="{DynamicResource Ui.ForceReinstallRewriteEveryPatchFileEvenWhen}"
                             IsChecked="{Binding ForceReinstall}"
                             IsEnabled="{Binding NotBusy}"
                             Style="{StaticResource VpbCheckBox}" />
@@ -826,15 +826,15 @@
                                 Margin="0,0,10,0"
                                 VerticalAlignment="Center"
                                 Click="Repair_Click"
-                                Content="重新安装当前版本"
+                                Content="{DynamicResource Ui.ReinstallCurrentBuild}"
                                 IsEnabled="{Binding NotBusy}"
                                 Style="{StaticResource VpbQuietButton}"
-                                ToolTip="重新下载当前版本的所有文件，用于修复损坏或不完整的安装。" />
+                                ToolTip="{DynamicResource Ui.ReFetchEveryFileForTheRefThis}" />
                             <Button
                                 Height="34"
                                 VerticalAlignment="Center"
                                 Click="CopyReport_Click"
-                                Content="复制报告"
+                                Content="{DynamicResource Ui.CopyReport}"
                                 Style="{StaticResource VpbQuietButton}" />
                         </StackPanel>
                     </Grid>
@@ -849,14 +849,14 @@
                             Grid.Row="0"
                             Margin="0,0,0,6"
                             Style="{StaticResource VpbSectionLabel}">
-                            <Run Text="文件" />
+                            <Run Text="{DynamicResource Ui.FILES}" />
                             <Run Foreground="{DynamicResource SecondaryTextBrush}" Text="  —  " />
                             <Run Text="{Binding FileTotal, Mode=OneWay}" />
-                            <Run Text="个文件，" />
+                            <Run Text="{DynamicResource Ui.Total}" />
                             <Run Text="{Binding FileMissing, Mode=OneWay}" />
-                            <Run Text="个缺失，" />
+                            <Run Text="{DynamicResource Ui.Missing2}" />
                             <Run Text="{Binding FileOutdated, Mode=OneWay}" />
-                            <Run Text="个过期" />
+                            <Run Text="{DynamicResource Ui.Outdated}" />
                         </TextBlock>
 
                         <DataGrid
@@ -895,7 +895,7 @@
                                 </Style>
                             </DataGrid.CellStyle>
                             <DataGrid.Columns>
-                                <DataGridTemplateColumn Width="90" Header="状态">
+                                <DataGridTemplateColumn Width="90" Header="{DynamicResource Ui.Status}">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBlock
@@ -910,19 +910,19 @@
                                 <DataGridTextColumn
                                     Width="*"
                                     Binding="{Binding RelativePath}"
-                                    Header="路径" />
+                                    Header="{DynamicResource Ui.Path2}" />
                                 <DataGridTextColumn
                                     Width="200"
                                     Binding="{Binding Reason}"
-                                    Header="原因" />
+                                    Header="{DynamicResource Ui.Reason}" />
                                 <DataGridTextColumn
                                     Width="180"
                                     Binding="{Binding ExpectedSha}"
-                                    Header="预期" />
+                                    Header="{DynamicResource Ui.Expected}" />
                                 <DataGridTextColumn
                                     Width="180"
                                     Binding="{Binding LocalSha}"
-                                    Header="本地" />
+                                    Header="{DynamicResource Ui.Local}" />
                             </DataGrid.Columns>
                         </DataGrid>
                     </Grid>
@@ -943,7 +943,7 @@
                                 VerticalAlignment="Center"
                                 Foreground="{DynamicResource SecondaryTextBrush}"
                                 FontSize="12"
-                                Text="卸载补丁会还原 VPB 替换的文件并删除新增文件。"
+                                Text="{DynamicResource Ui.RemovingThePatchRestoresTheFilesVPBReplaced}"
                                 TextWrapping="Wrap" />
                             <Button
                                 x:Name="UninstallButton"
@@ -951,7 +951,7 @@
                                 Margin="16,0,0,0"
                                 VerticalAlignment="Center"
                                 Click="Uninstall_Click"
-                                Content="卸载 VPB"
+                                Content="{DynamicResource Ui.UninstallVPB}"
                                 IsEnabled="{Binding NotBusy}"
                                 Style="{StaticResource VpbDangerButton}"
                                 Visibility="{Binding UninstallVisibility}" />
@@ -998,14 +998,14 @@
                     MinWidth="110"
                     Margin="0,0,10,0"
                     Click="Stop_Click"
-                    Content="停止"
+                    Content="{DynamicResource Ui.Stop}"
                     Style="{StaticResource VpbQuietButton}"
                     Visibility="{Binding ProgressVisibility}" />
                 <Button
                     x:Name="CloseButton"
                     MinWidth="110"
                     Click="Close_Click"
-                    Content="关闭"
+                    Content="{DynamicResource Ui.Close}"
                     Style="{StaticResource VpbQuietButton}" />
             </StackPanel>
         </Grid>

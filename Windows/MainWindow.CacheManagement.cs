@@ -33,8 +33,8 @@ namespace VPM
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    $"打开缓存目录失败 {ex.Message}",
-                    "错误",
+                    (UiText.IsChinese ? $"打开缓存目录失败 {ex.Message}" : $"Error opening cache folder: {ex.Message}"),
+                    UiText.Get("Error"),
                     MessageBoxButton.OK,
                     MessageBoxImage.Error);
             }
@@ -48,8 +48,8 @@ namespace VPM
             try
             {
                 var result = MessageBox.Show(
-                    "确定清除全部元数据缓存吗？下次加载将重新解析所有包。\n\n重启 VPM 后生效。",
-                    "清除元数据缓存",
+                    UiText.Get("ClearAllMetadataCacheThisWillForceAll"),
+                    UiText.Get("ClearMetadataCache"),
                     MessageBoxButton.OKCancel,
                     MessageBoxImage.Question);
 
@@ -57,8 +57,8 @@ namespace VPM
                 {
                     _packageManager.ClearMetadataCache();
                     MessageBox.Show(
-                        "已清除元数据缓存。请重启 VPM 重新加载资源包。",
-                        "缓存已清除",
+                        UiText.Get("MetadataCacheClearedSuccessfullyPleaseRestartTheApplication"),
+                        UiText.Get("CacheCleared"),
                         MessageBoxButton.OK,
                         MessageBoxImage.Information);
                 }
@@ -66,8 +66,8 @@ namespace VPM
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    $"清除元数据缓存失败 {ex.Message}",
-                    "错误",
+                    (UiText.IsChinese ? $"清除元数据缓存失败 {ex.Message}" : $"Error clearing metadata cache: {ex.Message}"),
+                    UiText.Get("Error"),
                     MessageBoxButton.OK,
                     MessageBoxImage.Error);
             }
@@ -83,7 +83,7 @@ namespace VPM
             {
                 var result = MessageBox.Show(
                     "Clear Hub resources cache? This will force a fresh download of the Hub packages index on next access.\n\nThis is useful if you're experiencing issues with package updates or Hub browsing.",
-                    "清除 Hub 缓存",
+                    UiText.Get("ClearHubCache"),
                     MessageBoxButton.OKCancel,
                     MessageBoxImage.Question);
 
@@ -97,7 +97,7 @@ namespace VPM
                     {
                         MessageBox.Show(
                             "Hub resources cache cleared successfully.\n\nThe Hub packages index will be downloaded fresh on next access.",
-                            "缓存已清除",
+                            UiText.Get("CacheCleared"),
                             MessageBoxButton.OK,
                             MessageBoxImage.Information);
                     }
@@ -115,7 +115,7 @@ namespace VPM
             {
                 MessageBox.Show(
                     $"Error clearing Hub cache: {ex.Message}",
-                    "错误",
+                    UiText.Get("Error"),
                     MessageBoxButton.OK,
                     MessageBoxImage.Error);
             }

@@ -398,7 +398,7 @@ namespace VPM.Windows
                         FileSize = fileSize,
                         DownloadUrl = downloadUrl,
                         LatestUrl = latestUrl,
-                        Status = hasMetadata ? "有可用更新" : "Index only — no Hub file URL",
+                        Status = hasMetadata ? UiText.Get("UpdateAvailable2") : "Index only — no Hub file URL",
                         StatusColor = hasMetadata
                             ? new SolidColorBrush(Color.FromRgb(0xFF, 0x98, 0x00))
                             : new SolidColorBrush(Colors.Gray),
@@ -550,7 +550,7 @@ namespace VPM.Windows
 
                 _missingLoaded = true;
                 var downloadable = _missingItems.Count(i => i.CanDownload);
-                SetWorkViewEmpty(MissingEmptyPanel, MissingEmptyText, _missingItems.Count == 0, "没有发现缺失的依赖。");
+                SetWorkViewEmpty(MissingEmptyPanel, MissingEmptyText, _missingItems.Count == 0, UiText.Get("NoMissingDependenciesFound"));
                 SetMissingIdle(downloadable > 0
                     ? $"{downloadable} on Hub, {_missingNotFoundCount} not found"
                     : $"{_missingNotFoundCount} missing — none on Hub");

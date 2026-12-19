@@ -155,15 +155,15 @@ namespace VPM.Models
                 var elapsed = DateTime.Now - LastUpdate;
                 
                 if (elapsed.TotalMinutes < 60)
-                    return $"{(int)elapsed.TotalMinutes} 分钟前";
+                    return (UiText.IsChinese ? $"{(int)elapsed.TotalMinutes} 分钟前" : $"{(int)elapsed.TotalMinutes}m ago");
                 if (elapsed.TotalHours < 24)
-                    return $"{(int)elapsed.TotalHours} 小时前";
+                    return (UiText.IsChinese ? $"{(int)elapsed.TotalHours} 小时前" : $"{(int)elapsed.TotalHours}h ago");
                 if (elapsed.TotalDays < 7)
-                    return $"{(int)elapsed.TotalDays} 天前";
+                    return (UiText.IsChinese ? $"{(int)elapsed.TotalDays} 天前" : $"{(int)elapsed.TotalDays}d ago");
                 if (elapsed.TotalDays < 30)
-                    return $"{(int)(elapsed.TotalDays / 7)} 周前";
+                    return (UiText.IsChinese ? $"{(int)(elapsed.TotalDays / 7)} 周前" : $"{(int)(elapsed.TotalDays / 7)}w ago");
                 if (elapsed.TotalDays < 365)
-                    return LastUpdate.ToString("M月d日");
+                    return LastUpdate.ToString(UiText.Get("MMMD"));
                 return LastUpdate.ToString("yyyy-MM-dd");
             }
         }

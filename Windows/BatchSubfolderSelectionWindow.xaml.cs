@@ -118,7 +118,7 @@ namespace VPM
 
         private string GetRelativePath(string fullPath)
         {
-            if (VPM.Services.VarRepository.Contains(_repositoryFolder, fullPath)) return "VAR 仓库/" + Path.GetRelativePath(_repositoryFolder, fullPath);
+            if (VPM.Services.VarRepository.Contains(_repositoryFolder, fullPath)) return UiText.Get("VARRepository2") + Path.GetRelativePath(_repositoryFolder, fullPath);
             try
             {
                 var pathParts = fullPath.Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
@@ -158,7 +158,7 @@ namespace VPM
 
         private void UpdateStatusText()
         {
-            StatusText.Text = $"有 {_packageGroups.Count} 个包需要选择保留的副本，默认保留最新的副本。";
+            StatusText.Text = (UiText.IsChinese ? $"有 {_packageGroups.Count} 个包需要选择保留的副本，默认保留最新的副本。" : $"{_packageGroups.Count} package(s) need a copy selected. Newest copy pre-selected for each.");
         }
 
         private void DataGrid_PreventGripperAutoCollapse(object sender, MouseButtonEventArgs e)

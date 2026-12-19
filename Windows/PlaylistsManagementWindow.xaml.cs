@@ -62,7 +62,7 @@ namespace VPM.Windows
             
             InitializeComponent();
             if (_scanControl?.IsWhitelistMode == true && UnloadOthersCheckBox != null)
-                UnloadOthersCheckBox.Content = "独占模式，替换当前扫描列表";
+                UnloadOthersCheckBox.Content = UiText.Get("ExclusiveReplaceScanSet");
             LoadPlaylists();
             _hasUnsavedChanges = false;
             UpdateUIState();
@@ -181,7 +181,7 @@ namespace VPM.Windows
 
             if (_playlistPackagesView == null)
             {
-                PackageCountTextBlock.Text = "0 项";
+                PackageCountTextBlock.Text = UiText.Get("0Items");
                 return;
             }
 
@@ -222,7 +222,7 @@ namespace VPM.Windows
             PlaylistDescriptionTextBox.Text = "";
             UnloadOthersCheckBox.IsChecked = false;
             PlaylistPackagesListBox.ItemsSource = null;
-            PackageCountTextBlock.Text = "0 项";
+            PackageCountTextBlock.Text = UiText.Get("0Items");
 
             if (PlaylistPackagesSearchBox != null)
                 PlaylistPackagesSearchBox.Text = "";
@@ -519,8 +519,8 @@ namespace VPM.Windows
                 return;
 
             var result = DarkMessageBox.Show(
-                $"确定删除播放列表“{_currentPlaylist.Name}”吗？",
-                "删除播放列表",
+                (UiText.IsChinese ? $"确定删除播放列表“{_currentPlaylist.Name}”吗？" : $"Are you sure you want to delete the playlist \"{_currentPlaylist.Name}\"?"),
+                UiText.Get("DeletePlaylist2"),
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Question);
 
@@ -549,8 +549,8 @@ namespace VPM.Windows
                 return;
 
             var result = DarkMessageBox.Show(
-                $"确定删除播放列表“{playlist.Name}”吗？",
-                "删除播放列表",
+                (UiText.IsChinese ? $"确定删除播放列表“{playlist.Name}”吗？" : $"Are you sure you want to delete the playlist \"{playlist.Name}\"?"),
+                UiText.Get("DeletePlaylist2"),
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Question);
 
@@ -621,8 +621,8 @@ namespace VPM.Windows
             if (_hasUnsavedChanges)
             {
                 var saveResult = DarkMessageBox.Show(
-                    "有未保存的更改。\n\n选择“是”保存并激活，选择“否”直接激活，选择“取消”返回。",
-                    "未保存的更改",
+                    UiText.Get("YouHaveUnsavedChangesYesSaveActivateNo"),
+                    UiText.Get("UnsavedChanges"),
                     MessageBoxButton.YesNoCancel,
                     MessageBoxImage.Question);
 
@@ -649,13 +649,13 @@ namespace VPM.Windows
             }
 
             var result = DarkMessageBox.Show(
-                $"激活播放列表“{_currentPlaylist.Name}”吗？\n\n" +
+                (UiText.IsChinese ? $"激活播放列表“{_currentPlaylist.Name}”吗？\n\n" : $"Activate playlist \"{_currentPlaylist.Name}\"?\n\n") +
                 (_scanControl?.IsWhitelistMode == true
-                    ? $"将 {_currentPlaylist.PackageKeys.Count} 个包和依赖写入 VaM 扫描列表。"
-                        + (_currentPlaylist.UnloadOtherPackages ? "\n\n独占模式将替换当前扫描列表。" : "\n\n追加模式将合并到当前扫描列表。")
-                    : $"将加载 {_currentPlaylist.PackageKeys.Count} 个包及其依赖。"
-                        + (_currentPlaylist.UnloadOtherPackages ? "\n\n不在此播放列表中的包将被卸载。" : "")),
-                "激活播放列表",
+                    ? (UiText.IsChinese ? $"将 {_currentPlaylist.PackageKeys.Count} 个包和依赖写入 VaM 扫描列表。" : $"This writes the VaM scan set from {_currentPlaylist.PackageKeys.Count} packages and their dependencies.")
+                        + (_currentPlaylist.UnloadOtherPackages ? UiText.Get("ExclusiveReplacesTheCurrentScanSet") : UiText.Get("AdditiveUnionsIntoTheCurrentScanSet"))
+                    : (UiText.IsChinese ? $"将加载 {_currentPlaylist.PackageKeys.Count} 个包及其依赖。" : $"This will load {_currentPlaylist.PackageKeys.Count} packages and their dependencies.")
+                        + (_currentPlaylist.UnloadOtherPackages ? UiText.Get("PackagesNotInThisPlaylistWillBeUnloaded") : "")),
+                UiText.Get("ActivatePlaylist"),
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Question);
 
@@ -677,14 +677,14 @@ namespace VPM.Windows
                 var activationResult = await ActivatePlaylistAsync(_currentPlaylist);
 
                 var unloadText = _currentPlaylist.UnloadOtherPackages
-                    ? (_scanControl?.IsWhitelistMode == true ? "独占模式已启用" : "卸载其他包")
-                    : (_scanControl?.IsWhitelistMode == true ? "独占模式已关闭" : "保留其他包");
+                    ? (_scanControl?.IsWhitelistMode == true ? UiText.Get("ExclusiveYes") : UiText.Get("UnloadOthersYes"))
+                    : (_scanControl?.IsWhitelistMode == true ? UiText.Get("ExclusiveNo") : UiText.Get("UnloadOthersNo"));
                 var details = _scanControl?.IsWhitelistMode == true
                     ? $"{activationResult.Message}\n{unloadText}"
                     : $"Loaded: {activationResult.LoadedCount:N0}\nUnloaded: {activationResult.UnloadedCount:N0}\n{unloadText}";
 
                 DarkMessageBox.Show(
-                    $"播放列表已激活！\n\n{details}",
+                    (UiText.IsChinese ? $"播放列表已激活！\n\n{details}" : $"Playlist activated successfully!\n\n{details}"),
                     "Success",
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
@@ -692,7 +692,7 @@ namespace VPM.Windows
             }
             catch (Exception ex)
             {
-                DarkMessageBox.Show($"激活播放列表失败 {ex.Message}", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
+                DarkMessageBox.Show((UiText.IsChinese ? $"激活播放列表失败 {ex.Message}" : $"Error activating playlist: {ex.Message}"), UiText.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
             finally
             {
@@ -808,8 +808,8 @@ namespace VPM.Windows
             if (_hasUnsavedChanges)
             {
                 var result = DarkMessageBox.Show(
-                    "有未保存的更改，关闭前保存吗？",
-                    "未保存的更改",
+                    UiText.Get("YouHaveUnsavedChangesDoYouWantTo"),
+                    UiText.Get("UnsavedChanges"),
                     MessageBoxButton.YesNoCancel,
                     MessageBoxImage.Question);
 

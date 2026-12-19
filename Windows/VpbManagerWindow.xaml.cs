@@ -97,7 +97,7 @@ namespace VPM.Windows
             ResetCancellation();
             var token = _cts.Token;
 
-            SetBusy(true, "正在检查 VPB…", indeterminate: true);
+            SetBusy(true, UiText.Get("CheckingVPB"), indeterminate: true);
 
             try
             {
@@ -272,7 +272,7 @@ namespace VPM.Windows
             catch (OperationCanceledException)
             {
                 _vm.NoticeKind = VpbStatusKind.Warn;
-                _vm.NoticeText = "已停止。部分文件可能已替换，请重新检查。";
+                _vm.NoticeText = UiText.Get("StoppedSomeFilesMayAlreadyHaveBeenReplaced");
             }
             catch (Exception ex)
             {
@@ -319,7 +319,7 @@ namespace VPM.Windows
             var answer = CustomMessageBox.Show(
                 $"VaM is running. It keeps the VPB files open, so {verb.ToLowerInvariant()} will fail for "
                 + "most of them.\n\nClose VaM first, then try again.\n\nContinue anyway?",
-                "VaM 正在运行",
+                UiText.Get("VaMIsRunning"),
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Warning);
 
@@ -467,8 +467,8 @@ namespace VPM.Windows
 
             var message = new StringBuilder();
             message.AppendLine(row.IsRollback
-                ? $"回退至 VPB {row.Version} 吗？"
-                : $"切换至 VPB {row.Version} 吗？");
+                ? (UiText.IsChinese ? $"回退至 VPB {row.Version} 吗？" : $"Roll back to VPB {row.Version}?")
+                : (UiText.IsChinese ? $"切换至 VPB {row.Version} 吗？" : $"Switch to VPB {row.Version}?"));
             message.AppendLine();
 
             if (row.DateText.Length > 0)
@@ -478,7 +478,7 @@ namespace VPM.Windows
 
             message.AppendLine();
             message.AppendLine(
-                $"VPB 将固定为 {row.Version}，恢复最新版前不会自动更新。");
+                (UiText.IsChinese ? $"VPB 将固定为 {row.Version}，恢复最新版前不会自动更新。" : $"VPB will stay on {row.Version} and stop updating itself until you return to latest."));
 
             if (row.HasSchemaWarning)
             {
@@ -487,11 +487,11 @@ namespace VPM.Windows
             }
 
             message.AppendLine();
-            message.AppendLine("完成后请重启 VaM 使更改生效。");
+            message.AppendLine(UiText.Get("RestartVaMAfterwardsForTheChangeToTake"));
 
             return CustomMessageBox.Show(
                 message.ToString(),
-                row.IsRollback ? "回退 VPB" : "切换 VPB 版本",
+                row.IsRollback ? UiText.Get("RollBackVPB") : UiText.Get("SwitchVPBBuild"),
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Question) == MessageBoxResult.Yes;
         }
@@ -508,7 +508,7 @@ namespace VPM.Windows
             var answer = CustomMessageBox.Show(
                 $"Stop following the pinned build and track {channel} again{target}?\n\n"
                 + "The newest build on that branch will be installed now.",
-                "恢复最新版",
+                UiText.Get("ReturnToLatest"),
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Question);
 
@@ -536,7 +536,7 @@ namespace VPM.Windows
                     $"Switching to '{selected}' clears the pin on {_config.PinnedVersion}.\n\n"
                     + "Each branch publishes its own builds, so a pin only means something on the branch "
                     + "that produced it.\n\nContinue?",
-                    "更改分支",
+                    UiText.Get("ChangeBranch"),
                     MessageBoxButton.YesNo,
                     MessageBoxImage.Question);
 
@@ -567,10 +567,10 @@ namespace VPM.Windows
         private async void Uninstall_Click(object sender, RoutedEventArgs e)
         {
             var answer = CustomMessageBox.Show(
-                "从此 VaM 目录卸载 VPB 补丁吗？\n\n"
-                + "将从备份还原被替换的文件，并删除 VPB 新增的文件。"
-                + "评分、标签和索引数据库将保留。",
-                "卸载 VPB",
+                UiText.Get("RemoveTheVPBPatchFromThisVaMFolder")
+                + UiText.Get("FilesVPBReplacedAreRestoredFromItsBackup")
+                + UiText.Get("YourRatingsTagsAndIndexDatabaseAreNot"),
+                UiText.Get("UninstallVPB"),
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Warning);
 
@@ -623,7 +623,7 @@ namespace VPM.Windows
                 $"Re-download and rewrite every VPB file for '{_config.EffectiveRef}'?\n\n"
                 + "Use this when an install is damaged or a previous apply was interrupted. "
                 + "Your pin, ratings, tags, and index database are not affected.",
-                "重装当前版本",
+                UiText.Get("ReinstallCurrentBuild2"),
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Question);
 
@@ -664,7 +664,7 @@ namespace VPM.Windows
 
                 Clipboard.SetText(sb.ToString());
                 _vm.NoticeKind = VpbStatusKind.Info;
-                _vm.NoticeText = "报告已复制到剪贴板。";
+                _vm.NoticeText = UiText.Get("ReportCopiedToTheClipboard");
             }
             catch
             {

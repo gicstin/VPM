@@ -160,16 +160,16 @@ namespace VPM
             if (packageMetadata != null)
             {
                 var info = new StringBuilder();
-                info.AppendLine($"包名　{packageItem.Name}");
-                info.AppendLine($"作者　{packageMetadata.CreatorName}");
-                info.AppendLine($"状态　{ChineseLabels.Label(packageItem.Status)}");
-                info.AppendLine($"大小　{packageItem.FileSizeFormatted}");
-                info.AppendLine($"修改时间　{packageItem.DateFormatted}");
-                info.AppendLine($"版本　{packageMetadata.Version}");
+                info.AppendLine((UiText.IsChinese ? $"包名　{packageItem.Name}" : $"Package: {packageItem.Name}"));
+                info.AppendLine((UiText.IsChinese ? $"作者　{packageMetadata.CreatorName}" : $"Creator: {packageMetadata.CreatorName}"));
+                info.AppendLine((UiText.IsChinese ? $"状态　{LocalizedLabelConverter.Label(packageItem.Status)}" : $"Status: {packageItem.Status}"));
+                info.AppendLine((UiText.IsChinese ? $"大小　{packageItem.FileSizeFormatted}" : $"File Size: {packageItem.FileSizeFormatted}"));
+                info.AppendLine((UiText.IsChinese ? $"修改时间　{packageItem.DateFormatted}" : $"Modified: {packageItem.DateFormatted}"));
+                info.AppendLine((UiText.IsChinese ? $"版本　{packageMetadata.Version}" : $"Version: {packageMetadata.Version}"));
                 
                 if (!string.IsNullOrEmpty(packageMetadata.Description))
                 {
-                    info.AppendLine($"描述　{packageMetadata.Description}");
+                    info.AppendLine((UiText.IsChinese ? $"描述　{packageMetadata.Description}" : $"Description: {packageMetadata.Description}"));
                 }
 
                 var lookDetails = _vpbLookData?.DetailsFor(VPM.Services.Vpb.VpbLibraryData.UidFor(packageMetadata));
@@ -184,7 +184,7 @@ namespace VPM
             }
             else
             {
-                PackageInfoTextBlock.Text = $"包名　{packageItem.Name}\n状态　{ChineseLabels.Label(packageItem.Status)}\n没有更多元数据。";
+                PackageInfoTextBlock.Text = (UiText.IsChinese ? $"包名　{packageItem.Name}\n状态　{LocalizedLabelConverter.Label(packageItem.Status)}\n没有更多元数据。" : $"Package: {packageItem.Name}\nStatus: {packageItem.Status}\nNo additional metadata available.");
                 ClearCategoryTabs();
             }
         }
@@ -282,7 +282,7 @@ namespace VPM
             
             var tabItem = new TabItem
             {
-                Header = $"{ChineseLabels.Label(category)} ({displayCount})",
+                Header = $"{LocalizedLabelConverter.Label(category)} ({displayCount})",
                 Style = PackageInfoTabControl.FindResource(typeof(TabItem)) as Style
             };
             
@@ -387,13 +387,13 @@ namespace VPM
             
             var contextMenu = new ContextMenu();
             
-            var openItem = new MenuItem { Header = "打开文件" };
+            var openItem = new MenuItem { Header = UiText.Get("OpenFile") };
             openItem.Click += (s, e) => DataGrid_OpenFile(dataGrid);
             contextMenu.Items.Add(openItem);
             
             contextMenu.Items.Add(new Separator());
             
-            var copyItem = new MenuItem { Header = "复制路径" };
+            var copyItem = new MenuItem { Header = UiText.Get("CopyPath") };
             copyItem.Click += (s, e) => DataGrid_CopyPath(dataGrid);
             contextMenu.Items.Add(copyItem);
             
@@ -638,51 +638,51 @@ namespace VPM
                 }
             }
 
-            var info = $"📦 已选 {totalPackages} 个包\n\n";
+            var info = (UiText.IsChinese ? $"📦 已选 {totalPackages} 个包\n\n" : $"📦 SELECTION SUMMARY ({totalPackages} packages)\n\n");
 
             // Status breakdown
-            info += "📊 状态\n";
+            info += UiText.Get("Status2");
             foreach (var status in statusCounts.OrderByDescending(s => s.Value))
             {
-                info += $"  • {ChineseLabels.Label(status.Key)}　{status.Value}\n";
+                info += $"  • {LocalizedLabelConverter.Label(status.Key)}　{status.Value}\n";
             }
 
             // Creator breakdown (top 5)
-            info += "\n👤 作者\n";
+            info += UiText.Get("Creators");
             foreach (var creator in creatorCounts.OrderByDescending(c => c.Value).Take(5))
             {
                 info += $"  • {creator.Key}: {creator.Value}\n";
             }
             if (creatorCounts.Count > 5)
             {
-                info += $"  • 另有 {creatorCounts.Count - 5} 位作者\n";
+                info += (UiText.IsChinese ? $"  • 另有 {creatorCounts.Count - 5} 位作者\n" : $"  • ... and {creatorCounts.Count - 5} more\n");
             }
 
             // Category breakdown
-            info += "\n🏷️ 分类\n";
+            info += UiText.Get("Categories");
             foreach (var category in categoryCounts.OrderByDescending(c => c.Value))
             {
-                info += $"  • {ChineseLabels.Label(category.Key)}　{category.Value}\n";
+                info += $"  • {LocalizedLabelConverter.Label(category.Key)}　{category.Value}\n";
             }
 
             // License breakdown
-            info += "\n⚖️ 许可类型\n";
+            info += UiText.Get("Licenses");
             foreach (var license in licenseCounts.OrderByDescending(l => l.Value))
             {
                 info += $"  • {license.Key}: {license.Value}\n";
             }
 
             // Totals
-            info += $"\n📊 合计\n";
-            info += $"  • 总大小　{FormatHelper.FormatFileSize(totalSize)}\n";
-            info += $"  • 文件总数　{totalFileCount:N0}\n";
-            info += $"  • 依赖总数　{totalDependencies}\n";
-            info += $"  • 去重后依赖数　{Dependencies.Count}\n";
+            info += (UiText.IsChinese ? $"\n📊 合计\n" : $"\n📊 Totals:\n");
+            info += (UiText.IsChinese ? $"  • 总大小　{FormatHelper.FormatFileSize(totalSize)}\n" : $"  • Total Size: {FormatHelper.FormatFileSize(totalSize)}\n");
+            info += (UiText.IsChinese ? $"  • 文件总数　{totalFileCount:N0}\n" : $"  • Total Files: {totalFileCount:N0}\n");
+            info += (UiText.IsChinese ? $"  • 依赖总数　{totalDependencies}\n" : $"  • Total Dependencies: {totalDependencies}\n");
+            info += (UiText.IsChinese ? $"  • 去重后依赖数　{Dependencies.Count}\n" : $"  • Unique Dependencies: {Dependencies.Count}\n");
 
             // Date range
             if (oldestDate != DateTime.MaxValue && newestDate != DateTime.MinValue)
             {
-                info += $"  • 日期范围　{oldestDate:yyyy-MM-dd} - {newestDate:yyyy-MM-dd}\n";
+                info += (UiText.IsChinese ? $"  • 日期范围　{oldestDate:yyyy-MM-dd} - {newestDate:yyyy-MM-dd}\n" : $"  • Date Range: {oldestDate:MMM dd, yyyy} - {newestDate:MMM dd, yyyy}\n");
             }
 
             PackageInfoTextBlock.Text = info;

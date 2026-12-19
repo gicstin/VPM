@@ -59,7 +59,7 @@ namespace VPM.Windows
         {
             // Show loading overlay
             LoadingOverlay.Visibility = Visibility.Visible;
-            LoadingText.Text = "正在生成依赖关系图…";
+            LoadingText.Text = UiText.Get("BuildingDependencyGraph");
             
             try
             {
@@ -85,7 +85,7 @@ namespace VPM.Windows
                 });
                 
                 // Update UI on main thread
-                LoadingText.Text = "正在绘制关系图…";
+                LoadingText.Text = UiText.Get("RenderingGraph");
                 await Task.Delay(50); // Allow UI to update
                 
                 // Set graph and layout

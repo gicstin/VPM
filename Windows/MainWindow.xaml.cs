@@ -130,14 +130,11 @@ namespace VPM
         
         public MainWindow(SettingsManager settingsManager = null)
         {
+            _settingsManager = settingsManager ?? new SettingsManager();
+            UiText.Apply(_settingsManager.Settings.UiLanguage);
             InitializeComponent();
-            
-            // Set version in menu button
-            var version = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;
-            if (version != null)
-            {
-                MenuButton.Header = $"☰ VPM 中文版 {version.Major}.{version.Minor}.{version.Build}";
-            }
+            UpdateLanguageMenu();
+            UpdateVersionHeader();
 
             // Initialize collections
             Packages = new VirtualPackageList(key => 
@@ -165,8 +162,6 @@ namespace VPM
             var previewImagesSource = (CollectionViewSource)FindResource("PreviewImagesView");
             previewImagesSource.Source = PreviewImages;
 
-            // Initialize settings manager first (use provided instance or create new one)
-            _settingsManager = settingsManager ?? new SettingsManager();
             _settingsManager.SettingsChanged += OnSettingsChanged;
 
             // Apply loaded settings to current variables
@@ -251,7 +246,7 @@ namespace VPM
             // App starts in Packages mode, so dropdown should show "Packages"
             if (ContentModeDropdown != null && ContentModeDropdown.Items.Count > 0)
             {
-                ContentModeDropdown.SelectedIndex = 0; // Select "📦 资源包"
+                ContentModeDropdown.SelectedIndex = 0;
             }
 
             // Initialize selection debouncers for scene and preset modes

@@ -5,6 +5,7 @@ using System.IO.Compression;
 using System.Windows;
 using System.Windows.Controls;
 using System.Reflection;
+using System.Globalization;
 using VPM;
 using VPM.Services;
 using VPM.Services.Vpb;
@@ -86,6 +87,36 @@ internal static class Program
         var sub = menu.Items.OfType<MenuItem>().Single(item => item.Header.ToString().Contains("仓库设置"));
         Check(sub.Items.Count == 3 && sub.Items[1].ToString().Contains("选择全部 VAR"), "localized repository settings");
         Check(menu.Items.OfType<MenuItem>().Any(item => item.Header.ToString().Contains("显示设置")), "localized main menu");
+        var language = (MenuItem)main.FindName("LanguageMenu");
+        var settingsMenu = (MenuItem)main.FindName("SettingsMenu");
+        Check(language.Parent == settingsMenu && language.Items.Count == 3, "Settings > Language menu");
+        Check(UiText.Resolve("system", new CultureInfo("zh-HK")) == "zh-CN" &&
+              UiText.Resolve("system", new CultureInfo("de-DE")) == "en", "system language fallback");
+        void Select(string tag)
+        {
+            var choices = language.Items.OfType<MenuItem>().ToList();
+            var choice = choices.Single(i => (string)i.Tag == tag);
+            choice.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent, choice));
+            Check(choices.Single(i => i.IsChecked) == choice, "selected language " + tag);
+        }
+        saved.Settings.PackageSearchText = "TestAuthor";
+        var archive = new ConfirmArchiveWindow(1, repo, 2);
+        Select("en");
+        Check(settingsMenu.Header.ToString().Contains("Settings") &&
+              sub.Header.ToString().Contains("Repository Settings") &&
+              archive.Title.Contains("Archive"), "live English menu and dialog");
+        Check(LocalizedLabelConverter.Label("Available") == "Available" &&
+              PackageStatusDisplay.IncludeVerb.Contains("Load"), "English filter and action labels");
+        var restored = new SettingsManager(path);
+        Check(restored.Settings.UiLanguage == "en" && restored.Settings.VarRepositoryFolder == repo &&
+              restored.Settings.PackageSearchText == "TestAuthor", "language persistence preserves library and search");
+        restored.Dispose();
+        Select("en");
+        Select("system");
+        Check(UiText.Current.Language == UiText.Resolve("system", CultureInfo.CurrentUICulture), "follow Windows");
+        Select("zh-CN");
+        Check(sub.Header.ToString().Contains("仓库设置") && LocalizedLabelConverter.Label("Available") == "可用" &&
+              archive.Title.Contains("归档"), "live Chinese menu, dialog and filters");
         var flags = BindingFlags.NonPublic | BindingFlags.Instance;
         var manager = typeof(MainWindow).GetField("_packageFileManager", flags);
         Check(((PackageFileManager)manager.GetValue(main)).RepositoryFolder == repo, "main window bound to configured folder");

@@ -104,19 +104,19 @@ namespace VPM.Models
 
             return FilterType switch
             {
-                DateFilterType.AllTime => "全部时间",
-                DateFilterType.Today => "今天修改的包",
-                DateFilterType.PastWeek => "最近 7 天修改的包",
-                DateFilterType.PastMonth => "最近 30 天修改的包",
-                DateFilterType.Past3Months => "最近 90 天修改的包",
-                DateFilterType.PastYear => "最近一年修改的包",
+                DateFilterType.AllTime => UiText.Get("ShowingPackagesFromAllTimePeriods"),
+                DateFilterType.Today => UiText.Get("ShowingPackagesModifiedToday"),
+                DateFilterType.PastWeek => UiText.Get("ShowingPackagesModifiedInThePast7Days"),
+                DateFilterType.PastMonth => UiText.Get("ShowingPackagesModifiedInThePast30Days"),
+                DateFilterType.Past3Months => UiText.Get("ShowingPackagesModifiedInThePast90Days"),
+                DateFilterType.PastYear => UiText.Get("ShowingPackagesModifiedInThePastYear"),
                 DateFilterType.CustomRange when startDate.HasValue && endDate.HasValue => 
-                    $"{startDate.Value:yyyy-MM-dd} 至 {endDate.Value:yyyy-MM-dd}",
+                    (UiText.IsChinese ? $"{startDate.Value:yyyy-MM-dd} 至 {endDate.Value:yyyy-MM-dd}" : $"Showing packages from {startDate.Value:MMM dd, yyyy} to {endDate.Value:MMM dd, yyyy}"),
                 DateFilterType.CustomRange when startDate.HasValue => 
-                    $"从 {startDate.Value:yyyy-MM-dd} 起",
+                    (UiText.IsChinese ? $"从 {startDate.Value:yyyy-MM-dd} 起" : $"Showing packages from {startDate.Value:MMM dd, yyyy} onwards"),
                 DateFilterType.CustomRange when endDate.HasValue => 
-                    $"截至 {endDate.Value:yyyy-MM-dd}",
-                _ => "全部时间"
+                    (UiText.IsChinese ? $"截至 {endDate.Value:yyyy-MM-dd}" : $"Showing packages up to {endDate.Value:MMM dd, yyyy}"),
+                _ => UiText.Get("ShowingPackagesFromAllTimePeriods")
             };
         }
     }

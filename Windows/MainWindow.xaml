@@ -8,7 +8,7 @@
     xmlns:windows="clr-namespace:VPM.Windows"
     xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
     x:Name="VPMWindow"
-    Title="VPM - 就绪"
+    Title="{DynamicResource Ui.VPMReady}"
     Width="1200"
     Height="800"
     Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
@@ -265,7 +265,7 @@
                     Click="MinimizeWindow_Click"
                     Content="─"
                     Style="{StaticResource TitleBarButtonStyle}"
-                    ToolTip="最小化" />
+                    ToolTip="{DynamicResource Ui.Minimize}" />
                 <Button
                     x:Name="MaximizeRestoreButton"
                     Width="46"
@@ -273,14 +273,14 @@
                     Click="MaximizeRestoreWindow_Click"
                     Content="□"
                     Style="{StaticResource TitleBarButtonStyle}"
-                    ToolTip="最大化" />
+                    ToolTip="{DynamicResource Ui.Maximize}" />
                 <Button
                     Width="46"
                     Height="32"
                     Click="CloseWindow_Click"
                     Content="✕"
                     Style="{StaticResource TitleBarCloseButtonStyle}"
-                    ToolTip="关闭" />
+                    ToolTip="{DynamicResource Ui.Close}" />
             </StackPanel>
 
             <!--  Launch Buttons  -->
@@ -295,9 +295,9 @@
                     x:Name="DesktopButton"
                     Margin="0,0,3,0"
                     Click="LaunchDesktop_Click"
-                    Content="🖥️ 桌面模式"
+                    Content="{DynamicResource Ui.Desktop}"
                     Style="{StaticResource LaunchButtonStyle}"
-                    ToolTip="以桌面模式启动 VaM"
+                    ToolTip="{DynamicResource Ui.LaunchVirtAMateInDesktopMode}"
                     Visibility="Collapsed" />
 
                 <!--  Config Button (hidden by default)  -->
@@ -305,17 +305,17 @@
                     x:Name="ConfigButton"
                     Margin="0,0,3,0"
                     Click="LaunchConfig_Click"
-                    Content="⚙️ 自定义"
+                    Content="{DynamicResource Ui.Custom}"
                     Style="{StaticResource LaunchButtonStyle}"
-                    ToolTip="启动 VaM 并选择显示器"
+                    ToolTip="{DynamicResource Ui.LaunchVirtAMateWithScreenSelector}"
                     Visibility="Collapsed" />
 
                 <!--  Cancel Button (hidden by default)  -->
                 <Button
                     x:Name="CancelPlayButton"
-                    Content="✕ 取消"
+                    Content="{DynamicResource Ui.Cancel2}"
                     Style="{StaticResource LaunchButtonStyle}"
-                    ToolTip="取消并返回主按钮"
+                    ToolTip="{DynamicResource Ui.CancelAndReturnToMainButtons}"
                     Visibility="Collapsed" />
             </StackPanel>
 
@@ -331,86 +331,94 @@
                     x:Name="MenuButton"
                     Header="☰ VPM v1.0.0"
                     Style="{StaticResource MenuButtonStyle}">
+                    <MenuItem x:Name="SettingsMenu" Header="{DynamicResource Ui.Settings}">
+                        <MenuItem x:Name="LanguageMenu" Header="语言 / Language">
+                            <MenuItem x:Name="ChineseLanguageItem" Header="简体中文" Tag="zh-CN" IsCheckable="True" Click="SelectLanguage_Click" />
+                            <MenuItem x:Name="EnglishLanguageItem" Header="English" Tag="en" IsCheckable="True" Click="SelectLanguage_Click" />
+                            <MenuItem x:Name="SystemLanguageItem" Header="跟随系统 / System" Tag="system" IsCheckable="True" Click="SelectLanguage_Click" />
+                        </MenuItem>
+                    </MenuItem>
+
                     <!--  File Operations Section  -->
-                    <MenuItem Header="📋 文件操作">
-                        <MenuItem Click="SelectRootFolder_Click" Header="选择 VaM 根目录…">
+                    <MenuItem Header="{DynamicResource Ui.FileOperations}">
+                        <MenuItem Click="SelectRootFolder_Click" Header="{DynamicResource Ui.SelectRootFolder}">
                             <MenuItem.Icon>
                                 <TextBlock FontSize="12" Text="📁" />
                             </MenuItem.Icon>
                         </MenuItem>
-                        <MenuItem Click="RefreshPackages_Click" Header="刷新包列表" InputGestureText="F5">
+                        <MenuItem Click="RefreshPackages_Click" Header="{DynamicResource Ui.RefreshPackages}" InputGestureText="F5">
                             <MenuItem.Icon>
                                 <TextBlock FontSize="12" Text="🔄" />
                             </MenuItem.Icon>
                         </MenuItem>
-                        <MenuItem Click="ArchiveOldVersions_Click" Header="归档旧版本…">
+                        <MenuItem Click="ArchiveOldVersions_Click" Header="{DynamicResource Ui.ArchiveOldVersions2}">
                             <MenuItem.Icon>
                                 <TextBlock FontSize="12" Text="📦" />
                             </MenuItem.Icon>
                         </MenuItem>
                     </MenuItem>
 
-                    <MenuItem Header="📂 仓库设置" SubmenuOpened="RepositoryMenu_Opened">
+                    <MenuItem Header="{DynamicResource Ui.RepositorySettings}" SubmenuOpened="RepositoryMenu_Opened">
                         <MenuItem x:Name="RepositoryPathItem" IsEnabled="False" />
-                        <MenuItem Header="选择全部 VAR 包仓库…" Click="SelectRepository_Click"
-                                  ToolTip="递归扫描所选目录。切换仓库不会搬迁文件。自定义仓库使用文件移动模式，加载和卸载会移动对应的包。" />
-                        <MenuItem x:Name="ResetRepositoryItem" Header="恢复默认仓库 (AllPackages)" Click="SelectRepository_Click" />
+                        <MenuItem Header="{DynamicResource Ui.ChooseVARRepository}" Click="SelectRepository_Click"
+                                  ToolTip="{DynamicResource Ui.ScanTheSelectedFolderAndItsSubfoldersChanging}" />
+                        <MenuItem x:Name="ResetRepositoryItem" Header="{DynamicResource Ui.RestoreDefaultRepositoryAllPackages}" Click="SelectRepository_Click" />
                     </MenuItem>
 
                     <!--  Display Settings Section  -->
 
-                    <MenuItem Header="🎨 显示设置">
-                        <MenuItem Header="🧩 面板">
+                    <MenuItem Header="{DynamicResource Ui.DisplaySettings}">
+                        <MenuItem Header="{DynamicResource Ui.Panels}">
                             <MenuItem
                                 x:Name="ShowFiltersPaneMenuItem"
                                 Click="ToggleFiltersPaneMenuItem_Click"
-                                Header="显示筛选面板" />
+                                Header="{DynamicResource Ui.ShowFilters}" />
                             <MenuItem
                                 x:Name="ShowDependenciesPaneMenuItem"
                                 Click="ToggleDependenciesPaneMenuItem_Click"
-                                Header="显示依赖面板" />
+                                Header="{DynamicResource Ui.ShowDependencies}" />
                             <MenuItem
                                 x:Name="ShowImagesPaneMenuItem"
                                 Click="ToggleImagesPaneMenuItem_Click"
-                                Header="显示图片面板" />
+                                Header="{DynamicResource Ui.ShowImages}" />
                         </MenuItem>
-                        <MenuItem Header="扫描模式">
-                            <MenuItem Click="SetScanControlMode_Click" Header="自动（检测到 VPB 时使用白名单）" Tag="Auto" />
-                            <MenuItem Click="SetScanControlMode_Click" Header="白名单" Tag="Whitelist" />
-                            <MenuItem Click="SetScanControlMode_Click" Header="移动文件" Tag="FileMove" />
+                        <MenuItem Header="{DynamicResource Ui.ScanMode}">
+                            <MenuItem Click="SetScanControlMode_Click" Header="{DynamicResource Ui.AutoVPBWhitelist}" Tag="Auto" />
+                            <MenuItem Click="SetScanControlMode_Click" Header="{DynamicResource Ui.Whitelist}" Tag="Whitelist" />
+                            <MenuItem Click="SetScanControlMode_Click" Header="{DynamicResource Ui.FileMove}" Tag="FileMove" />
                             <Separator />
-                            <MenuItem Click="PromoteOnDemandHits_Click" Header="将按需加载的包加入扫描列表" />
-                            <MenuItem Click="IncludeSceneInScan_Click" Header="将所选场景及其依赖加入扫描列表" />
-                            <MenuItem Click="LoadSceneInVaM_Click" Header="在 VaM 中加载所选场景" />
+                            <MenuItem Click="PromoteOnDemandHits_Click" Header="{DynamicResource Ui.PromoteOnDemandHitsToScanSet}" />
+                            <MenuItem Click="IncludeSceneInScan_Click" Header="{DynamicResource Ui.IncludeSelectedSceneDepsInScanSet}" />
+                            <MenuItem Click="LoadSceneInVaM_Click" Header="{DynamicResource Ui.LoadSelectedSceneInVaM}" />
                         </MenuItem>
-                        <MenuItem Header="🎨 主题">
+                        <MenuItem Header="{DynamicResource Ui.Theme}">
                             <MenuItem
                                 x:Name="DarkThemeMenuItem"
                                 Click="SetTheme_Click"
-                                Header="🌙 深色"
+                                Header="{DynamicResource Ui.DarkTheme}"
                                 IsChecked="True"
                                 Tag="Dark" />
                             <MenuItem
                                 x:Name="LightThemeMenuItem"
                                 Click="SetTheme_Click"
-                                Header="☀️ 浅色"
+                                Header="{DynamicResource Ui.LightTheme}"
                                 Tag="Light" />
                             <MenuItem
                                 x:Name="SystemThemeMenuItem"
                                 Click="SetTheme_Click"
-                                Header="🖥️ 跟随系统"
+                                Header="{DynamicResource Ui.SystemTheme}"
                                 Tag="System" />
                         </MenuItem>
-                        <MenuItem Header="🔠 界面缩放">
+                        <MenuItem Header="{DynamicResource Ui.UIScale}">
                             <MenuItem
                                 x:Name="UiScaleLargerMenuItem"
                                 Click="UiScaleLarger_Click"
-                                Header="放大"
+                                Header="{DynamicResource Ui.Larger}"
                                 InputGestureText="Ctrl+Alt++" />
                             <MenuItem
                                 x:Name="UiScaleSmallerMenuItem"
                                 Click="UiScaleSmaller_Click"
-                                Header="缩小"
+                                Header="{DynamicResource Ui.Smaller}"
                                 InputGestureText="Ctrl+Alt+-" />
                             <Separator />
                             <MenuItem
@@ -426,7 +434,7 @@
                             <MenuItem
                                 x:Name="UiScale100MenuItem"
                                 Click="SetUiScale_Click"
-                                Header="100%（默认）"
+                                Header="{DynamicResource Ui.100Default}"
                                 InputGestureText="Ctrl+Alt+0"
                                 IsChecked="True"
                                 Tag="1.0" />
@@ -441,11 +449,11 @@
                                 Header="150%"
                                 Tag="1.5" />
                         </MenuItem>
-                        <MenuItem Header="📦 隐藏已归档的包">
+                        <MenuItem Header="{DynamicResource Ui.HideArchivedPackages}">
                             <MenuItem
                                 x:Name="HideArchivedEnabledMenuItem"
                                 Click="SetHideArchivedPackages_Click"
-                                Header="启用（默认）"
+                                Header="{DynamicResource Ui.EnabledDefault}"
                                 Tag="True">
                                 <MenuItem.Icon>
                                     <Border Width="0" />
@@ -454,7 +462,7 @@
                             <MenuItem
                                 x:Name="HideArchivedDisabledMenuItem"
                                 Click="SetHideArchivedPackages_Click"
-                                Header="禁用"
+                                Header="{DynamicResource Ui.Disabled}"
                                 Tag="False">
                                 <MenuItem.Icon>
                                     <Border Width="0" />
@@ -465,84 +473,84 @@
 
                     <!--  Cache & Storage Section  -->
 
-                    <MenuItem Header="💾 缓存与存储">
-                        <MenuItem Click="OpenCacheFolder_Click" Header="📂 打开缓存文件夹…" />
-                        <MenuItem Click="ClearAllMetadataCache_Click" Header="🗑️ 清除全部元数据缓存" />
+                    <MenuItem Header="{DynamicResource Ui.CacheStorage}">
+                        <MenuItem Click="OpenCacheFolder_Click" Header="{DynamicResource Ui.OpenCacheFolder}" />
+                        <MenuItem Click="ClearAllMetadataCache_Click" Header="{DynamicResource Ui.ClearAllMetadataCache}" />
                     </MenuItem>
 
                     <!--  About  -->
                     <Separator />
-                    <MenuItem Header="⚙️ 更新设置">
-                        <MenuItem Click="ForceCheckUpdates_Click" Header="🔄 立即检查更新" />
+                    <MenuItem Header="{DynamicResource Ui.UpdateSettings}">
+                        <MenuItem Click="ForceCheckUpdates_Click" Header="{DynamicResource Ui.CheckForUpdatesNow}" />
                         <Separator />
                         <MenuItem
                             x:Name="CheckForAppUpdatesMenuItem"
                             Click="ToggleCheckForUpdates_Click"
-                            Header="启动时检查更新"
+                            Header="{DynamicResource Ui.CheckForUpdatesOnStartup}"
                             IsCheckable="True" />
                     </MenuItem>
 
 
-                    <MenuItem Click="VpbPatchButton_Click" Header="🧩 安装 VPB 补丁">
+                    <MenuItem Click="VpbPatchButton_Click" Header="{DynamicResource Ui.PatchVPB}">
                         <MenuItem.Icon>
                             <TextBlock FontSize="12" Text="" />
                         </MenuItem.Icon>
                     </MenuItem>
                     
                     <!--  Integrations Section  -->
-                    <MenuItem Header="🔌 插件集成">
+                    <MenuItem Header="{DynamicResource Ui.Integrations}">
                         <MenuItem
                             x:Name="BrowserAssistIntegrationMenuItem"
                             Click="ToggleBrowserAssistIntegration_Click"
-                            Header="集成 JayJayWon 的 BrowserAssist (BA)"
+                            Header="{DynamicResource Ui.JayJayWonSBrowserAssistBAIntegration}"
                             IsCheckable="True"
-                            ToolTip="扫描 BA 的 OffloadedVARs 目录，将其中的包计入依赖检查。移出包时清理 BA 缓存。" />
+                            ToolTip="{DynamicResource Ui.ScanBASOffloadedVARsFolderSoOffloadedPackages}" />
                         <Separator />
                         <MenuItem
                             x:Name="VpbLookSearchMenuItem"
                             Click="ToggleVpbLookSearch_Click"
-                            Header="通过 VPB 搜索相似外观"
+                            Header="{DynamicResource Ui.LookAPediaSearchViaVPB}"
                             IsCheckable="True"
-                            ToolTip="搜索 VPB 的 Look-A-Pedia 数据包匹配到的原型和分类。例如，搜索 Jinx 可以找到名为 Kinx 的外观。需要安装 VPB 及对应数据包。" />
+                            ToolTip="{DynamicResource Ui.SearchTheThisLooksLikeSubjectAndCategory}" />
                         <MenuItem
                             x:Name="VpbLookTagSearchMenuItem"
                             Click="ToggleVpbLookTagSearch_Click"
-                            Header="搜索相似外观时包含 Hub 标签"
+                            Header="{DynamicResource Ui.LookAPediaSearchIncludesHubTags}"
                             IsCheckable="True"
-                            ToolTip="同时搜索匹配资源的 Hub 标签，可大幅扩大搜索范围。" />
+                            ToolTip="{DynamicResource Ui.AlsoSearchTheHubTagsOnTheMatched}" />
                         <MenuItem
                             x:Name="VpbHubTagsMenuItem"
                             Click="ToggleVpbHubTags_Click"
-                            Header="Hub 标签（来自资源页面，只读）"
+                            Header="{DynamicResource Ui.HubTagsReadOnlyFromTheResourceListing}"
                             IsCheckable="True"
-                            ToolTip="在标签编辑器、包提示和独立筛选器中显示作者添加的 Hub 标签。可以在标签编辑器中隐藏个别标签。" />
+                            ToolTip="{DynamicResource Ui.ShowTheTagsTheCreatorPutOnThe}" />
                         <MenuItem
                             x:Name="VpbHubCategoryOverrideMenuItem"
                             Click="ToggleVpbHubCategoryOverride_Click"
-                            Header="按 Hub 分类"
+                            Header="{DynamicResource Ui.CategoriseByHubCategory}"
                             IsCheckable="True"
-                            ToolTip="采用作者在 Hub 上传时选择的分类，区分外观和场景。数据包未覆盖的资源仍按文件内容分类。" />
+                            ToolTip="{DynamicResource Ui.UseTheCategoryTheCreatorUploadedTheVar}" />
                         <MenuItem
                             x:Name="VpbShowHiddenHubTagsMenuItem"
                             Click="ShowAllHiddenHubTags_Click"
-                            Header="显示所有已隐藏的 Hub 标签…"
-                            ToolTip="清除全局和单个包的所有 Hub 标签隐藏规则。" />
+                            Header="{DynamicResource Ui.UnhideAllHiddenHubTags}"
+                            ToolTip="{DynamicResource Ui.ClearEveryHubTagHideRuleBothThe}" />
                     </MenuItem>
 
                     <Separator />
-                    <MenuItem Click="SupportButton_Click" Header="❤️ 支持作者">
+                    <MenuItem Click="SupportButton_Click" Header="{DynamicResource Ui.Support}">
                         <MenuItem.Icon>
                             <TextBlock FontSize="12" Text="" />
                         </MenuItem.Icon>
                     </MenuItem>
 
 
-                    <MenuItem Click="KeyboardShortcuts_Click" Header="⌨️ 键盘快捷键" InputGestureText="F1" />
-                    <MenuItem Click="About_Click" Header="ℹ️ 关于 VPM" />
+                    <MenuItem Click="KeyboardShortcuts_Click" Header="{DynamicResource Ui.KeyboardShortcuts}" InputGestureText="F1" />
+                    <MenuItem Click="About_Click" Header="{DynamicResource Ui.AboutVPM}" />
 
                     <!--  Exit at Bottom  -->
                     <Separator />
-                    <MenuItem Click="Exit_Click" Header="退出" />
+                    <MenuItem Click="Exit_Click" Header="{DynamicResource Ui.Exit}" />
                 </MenuItem>
             </Menu>
 
@@ -576,7 +584,7 @@
                     VerticalAlignment="Center"
                     DockPanel.Dock="Right"
                     Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
-                    Text="下次启动生效"
+                    Text="{DynamicResource Ui.AppliesNextLaunch}"
                     Visibility="Collapsed" />
                 <TextBlock
                     x:Name="StatusScanModeText"
@@ -585,14 +593,14 @@
                     Cursor="Hand"
                     DockPanel.Dock="Right"
                     Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
-                    Text="扫描方式为移动文件"
-                    ToolTip="点击或右键切换扫描模式"
+                    Text="{DynamicResource Ui.ScanFileMove}"
+                    ToolTip="{DynamicResource Ui.ScanControlModeRightClickOrClickTo}"
                     MouseLeftButtonUp="StatusScanModeText_MouseLeftButtonUp">
                     <TextBlock.ContextMenu>
                         <ContextMenu>
-                            <MenuItem Click="SetScanControlMode_Click" Header="自动（检测到 VPB 时使用白名单）" Tag="Auto" />
-                            <MenuItem Click="SetScanControlMode_Click" Header="白名单" Tag="Whitelist" />
-                            <MenuItem Click="SetScanControlMode_Click" Header="移动文件" Tag="FileMove" />
+                            <MenuItem Click="SetScanControlMode_Click" Header="{DynamicResource Ui.AutoVPBWhitelist}" Tag="Auto" />
+                            <MenuItem Click="SetScanControlMode_Click" Header="{DynamicResource Ui.Whitelist}" Tag="Whitelist" />
+                            <MenuItem Click="SetScanControlMode_Click" Header="{DynamicResource Ui.FileMove}" Tag="FileMove" />
                         </ContextMenu>
                     </TextBlock.ContextMenu>
                 </TextBlock>
@@ -603,15 +611,15 @@
                     Cursor="Hand"
                     DockPanel.Dock="Right"
                     Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
-                    Text="缩放 125%"
-                    ToolTip="点击更改界面缩放，按 Ctrl+Alt+0 恢复 100%。"
+                    Text="{DynamicResource Ui.UI125}"
+                    ToolTip="{DynamicResource Ui.UIScaleClickToChangeCtrlAlt0}"
                     Visibility="Collapsed"
                     MouseLeftButtonUp="StatusUiScaleText_MouseLeftButtonUp">
                     <TextBlock.ContextMenu>
                         <ContextMenu>
                             <MenuItem Click="SetUiScale_Click" Header="50%" Tag="0.5" />
                             <MenuItem Click="SetUiScale_Click" Header="75%" Tag="0.75" />
-                            <MenuItem Click="SetUiScale_Click" Header="100%（默认）" Tag="1.0" />
+                            <MenuItem Click="SetUiScale_Click" Header="{DynamicResource Ui.100Default}" Tag="1.0" />
                             <MenuItem Click="SetUiScale_Click" Header="125%" Tag="1.25" />
                             <MenuItem Click="SetUiScale_Click" Header="150%" Tag="1.5" />
                         </ContextMenu>
@@ -623,7 +631,7 @@
                     VerticalAlignment="Center"
                     DockPanel.Dock="Right"
                     Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
-                    Text="资源包" />
+                    Text="{DynamicResource Ui.Packages}" />
                 <TextBlock
                     x:Name="StatusSelectionText"
                     Margin="12,0,0,0"
@@ -637,7 +645,7 @@
                     VerticalAlignment="Center"
                     FontSize="12"
                     Foreground="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"
-                    Text="就绪"
+                    Text="{DynamicResource Ui.Ready}"
                     TextTrimming="CharacterEllipsis" />
             </DockPanel>
         </Border>
@@ -712,7 +720,7 @@
                             Foreground="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"
                             PreviewMouseRightButtonDown="ContentModeDropdown_PreviewMouseRightButtonDown"
                             SelectionChanged="ContentModeDropdown_SelectionChanged"
-                            ToolTip="左键展开菜单，右键切换模式">
+                            ToolTip="{DynamicResource Ui.LeftClickOpenDropdownRightClickCycleTo}">
                             <ComboBox.Template>
                                 <ControlTemplate TargetType="ComboBox">
                                     <Grid>
@@ -817,8 +825,8 @@
                                     </ControlTemplate.Triggers>
                                 </ControlTemplate>
                             </ComboBox.Template>
-                            <ComboBoxItem Content="📦 资源包" />
-                            <ComboBoxItem Content="🎨 自定义" />
+                            <ComboBoxItem Tag="Packages" Content="{DynamicResource Ui.Packages2}" />
+                            <ComboBoxItem Tag="Custom" Content="{DynamicResource Ui.Custom2}" />
                         </ComboBox>
 
                         <!--  Linked Filters Button (Icon + Status)  -->
@@ -830,15 +838,15 @@
                             Padding="6,6"
                             Click="ToggleLinkedFilters_Click"
                             Style="{StaticResource BlueHoverButtonStyle}"
-                            ToolTip="开启后可同时保留多项筛选。关闭后仅可单选，并隐藏不兼容的选项。">
+                            ToolTip="{DynamicResource Ui.OnKeepMultipleFilterSelectionsVisibleOffOne}">
                             <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
                                 <TextBlock
                                     VerticalAlignment="Center"
-                                    Text="联动 " />
+                                    Text="{DynamicResource Ui.Linked}" />
                                 <TextBlock
                                     x:Name="LinkedStatusText"
                                     VerticalAlignment="Center"
-                                    Text="关" />
+                                    Text="{DynamicResource Ui.Off}" />
                             </StackPanel>
                         </Button>
 
@@ -854,7 +862,7 @@
                             Content="🔄"
                             FontSize="15"
                             Style="{StaticResource BlueHoverButtonStyle}"
-                            ToolTip="刷新包列表" />
+                            ToolTip="{DynamicResource Ui.RefreshPackageList}" />
                     </Grid>
 
                     <Grid Grid.Row="1" Margin="9,0,9,9">
@@ -881,7 +889,7 @@
                                         FontSize="12"
                                         FontWeight="SemiBold"
                                         Foreground="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"
-                                        Text="已启用的筛选" />
+                                        Text="{DynamicResource Ui.ActiveFilters}" />
                                     <Button
                                         x:Name="ActiveFiltersClearAllButton"
                                         Height="28"
@@ -890,7 +898,7 @@
                                         HorizontalContentAlignment="Center"
                                         VerticalContentAlignment="Center"
                                         Click="ClearAllFilters_Click"
-                                        Content="全部清除"
+                                        Content="{DynamicResource Ui.ClearAll}"
                                         DockPanel.Dock="Right"
                                         Style="{StaticResource BlueHoverButtonStyle}" />
                                 </DockPanel>
@@ -932,7 +940,7 @@
                                                 Content="➕"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="DateFilter" />
-                                            <Label Grid.Column="1" Content="📅 按日期筛选" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterByDate}" />
                                             <Button
                                                 x:Name="DateFilterMoveUpButton"
                                                 Grid.Column="2"
@@ -960,7 +968,7 @@
                                                 Content="➖"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="DateFilter" />
-                                            <Label Grid.Column="1" Content="📅 按日期筛选" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterByDate}" />
                                         </Grid>
 
                                         <ListBox
@@ -983,7 +991,7 @@
                                             Visibility="Collapsed">
                                             <Label
                                                 Margin="0,6,0,3"
-                                                Content="从"
+                                                Content="{DynamicResource Ui.From}"
                                                 FontSize="12" />
                                             <DatePicker
                                                 x:Name="StartDatePicker"
@@ -991,7 +999,7 @@
                                                 SelectedDateChanged="CustomDateRange_Changed" />
                                             <Label
                                                 Margin="0,6,0,3"
-                                                Content="至"
+                                                Content="{DynamicResource Ui.To}"
                                                 FontSize="12" />
                                             <DatePicker
                                                 x:Name="EndDatePicker"
@@ -1005,7 +1013,7 @@
                                                 BorderBrush="{DynamicResource {x:Static SystemColors.ActiveBorderBrushKey}}"
                                                 BorderThickness="1"
                                                 Click="ApplyCustomDateRange_Click"
-                                                Content="应用范围" />
+                                                Content="{DynamicResource Ui.ApplyRange}" />
                                         </StackPanel>
                                     </StackPanel>
 
@@ -1029,7 +1037,7 @@
                                                 Content="➕"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="StatusFilter" />
-                                            <Label Grid.Column="1" Content="📊 按状态筛选" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterByStatus}" />
                                             <Button
                                                 x:Name="StatusFilterMoveUpButton"
                                                 Grid.Column="2"
@@ -1058,7 +1066,7 @@
                                                 Content="➖"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="StatusFilter" />
-                                            <Label Grid.Column="1" Content="📊 按状态筛选" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterByStatus}" />
                                             <Button
                                                 x:Name="StatusSortButton"
                                                 Grid.Column="2"
@@ -1101,7 +1109,7 @@
                                                 Content="➕"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="ContentTypesFilter" />
-                                            <Label Grid.Column="1" Content="📦 筛选内容类型" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterContentTypes}" />
                                             <Button
                                                 x:Name="ContentTypesFilterMoveUpButton"
                                                 Grid.Column="2"
@@ -1142,7 +1150,7 @@
                                                     VerticalAlignment="Center"
                                                     Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
                                                     IsHitTestVisible="False"
-                                                    Text="📦 筛选内容类型…">
+                                                    Text="{DynamicResource Ui.FilterContentTypes2}">
                                                     <TextBlock.Style>
                                                         <Style TargetType="TextBlock">
                                                             <Setter Property="Visibility" Value="Collapsed" />
@@ -1204,7 +1212,7 @@
                                                 Content="➕"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="CreatorsFilter" />
-                                            <Label Grid.Column="1" Content="👤 筛选作者" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterCreators}" />
                                             <Button
                                                 x:Name="CreatorsFilterMoveUpButton"
                                                 Grid.Column="2"
@@ -1245,7 +1253,7 @@
                                                     VerticalAlignment="Center"
                                                     Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
                                                     IsHitTestVisible="False"
-                                                    Text="👤 筛选作者…">
+                                                    Text="{DynamicResource Ui.FilterCreators2}">
                                                     <TextBlock.Style>
                                                         <Style TargetType="TextBlock">
                                                             <Setter Property="Visibility" Value="Collapsed" />
@@ -1308,7 +1316,7 @@
                                                 Content="➕"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="DestinationsFilter" />
-                                            <Label Grid.Column="1" Content="📤 筛选外部位置" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterExternalLocations}" />
                                             <Button
                                                 x:Name="DestinationsFilterMoveUpButton"
                                                 Grid.Column="2"
@@ -1339,7 +1347,7 @@
                                             <Label
                                                 Grid.Column="1"
                                                 VerticalAlignment="Center"
-                                                Content="📤 筛选外部位置" />
+                                                Content="{DynamicResource Ui.FilterExternalLocations}" />
                                         </Grid>
 
                                         <ListBox
@@ -1377,7 +1385,7 @@
                                                 Content="➕"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="SubfoldersFilter" />
-                                            <Label Grid.Column="1" Content="📁 按子目录筛选" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterBySubfolders}" />
                                             <Button
                                                 x:Name="SubfoldersFilterMoveUpButton"
                                                 Grid.Column="2"
@@ -1418,7 +1426,7 @@
                                                     VerticalAlignment="Center"
                                                     Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
                                                     IsHitTestVisible="False"
-                                                    Text="📁 筛选子目录…">
+                                                    Text="{DynamicResource Ui.FilterSubfolders}">
                                                     <TextBlock.Style>
                                                         <Style TargetType="TextBlock">
                                                             <Setter Property="Visibility" Value="Collapsed" />
@@ -1480,7 +1488,7 @@
                                                 Content="➕"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="LicenseTypeFilter" />
-                                            <Label Grid.Column="1" Content="⚖️ 筛选许可类型" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterLicenseTypes}" />
                                             <Button
                                                 x:Name="LicenseTypeFilterMoveUpButton"
                                                 Grid.Column="2"
@@ -1521,7 +1529,7 @@
                                                     VerticalAlignment="Center"
                                                     Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
                                                     IsHitTestVisible="False"
-                                                    Text="⚖️ 筛选许可类型…">
+                                                    Text="{DynamicResource Ui.FilterLicenseTypes2}">
                                                     <TextBlock.Style>
                                                         <Style TargetType="TextBlock">
                                                             <Setter Property="Visibility" Value="Collapsed" />
@@ -1583,7 +1591,7 @@
                                                 Content="➕"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="FileSizeFilter" />
-                                            <Label Grid.Column="1" Content="📦 按大小筛选" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterBySize}" />
                                             <Button
                                                 x:Name="FileSizeFilterMoveUpButton"
                                                 Grid.Column="2"
@@ -1611,7 +1619,7 @@
                                                 Content="➖"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="FileSizeFilter" />
-                                            <Label Grid.Column="1" Content="📦 按大小筛选" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterBySize}" />
                                         </Grid>
 
                                         <ListBox
@@ -1648,7 +1656,7 @@
                                                 Content="➕"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="DamagedFilter" />
-                                            <Label Grid.Column="1" Content="⚠️ 筛选损坏的包" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterDamagedPackages}" />
                                             <Button
                                                 x:Name="DamagedFilterMoveUpButton"
                                                 Grid.Column="2"
@@ -1675,7 +1683,7 @@
                                                 Content="➖"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="DamagedFilter" />
-                                            <Label Grid.Column="1" Content="⚠️ 筛选损坏的包" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterDamagedPackages}" />
                                         </Grid>
 
                                         <ListBox
@@ -1712,7 +1720,7 @@
                                                 Content="➕"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="PlaylistsFilter" />
-                                            <Label Grid.Column="1" Content="筛选播放列表" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterPlaylists}" />
                                             <Button
                                                 x:Name="PlaylistsFilterMoveUpButton"
                                                 Grid.Column="2"
@@ -1739,7 +1747,7 @@
                                                 Content="➖"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="PlaylistsFilter" />
-                                            <Label Grid.Column="1" Content="筛选播放列表" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterPlaylists}" />
                                         </Grid>
 
                                         <ListBox
@@ -1776,7 +1784,7 @@
                                                 Content="➕"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="VpbRatingFilter" />
-                                            <Label Grid.Column="1" Content="筛选 VPB 评分" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterVPBRating}" />
                                             <Button
                                                 x:Name="VpbRatingFilterMoveUpButton"
                                                 Grid.Column="2"
@@ -1803,7 +1811,7 @@
                                                 Content="➖"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="VpbRatingFilter" />
-                                            <Label Grid.Column="1" Content="筛选 VPB 评分" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterVPBRating}" />
                                         </Grid>
 
                                         <ListBox
@@ -1840,7 +1848,7 @@
                                                 Content="➕"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="VpbTagFilter" />
-                                            <Label Grid.Column="1" Content="筛选 VPB 标签" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterVPBTags}" />
                                             <Button
                                                 x:Name="VpbTagFilterMoveUpButton"
                                                 Grid.Column="2"
@@ -1880,7 +1888,7 @@
                                                     VerticalAlignment="Center"
                                                     Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
                                                     IsHitTestVisible="False"
-                                                    Text="🏷 筛选 VPB 标签…">
+                                                    Text="{DynamicResource Ui.FilterVPBTags2}">
                                                     <TextBlock.Style>
                                                         <Style TargetType="TextBlock">
                                                             <Setter Property="Visibility" Value="Collapsed" />
@@ -1941,7 +1949,7 @@
                                                 Content="➕"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="VpbLookFilter" />
-                                            <Label Grid.Column="1" Content="筛选相似外观" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterLooksLike}" />
                                             <Button
                                                 x:Name="VpbLookFilterMoveUpButton"
                                                 Grid.Column="2"
@@ -1981,7 +1989,7 @@
                                                     VerticalAlignment="Center"
                                                     Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
                                                     IsHitTestVisible="False"
-                                                    Text="👤 筛选相似外观…">
+                                                    Text="{DynamicResource Ui.FilterLooksLike2}">
                                                     <TextBlock.Style>
                                                         <Style TargetType="TextBlock">
                                                             <Setter Property="Visibility" Value="Collapsed" />
@@ -2042,7 +2050,7 @@
                                                 Content="➕"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="VpbHubCategoryFilter" />
-                                            <Label Grid.Column="1" Content="筛选 Hub 分类" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterHubCategory}" />
                                             <Button
                                                 x:Name="VpbHubCategoryFilterMoveUpButton"
                                                 Grid.Column="2"
@@ -2082,7 +2090,7 @@
                                                     VerticalAlignment="Center"
                                                     Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
                                                     IsHitTestVisible="False"
-                                                    Text="🗂 筛选 Hub 分类…">
+                                                    Text="{DynamicResource Ui.FilterHubCategory2}">
                                                     <TextBlock.Style>
                                                         <Style TargetType="TextBlock">
                                                             <Setter Property="Visibility" Value="Collapsed" />
@@ -2143,7 +2151,7 @@
                                                 Content="➕"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="VpbHubTagFilter" />
-                                            <Label Grid.Column="1" Content="筛选 Hub 标签" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterHubTags}" />
                                             <Button
                                                 x:Name="VpbHubTagFilterMoveUpButton"
                                                 Grid.Column="2"
@@ -2183,7 +2191,7 @@
                                                     VerticalAlignment="Center"
                                                     Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
                                                     IsHitTestVisible="False"
-                                                    Text="🏷 筛选 Hub 标签…">
+                                                    Text="{DynamicResource Ui.FilterHubTags2}">
                                                     <TextBlock.Style>
                                                         <Style TargetType="TextBlock">
                                                             <Setter Property="Visibility" Value="Collapsed" />
@@ -2222,12 +2230,12 @@
                                                 <ContextMenu>
                                                     <MenuItem
                                                         Click="HideHubTagsGlobally_Click"
-                                                        Header="在全库隐藏所选 Hub 标签"
-                                                        ToolTip="在整个仓库中隐藏这些 Hub 标签。设置保存在 VPB 本地，更新数据包后仍然有效。" />
+                                                        Header="{DynamicResource Ui.HideSelectedHubTagSEverywhere}"
+                                                        ToolTip="{DynamicResource Ui.StopShowingTheseHubTagsAnywhereInThe}" />
                                                     <Separator />
                                                     <MenuItem
                                                         Click="ShowAllHiddenHubTags_Click"
-                                                        Header="显示所有已隐藏的 Hub 标签…" />
+                                                        Header="{DynamicResource Ui.UnhideAllHiddenHubTags2}" />
                                                 </ContextMenu>
                                             </ListBox.ContextMenu>
                                         </ListBox>
@@ -2266,7 +2274,7 @@
                                                 Content="➕"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="SceneTypeFilter" />
-                                            <Label Grid.Column="1" Content="🎬 筛选场景类型" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterSceneTypes}" />
                                             <Button
                                                 x:Name="SceneTypeFilterMoveUpButton"
                                                 Grid.Column="2"
@@ -2304,7 +2312,7 @@
                                                     VerticalAlignment="Center"
                                                     Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
                                                     IsHitTestVisible="False"
-                                                    Text="🎬 筛选场景类型…">
+                                                    Text="{DynamicResource Ui.FilterSceneTypes2}">
                                                     <TextBlock.Style>
                                                         <Style TargetType="TextBlock">
                                                             <Setter Property="Visibility" Value="Collapsed" />
@@ -2364,7 +2372,7 @@
                                                 Content="➕"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="SceneCreatorFilter" />
-                                            <Label Grid.Column="1" Content="👤 筛选场景作者" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterSceneCreators}" />
                                             <Button
                                                 x:Name="SceneCreatorFilterMoveUpButton"
                                                 Grid.Column="2"
@@ -2402,7 +2410,7 @@
                                                     VerticalAlignment="Center"
                                                     Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
                                                     IsHitTestVisible="False"
-                                                    Text="👤 筛选场景作者…">
+                                                    Text="{DynamicResource Ui.FilterSceneCreators2}">
                                                     <TextBlock.Style>
                                                         <Style TargetType="TextBlock">
                                                             <Setter Property="Visibility" Value="Collapsed" />
@@ -2461,7 +2469,7 @@
                                                 Content="➕"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="SceneStatusFilter" />
-                                            <Label Grid.Column="1" Content="❤️ 按状态筛选" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterByStatus2}" />
                                             <Button
                                                 x:Name="SceneStatusFilterMoveUpButton"
                                                 Grid.Column="2"
@@ -2488,7 +2496,7 @@
                                                 Content="➖"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="SceneStatusFilter" />
-                                            <Label Grid.Column="1" Content="❤️ 按状态筛选" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterByStatus2}" />
                                         </Grid>
 
                                         <ListBox
@@ -2523,7 +2531,7 @@
                                                 Content="➕"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="SceneSourceFilter" />
-                                            <Label Grid.Column="1" Content="📁 筛选场景来源" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterSceneSource}" />
                                             <Button
                                                 x:Name="SceneSourceFilterMoveUpButton"
                                                 Grid.Column="2"
@@ -2551,7 +2559,7 @@
                                                 Content="➖"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="SceneSourceFilter" />
-                                            <Label Grid.Column="1" Content="📁 筛选场景来源" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterSceneSource}" />
                                         </Grid>
 
                                         <ListBox
@@ -2587,7 +2595,7 @@
                                                 Content="➕"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="SceneDateFilter" />
-                                            <Label Grid.Column="1" Content="📅 按日期筛选" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterByDate2}" />
                                             <Button
                                                 x:Name="SceneDateFilterMoveUpButton"
                                                 Grid.Column="2"
@@ -2614,7 +2622,7 @@
                                                 Content="➖"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="SceneDateFilter" />
-                                            <Label Grid.Column="1" Content="📅 按日期筛选" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterByDate2}" />
                                         </Grid>
 
                                         <ListBox
@@ -2649,7 +2657,7 @@
                                                 Content="➕"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="SceneFileSizeFilter" />
-                                            <Label Grid.Column="1" Content="💾 按文件大小筛选" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterByFileSize}" />
                                             <Button
                                                 x:Name="SceneFileSizeFilterMoveUpButton"
                                                 Grid.Column="2"
@@ -2676,7 +2684,7 @@
                                                 Content="➖"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="SceneFileSizeFilter" />
-                                            <Label Grid.Column="1" Content="💾 按文件大小筛选" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterByFileSize}" />
                                         </Grid>
 
                                         <ListBox
@@ -2717,7 +2725,7 @@
                                                 Content="➕"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="PresetCategoryFilter" />
-                                            <Label Grid.Column="1" Content="📂 按分类筛选" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterByCategory}" />
                                             <Button
                                                 x:Name="PresetCategoryFilterMoveUpButton"
                                                 Grid.Column="2"
@@ -2758,7 +2766,7 @@
                                                     VerticalAlignment="Center"
                                                     Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
                                                     IsHitTestVisible="False"
-                                                    Text="🎬 按分类筛选…">
+                                                    Text="{DynamicResource Ui.FilterByCategory2}">
                                                     <TextBlock.Style>
                                                         <Style TargetType="TextBlock">
                                                             <Setter Property="Visibility" Value="Collapsed" />
@@ -2819,7 +2827,7 @@
                                                 Content="➕"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="PresetSubfolderFilter" />
-                                            <Label Grid.Column="1" Content="📁 按子目录筛选" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterBySubfolder}" />
                                             <Button
                                                 x:Name="PresetSubfolderFilterMoveUpButton"
                                                 Grid.Column="2"
@@ -2860,7 +2868,7 @@
                                                     VerticalAlignment="Center"
                                                     Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
                                                     IsHitTestVisible="False"
-                                                    Text="📁 按子目录筛选…">
+                                                    Text="{DynamicResource Ui.FilterBySubfolder2}">
                                                     <TextBlock.Style>
                                                         <Style TargetType="TextBlock">
                                                             <Setter Property="Visibility" Value="Collapsed" />
@@ -2920,7 +2928,7 @@
                                                 Content="➕"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="PresetStatusFilter" />
-                                            <Label Grid.Column="1" Content="❤️ 按状态筛选" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterByStatus2}" />
                                             <Button
                                                 x:Name="PresetStatusFilterMoveUpButton"
                                                 Grid.Column="2"
@@ -2947,7 +2955,7 @@
                                                 Content="➖"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="PresetStatusFilter" />
-                                            <Label Grid.Column="1" Content="❤️ 按状态筛选" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterByStatus2}" />
                                         </Grid>
 
                                         <ListBox
@@ -2982,7 +2990,7 @@
                                                 Content="➕"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="PresetDateFilter" />
-                                            <Label Grid.Column="1" Content="📅 按日期筛选" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterByDate2}" />
                                             <Button
                                                 x:Name="PresetDateFilterMoveUpButton"
                                                 Grid.Column="2"
@@ -3009,7 +3017,7 @@
                                                 Content="➖"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="PresetDateFilter" />
-                                            <Label Grid.Column="1" Content="📅 按日期筛选" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterByDate2}" />
                                         </Grid>
 
                                         <ListBox
@@ -3044,7 +3052,7 @@
                                                 Content="➕"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="PresetFileSizeFilter" />
-                                            <Label Grid.Column="1" Content="💾 按文件大小筛选" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterByFileSize}" />
                                             <Button
                                                 x:Name="PresetFileSizeFilterMoveUpButton"
                                                 Grid.Column="2"
@@ -3071,7 +3079,7 @@
                                                 Content="➖"
                                                 Style="{StaticResource FilterToggleButtonStyle}"
                                                 Tag="PresetFileSizeFilter" />
-                                            <Label Grid.Column="1" Content="💾 按文件大小筛选" />
+                                            <Label Grid.Column="1" Content="{DynamicResource Ui.FilterByFileSize}" />
                                         </Grid>
 
                                         <ListBox
@@ -3107,7 +3115,7 @@
                                 FontSize="11"
                                 Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
                                 Opacity="0.8"
-                                Text="在此处或顶部按钮区滚动" />
+                                Text="{DynamicResource Ui.ScrollHereOrAtTopButtonArea}" />
                         </Border>
                     </StackPanel>
                 </Grid>
@@ -3122,7 +3130,7 @@
                 Background="{DynamicResource {x:Static SystemColors.ControlBrushKey}}"
                 MouseDoubleClick="LeftPaneSplitter_MouseDoubleClick"
                 PreviewMouseLeftButtonDown="LeftPaneSplitter_PreviewMouseLeftButtonDown"
-                ToolTip="拖动调整大小，双击折叠或展开。" />
+                ToolTip="{DynamicResource Ui.DragToResizeDoubleClickToCollapseExpand}" />
 
             <!--  Center Panel - Packages/Scenes  -->
             <Border
@@ -3174,7 +3182,7 @@
                                 Content="🌐 VaM Hub"
                                 FontSize="12"
                                 Style="{StaticResource VamHubShimmerButtonStyle}"
-                                ToolTip="在浏览器中打开 VaM Hub" />
+                                ToolTip="{DynamicResource Ui.OpenVaMHubInBrowser}" />
 
                             <Button
                                 x:Name="CheckUpdatesImageButton"
@@ -3185,9 +3193,9 @@
                                 HorizontalContentAlignment="Center"
                                 VerticalContentAlignment="Center"
                                 Click="CheckUpdatesToolbar_Click"
-                                Content="🔄 更新"
+                                Content="{DynamicResource Ui.Updates}"
                                 FontSize="12"
-                                ToolTip="检查资源包更新">
+                                ToolTip="{DynamicResource Ui.CheckForPackageUpdates}">
                                 <Button.Style>
                                     <Style BasedOn="{StaticResource BlueHoverButtonStyle}" TargetType="Button" />
                                 </Button.Style>
@@ -3211,7 +3219,7 @@
                                 VerticalAlignment="Center"
                                 Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
                                 IsHitTestVisible="False"
-                                Text="📦 搜索包名、描述、标签…">
+                                Text="{DynamicResource Ui.FilterPackagesDescriptionsTags}">
                                 <TextBlock.Style>
                                     <Style TargetType="TextBlock">
                                         <Setter Property="Visibility" Value="Collapsed" />
@@ -3234,7 +3242,7 @@
                             VerticalAlignment="Center"
                             Click="ClearFilterButton_Click"
                             Content="✕"
-                            ToolTip="清除筛选"
+                            ToolTip="{DynamicResource Ui.ClearFilter}"
                             Visibility="Collapsed">
                             <Button.Style>
                                 <Style BasedOn="{StaticResource BlueHoverButtonStyle}" TargetType="Button">
@@ -3253,7 +3261,7 @@
                             VerticalAlignment="Center"
                             Click="ShowDependencyGraph_Click"
                             Content="⫘"
-                            ToolTip="显示所选包的依赖关系图"
+                            ToolTip="{DynamicResource Ui.ShowDependencyGraphForSelectedPackage}"
                             Visibility="Collapsed">
                             <Button.Style>
                                 <Style BasedOn="{StaticResource BlueHoverButtonStyle}" TargetType="Button">
@@ -3273,7 +3281,7 @@
                             Click="PackageSortButton_Click"
                             Content="⇅"
                             MouseWheel="PackageSortButton_MouseWheel"
-                            ToolTip="排序（可滚轮切换）">
+                            ToolTip="{DynamicResource Ui.SortScrollToNavigate}">
                             <Button.Style>
                                 <Style BasedOn="{StaticResource BlueHoverButtonStyle}" TargetType="Button">
                                     <Setter Property="Width" Value="{Binding ElementName=PackageSearchBox, Path=ActualHeight}" />
@@ -3299,7 +3307,7 @@
                                 VerticalAlignment="Center"
                                 Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
                                 IsHitTestVisible="False"
-                                Text="📝 搜索场景名称、作者、类型…">
+                                Text="{DynamicResource Ui.FilterScenesByNameCreatorType}">
                                 <TextBlock.Style>
                                     <Style TargetType="TextBlock">
                                         <Setter Property="Visibility" Value="Collapsed" />
@@ -3324,7 +3332,7 @@
                             Content="✕"
                             FontSize="12"
                             FontWeight="Bold"
-                            ToolTip="清除筛选"
+                            ToolTip="{DynamicResource Ui.ClearFilter}"
                             Visibility="Collapsed">
                             <Button.Style>
                                 <Style BasedOn="{StaticResource BlueHoverButtonStyle}" TargetType="Button">
@@ -3352,7 +3360,7 @@
                                 VerticalAlignment="Center"
                                 Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
                                 IsHitTestVisible="False"
-                                Text="🔍 按名称搜索预设…">
+                                Text="{DynamicResource Ui.FilterPresetsByName}">
                                 <TextBlock.Style>
                                     <Style TargetType="TextBlock">
                                         <Setter Property="Visibility" Value="Collapsed" />
@@ -3377,7 +3385,7 @@
                             Content="✕"
                             FontSize="12"
                             FontWeight="Bold"
-                            ToolTip="清除筛选"
+                            ToolTip="{DynamicResource Ui.ClearFilter}"
                             Visibility="Collapsed">
                             <Button.Style>
                                 <Style BasedOn="{StaticResource BlueHoverButtonStyle}" TargetType="Button">
@@ -3435,42 +3443,42 @@
 
                             <DataGrid.ContextMenu>
                                 <ContextMenu Opened="PackageContextMenu_Opened">
-                                    <MenuItem x:Name="LaunchSceneInVamMenuItem" Header="🚀 在 VaM 中启动场景" />
-                                    <MenuItem Click="ShowDependencyGraph_Click" Header="📊 显示依赖关系图" />
-                                    <MenuItem Click="OpenInExplorer_Click" Header="📁 在资源管理器中打开" />
-                                    <MenuItem Click="CopyPackageName_Click" Header="📋 复制包名" />
+                                    <MenuItem x:Name="LaunchSceneInVamMenuItem" Header="{DynamicResource Ui.LaunchSceneInVaM}" />
+                                    <MenuItem x:Name="ShowDependencyGraphAction" Click="ShowDependencyGraph_Click" Header="{DynamicResource Ui.ShowDependencyGraph}" />
+                                    <MenuItem x:Name="OpenInExplorerAction" Click="OpenInExplorer_Click" Header="{DynamicResource Ui.OpenInExplorer2}" />
+                                    <MenuItem Click="CopyPackageName_Click" Header="{DynamicResource Ui.CopyPackageName}" />
                                     <Separator />
                                     <MenuItem
                                         x:Name="LoadContextMenuItem"
                                         Click="LoadPackages_Click"
-                                        Header="📥 加载" />
+                                        Header="{DynamicResource Ui.Load}" />
                                     <MenuItem
                                         x:Name="UnloadContextMenuItem"
                                         Click="UnloadPackages_Click"
-                                        Header="📤 卸载" />
+                                        Header="{DynamicResource Ui.Unload}" />
                                     <MenuItem
                                         x:Name="FixDuplicatesContextMenuItem"
                                         Click="FixSelectedDuplicates_Click"
-                                        Header="🔧 处理重复包" />
+                                        Header="{DynamicResource Ui.FixDuplicates2}" />
                                     <Separator />
-                                    <MenuItem Click="FavoriteAddMenuItem_Click" Header="❤️ 添加到收藏" />
-                                    <MenuItem Click="FavoriteRemoveMenuItem_Click" Header="💔 取消收藏" />
-                                    <MenuItem Click="OpenFavoritesFileMenuItem_Click" Header="📂 打开 Favorites.txt" />
+                                    <MenuItem Click="FavoriteAddMenuItem_Click" Header="{DynamicResource Ui.AddToFavorites}" />
+                                    <MenuItem Click="FavoriteRemoveMenuItem_Click" Header="{DynamicResource Ui.RemoveFromFavorites}" />
+                                    <MenuItem Click="OpenFavoritesFileMenuItem_Click" Header="{DynamicResource Ui.OpenFavoritesTxt}" />
                                     <Separator />
-                                    <MenuItem x:Name="VpbRateMenuItem" Header="⭐ 在 VPB 中评分" />
-                                    <MenuItem x:Name="VpbTagsMenuItem" Header="🏷 VPB 标签" />
+                                    <MenuItem x:Name="VpbRateMenuItem" Header="{DynamicResource Ui.RateInVPB}" />
+                                    <MenuItem x:Name="VpbTagsMenuItem" Header="{DynamicResource Ui.VPBTags}" />
                                     <Separator />
-                                    <MenuItem Click="FilterByCreator_Click" Header="👤 按作者筛选" />
+                                    <MenuItem x:Name="FilterByCreatorAction" Click="FilterByCreator_Click" Header="{DynamicResource Ui.FilterByCreator}" />
                                     <Separator />
-                                    <MenuItem x:Name="MoveToMenuItem" Header="📦 移动到">
-                                        <MenuItem Click="ConfigureMoveToDestinations_Click" Header="⚙️ 配置目标目录…" />
+                                    <MenuItem x:Name="MoveToMenuItem" Header="{DynamicResource Ui.MoveTo}">
+                                        <MenuItem x:Name="ConfigureMoveToDestinationsAction" Click="ConfigureMoveToDestinations_Click" Header="{DynamicResource Ui.ConfigureDestinations}" />
                                     </MenuItem>
-                                    <MenuItem x:Name="AddToPlaylistMenuItem" Header="🕹️ 添加到播放列表">
-                                        <MenuItem Click="ManagePlaylists_Click" Header="🕹️ 管理播放列表…" />
+                                    <MenuItem x:Name="AddToPlaylistMenuItem" Header="{DynamicResource Ui.AddToPlaylist}">
+                                        <MenuItem x:Name="ManagePlaylistsAction" Click="ManagePlaylists_Click" Header="{DynamicResource Ui.ManagePlaylists}" />
                                     </MenuItem>
                                     <Separator />
-                                    <MenuItem Click="DiscardSelected_Click" Header="🗑️ 丢弃所选项" InputGestureText="Del" />
-                                    <MenuItem Click="OpenDiscardLocation_Click" Header="📂 打开丢弃目录" />
+                                    <MenuItem Click="DiscardSelected_Click" Header="{DynamicResource Ui.DiscardSelected}" InputGestureText="Del" />
+                                    <MenuItem Click="OpenDiscardLocation_Click" Header="{DynamicResource Ui.OpenDiscardLocation}" />
                                 </ContextMenu>
                             </DataGrid.ContextMenu>
 
@@ -3495,7 +3503,7 @@
                                 <DataGridTemplateColumn
                                     Width="*"
                                     CanUserSort="True"
-                                    Header="包名"
+                                    Header="{DynamicResource Ui.PackageName}"
                                     SortMemberPath="DisplayName">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
@@ -3516,7 +3524,7 @@
                                                                 FontWeight="Bold"
                                                                 Foreground="#FF1493"
                                                                 Text="❤️"
-                                                                ToolTip="已收藏的包"
+                                                                ToolTip="{DynamicResource Ui.FavoritePackage}"
                                                                 Visibility="{Binding IsFavorite, Converter={StaticResource BoolToVis}}" />
                                                             <!--  Old Version indicator hourglass  -->
                                                             <TextBlock
@@ -3525,7 +3533,7 @@
                                                                 FontWeight="Bold"
                                                                 Foreground="#75440E"
                                                                 Text="⏳"
-                                                                ToolTip="有旧版本"
+                                                                ToolTip="{DynamicResource Ui.OldVersionAvailable}"
                                                                 Visibility="{Binding IsOldVersion, Converter={StaticResource BoolToVis}}" />
                                                             <TextBlock
                                                                 Margin="0,0,3,0"
@@ -3533,7 +3541,7 @@
                                                                 FontWeight="Bold"
                                                                 Foreground="#00BCD4"
                                                                 Text="{Binding PlaylistTags}"
-                                                                ToolTip="此包已加入播放列表"
+                                                                ToolTip="{DynamicResource Ui.PackageIsInOneOrMorePlaylists}"
                                                                 Visibility="{Binding HasPlaylists, Converter={StaticResource BoolToVis}}" />
                                                             <TextBlock
                                                                 MaxWidth="180"
@@ -3575,11 +3583,18 @@
                                                             Text="{Binding DisplayName}"
                                                             TextTrimming="CharacterEllipsis" />
                                                     </DockPanel>
-                                                    <!--  OPTIMIZED: Single TextBlock with pre-computed MetadataLine instead of 8 separate TextBlocks  -->
                                                     <TextBlock
+                                                        TextTrimming="CharacterEllipsis"
+                                                        ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"
                                                         FontSize="13"
-                                                        Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
-                                                        Text="{Binding MetadataLine}" />
+                                                        Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}">
+                                                        <TextBlock.Text>
+                                                            <MultiBinding Converter="{StaticResource LocalizedLabelConverter}" Mode="OneWay">
+                                                                <Binding />
+                                                                <Binding Source="{x:Static local:UiText.Current}" Path="Language" />
+                                                            </MultiBinding>
+                                                        </TextBlock.Text>
+                                                    </TextBlock>
                                                     <TextBlock
                                                         Margin="0,4,0,0"
                                                         FontSize="13"
@@ -3631,13 +3646,13 @@
                         Visibility="Collapsed">
                         <DataGrid.ContextMenu>
                             <ContextMenu>
-                                <MenuItem Click="FavoriteAddMenuItem_Click" Header="❤️ 添加到收藏" />
-                                <MenuItem Click="FavoriteRemoveMenuItem_Click" Header="💔 取消收藏" />
-                                <MenuItem Click="HideAddMenuItem_Click" Header="🙈 隐藏所选项" />
-                                <MenuItem Click="HideRemoveMenuItem_Click" Header="👁 取消隐藏所选项" />
+                                <MenuItem Click="FavoriteAddMenuItem_Click" Header="{DynamicResource Ui.AddToFavorites}" />
+                                <MenuItem Click="FavoriteRemoveMenuItem_Click" Header="{DynamicResource Ui.RemoveFromFavorites}" />
+                                <MenuItem Click="HideAddMenuItem_Click" Header="{DynamicResource Ui.HideSelected}" />
+                                <MenuItem Click="HideRemoveMenuItem_Click" Header="{DynamicResource Ui.UnhideSelected}" />
                                 <Separator />
-                                <MenuItem Click="DiscardSelectedScenes_Click" Header="🗑️ 丢弃所选项" InputGestureText="Del" />
-                                <MenuItem Click="OpenDiscardLocation_Click" Header="📂 打开丢弃目录" />
+                                <MenuItem Click="DiscardSelectedScenes_Click" Header="{DynamicResource Ui.DiscardSelected}" InputGestureText="Del" />
+                                <MenuItem Click="OpenDiscardLocation_Click" Header="{DynamicResource Ui.OpenDiscardLocation}" />
                             </ContextMenu>
                         </DataGrid.ContextMenu>
                         <DataGrid.Resources>
@@ -3678,7 +3693,7 @@
                                                         Background="Transparent"
                                                         Cursor="Hand"
                                                         PreviewMouseDown="SceneName_PreviewMouseDown"
-                                                        ToolTip="双击重命名场景">
+                                                        ToolTip="{DynamicResource Ui.DoubleClickToRenameScene}">
                                                         <TextBlock
                                                             x:Name="SceneDisplayTextBlock"
                                                             VerticalAlignment="Center"
@@ -3720,7 +3735,7 @@
                                                                 FontSize="11"
                                                                 FontWeight="Bold"
                                                                 Foreground="White"
-                                                                ToolTip="取消重命名 (Esc)">
+                                                                ToolTip="{DynamicResource Ui.CancelRenameESC}">
                                                                 <Button.Style>
                                                                     <Style TargetType="Button">
                                                                         <Setter Property="Template">
@@ -3793,7 +3808,7 @@
                                                     FontWeight="Bold"
                                                     Foreground="#FF6B6B"
                                                     Text="❤️"
-                                                    ToolTip="已收藏"
+                                                    ToolTip="{DynamicResource Ui.MarkedAsFavorite}"
                                                     Visibility="{Binding IsFavorite, Converter={StaticResource BoolToVis}}" />
                                                 <TextBlock
                                                     Margin="6,0,0,0"
@@ -3802,7 +3817,7 @@
                                                     FontWeight="Bold"
                                                     Foreground="#6B9EFF"
                                                     Text="🙈"
-                                                    ToolTip="已隐藏"
+                                                    ToolTip="{DynamicResource Ui.Hidden}"
                                                     Visibility="{Binding IsHidden, Converter={StaticResource BoolToVis}}" />
                                                 <TextBlock
                                                     Margin="6,0"
@@ -3837,7 +3852,7 @@
                                                 <TextBlock
                                                     FontSize="11"
                                                     Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
-                                                    Text="原子数 " />
+                                                    Text="{DynamicResource Ui.Atoms}" />
                                                 <TextBlock
                                                     FontSize="11"
                                                     FontWeight="Bold"
@@ -3846,7 +3861,7 @@
                                                 <TextBlock
                                                     FontSize="11"
                                                     Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
-                                                    Text="  •  依赖 " />
+                                                    Text="{DynamicResource Ui.Deps}" />
                                                 <TextBlock
                                                     FontSize="11"
                                                     FontWeight="Bold"
@@ -3855,7 +3870,7 @@
                                                 <TextBlock
                                                     FontSize="11"
                                                     Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
-                                                    Text="  •  大小 " />
+                                                    Text="{DynamicResource Ui.Size2}" />
                                                 <TextBlock
                                                     FontSize="11"
                                                     FontWeight="Bold"
@@ -3864,7 +3879,7 @@
                                                 <TextBlock
                                                     FontSize="11"
                                                     Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
-                                                    Text="  •  日期 " />
+                                                    Text="{DynamicResource Ui.Date}" />
                                                 <TextBlock
                                                     FontSize="11"
                                                     FontWeight="Bold"
@@ -3913,17 +3928,17 @@
                         Visibility="Collapsed">
                         <DataGrid.ContextMenu>
                             <ContextMenu Opened="CustomAtomContextMenu_Opened">
-                                <MenuItem x:Name="LaunchCustomSceneMenuItem" Header="🚀 在 VaM 中启动场景" />
-                                <MenuItem Click="DiscardSelectedCustomAtoms_Click" Header="🗑️ 丢弃所选项" InputGestureText="Del" />
-                                <MenuItem Click="OpenDiscardLocation_Click" Header="📂 打开丢弃目录" />
+                                <MenuItem x:Name="LaunchCustomSceneMenuItem" Header="{DynamicResource Ui.LaunchSceneInVaM}" />
+                                <MenuItem Click="DiscardSelectedCustomAtoms_Click" Header="{DynamicResource Ui.DiscardSelected}" InputGestureText="Del" />
+                                <MenuItem Click="OpenDiscardLocation_Click" Header="{DynamicResource Ui.OpenDiscardLocation}" />
                                 <Separator />
-                                <MenuItem Click="FavoriteAddMenuItem_Click" Header="❤️ 添加到收藏" />
-                                <MenuItem Click="FavoriteRemoveMenuItem_Click" Header="💔 取消收藏" />
-                                <MenuItem Click="HideAddMenuItem_Click" Header="🙈 隐藏所选项" />
-                                <MenuItem Click="HideRemoveMenuItem_Click" Header="👁 取消隐藏所选项" />
+                                <MenuItem Click="FavoriteAddMenuItem_Click" Header="{DynamicResource Ui.AddToFavorites}" />
+                                <MenuItem Click="FavoriteRemoveMenuItem_Click" Header="{DynamicResource Ui.RemoveFromFavorites}" />
+                                <MenuItem Click="HideAddMenuItem_Click" Header="{DynamicResource Ui.HideSelected}" />
+                                <MenuItem Click="HideRemoveMenuItem_Click" Header="{DynamicResource Ui.UnhideSelected}" />
                                 <Separator />
-                                <MenuItem x:Name="CustomVpbRateMenuItem" Header="⭐ 在 VPB 中评分" />
-                                <MenuItem x:Name="CustomVpbTagsMenuItem" Header="🏷 VPB 标签" />
+                                <MenuItem x:Name="CustomVpbRateMenuItem" Header="{DynamicResource Ui.RateInVPB}" />
+                                <MenuItem x:Name="CustomVpbTagsMenuItem" Header="{DynamicResource Ui.VPBTags}" />
                             </ContextMenu>
                         </DataGrid.ContextMenu>
                         <DataGrid.Resources>
@@ -3964,7 +3979,7 @@
                                                         x:Name="PresetDisplayBorder"
                                                         Background="Transparent"
                                                         Cursor="Hand"
-                                                        ToolTip="双击打开文件位置">
+                                                        ToolTip="{DynamicResource Ui.DoubleClickToOpenFileLocation}">
                                                         <TextBlock
                                                             x:Name="PresetDisplayTextBlock"
                                                             VerticalAlignment="Center"
@@ -4006,7 +4021,7 @@
                                                                 FontSize="11"
                                                                 FontWeight="Bold"
                                                                 Foreground="White"
-                                                                ToolTip="取消重命名 (Esc)">
+                                                                ToolTip="{DynamicResource Ui.CancelRenameESC}">
                                                                 <Button.Style>
                                                                     <Style TargetType="Button">
                                                                         <Setter Property="Template">
@@ -4079,7 +4094,7 @@
                                                     FontWeight="Bold"
                                                     Foreground="#FF1493"
                                                     Text="❤️"
-                                                    ToolTip="已收藏"
+                                                    ToolTip="{DynamicResource Ui.MarkedAsFavorite}"
                                                     Visibility="{Binding IsFavorite, Converter={StaticResource BoolToVis}}" />
                                                 <TextBlock
                                                     Margin="3,0,0,0"
@@ -4088,7 +4103,7 @@
                                                     FontWeight="Bold"
                                                     Foreground="#6B9EFF"
                                                     Text="🙈"
-                                                    ToolTip="已隐藏"
+                                                    ToolTip="{DynamicResource Ui.Hidden}"
                                                     Visibility="{Binding IsHidden, Converter={StaticResource BoolToVis}}" />
                                                 <TextBlock
                                                     MaxWidth="180"
@@ -4122,7 +4137,7 @@
                                                     FontWeight="Bold"
                                                     Foreground="#00BCD4"
                                                     Text="{Binding PlaylistTags}"
-                                                    ToolTip="此包已加入播放列表"
+                                                    ToolTip="{DynamicResource Ui.PackageIsInOneOrMorePlaylists}"
                                                     Visibility="{Binding HasPlaylists, Converter={StaticResource BoolToVis}}" />
                                                 <TextBlock
                                                     Margin="6,0,2,0"
@@ -4142,17 +4157,17 @@
                                                 <TextBlock
                                                     FontSize="12"
                                                     Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
-                                                    Text="依赖 " />
+                                                    Text="{DynamicResource Ui.Deps2}" />
                                                 <TextBlock
                                                     FontSize="12"
                                                     FontWeight="Bold"
                                                     Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
                                                     Text="{Binding DependencyCount}"
-                                                    ToolTip="依赖包数量" />
+                                                    ToolTip="{DynamicResource Ui.NumberOfPackageDependencies}" />
                                                 <TextBlock
                                                     FontSize="12"
                                                     Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
-                                                    Text="  •  大小 " />
+                                                    Text="{DynamicResource Ui.Size2}" />
                                                 <TextBlock
                                                     FontSize="12"
                                                     FontWeight="Bold"
@@ -4161,7 +4176,7 @@
                                                 <TextBlock
                                                     FontSize="12"
                                                     Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
-                                                    Text="  •  日期 " />
+                                                    Text="{DynamicResource Ui.Date}" />
                                                 <TextBlock
                                                     FontSize="12"
                                                     FontWeight="Bold"
@@ -4173,7 +4188,7 @@
                                                 <TextBlock
                                                     FontSize="11"
                                                     Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
-                                                    Text="路径 " />
+                                                    Text="{DynamicResource Ui.Path}" />
                                                 <TextBlock
                                                     FontSize="11"
                                                     FontWeight="Bold"
@@ -4203,7 +4218,7 @@
                                 FontSize="16"
                                 FontWeight="SemiBold"
                                 Foreground="White"
-                                Text="正在加载自定义内容…" />
+                                Text="{DynamicResource Ui.LoadingCustomItems}" />
                             <ProgressBar
                                 x:Name="CustomAtomLoadingProgress"
                                 Width="300"
@@ -4236,7 +4251,7 @@
                                 FontSize="16"
                                 FontWeight="SemiBold"
                                 Foreground="White"
-                                Text="正在处理资源包…" />
+                                Text="{DynamicResource Ui.ProcessingPackages}" />
                             <ProgressBar
                                 x:Name="MainTableLoadingProgress"
                                 Width="300"
@@ -4313,10 +4328,10 @@
                                     Margin="3,3,3,3"
                                     Padding="15,0"
                                     Click="LoadPackages_Click"
-                                    Content="📥 加载"
+                                    Content="{DynamicResource Ui.Load}"
                                     FontSize="14"
                                     FontWeight="SemiBold"
-                                    ToolTip="加载所选包"
+                                    ToolTip="{DynamicResource Ui.LoadSelectedPackages}"
                                     ToolTipService.ShowOnDisabled="True"
                                     Visibility="Collapsed">
                                     <Button.Style>
@@ -4376,10 +4391,10 @@
                                     Margin="3,3,3,3"
                                     Padding="15,0"
                                     Click="UnloadPackages_Click"
-                                    Content="📤 卸载"
+                                    Content="{DynamicResource Ui.Unload}"
                                     FontSize="14"
                                     FontWeight="SemiBold"
-                                    ToolTip="卸载所选包"
+                                    ToolTip="{DynamicResource Ui.UnloadSelectedPackages}"
                                     Visibility="Collapsed">
                                     <Button.Style>
                                         <Style BasedOn="{StaticResource BlueHoverButtonStyle}" TargetType="Button">
@@ -4438,10 +4453,10 @@
                                     Margin="3,3,3,3"
                                     Padding="15,0"
                                     Click="LoadPackagesWithDeps_Click"
-                                    Content="📂 加载含依赖"
+                                    Content="{DynamicResource Ui.LoadDeps}"
                                     FontSize="14"
                                     FontWeight="SemiBold"
-                                    ToolTip="加载所选包及其依赖"
+                                    ToolTip="{DynamicResource Ui.LoadSelectedPackagesAndTheirDependencies}"
                                     ToolTipService.ShowOnDisabled="True"
                                     Visibility="Collapsed">
                                     <Button.Style>
@@ -4501,10 +4516,10 @@
                                     Margin="3,0,0,0"
                                     Padding="15,0"
                                     Click="ArchiveOldButton_Click"
-                                    Content="📦 归档"
+                                    Content="{DynamicResource Ui.Archive2}"
                                     FontSize="14"
                                     FontWeight="SemiBold"
-                                    ToolTip="归档所选的旧版本包"
+                                    ToolTip="{DynamicResource Ui.ArchiveSelectedOldVersionPackages}"
                                     Visibility="Collapsed">
                                     <Button.Style>
                                         <Style BasedOn="{StaticResource BlueHoverButtonStyle}" TargetType="Button">
@@ -4551,11 +4566,11 @@
                                 Padding="15,0"
                                 HorizontalAlignment="Stretch"
                                 Click="FixSelectedDuplicates_Click"
-                                Content="🔧 处理重复包"
+                                Content="{DynamicResource Ui.FixDuplicates2}"
                                 FontSize="14"
                                 FontWeight="SemiBold"
                                 Foreground="#212121"
-                                ToolTip="处理选中的重复包"
+                                ToolTip="{DynamicResource Ui.FixSelectedDuplicatePackages}"
                                 Visibility="Collapsed">
                                 <Button.Style>
                                     <Style BasedOn="{StaticResource BlueHoverButtonStyle}" TargetType="Button">
@@ -4621,10 +4636,10 @@
                                 Padding="15,0"
                                 HorizontalAlignment="Stretch"
                                 Click="LoadAllDependencies_Click"
-                                Content="📥 加载全部依赖"
+                                Content="{DynamicResource Ui.LoadAllDependencies}"
                                 FontSize="14"
                                 FontWeight="SemiBold"
-                                ToolTip="加载所选场景或预设的全部依赖"
+                                ToolTip="{DynamicResource Ui.LoadAllDependenciesForSelectedScenesPresets}"
                                 Visibility="Collapsed">
                                 <Button.Style>
                                     <Style BasedOn="{StaticResource BlueHoverButtonStyle}" TargetType="Button">
@@ -4692,7 +4707,7 @@
                 Background="{DynamicResource {x:Static SystemColors.ControlBrushKey}}"
                 MouseDoubleClick="DepsPaneSplitter_MouseDoubleClick"
                 PreviewMouseLeftButtonDown="DepsPaneSplitter_PreviewMouseLeftButtonDown"
-                ToolTip="拖动调整大小，双击折叠或展开。" />
+                ToolTip="{DynamicResource Ui.DragToResizeDoubleClickToCollapseExpand}" />
 
             <!--  Right Panel - Dependencies & Info  -->
             <Border
@@ -4776,7 +4791,7 @@
                                             Grid.Column="1"
                                             Margin="10,6,10,6"
                                             Orientation="Horizontal">
-                                            <TextBlock VerticalAlignment="Center" Text="依赖项 " />
+                                            <TextBlock VerticalAlignment="Center" Text="{DynamicResource Ui.Dependencies3}" />
                                             <TextBlock
                                                 x:Name="DependenciesCountText"
                                                 VerticalAlignment="Center"
@@ -4821,7 +4836,7 @@
                                             Grid.Column="1"
                                             Margin="10,6,10,6"
                                             Orientation="Horizontal">
-                                            <TextBlock VerticalAlignment="Center" Text="引用方 " />
+                                            <TextBlock VerticalAlignment="Center" Text="{DynamicResource Ui.Dependents2}" />
                                             <TextBlock
                                                 x:Name="DependentsCountText"
                                                 VerticalAlignment="Center"
@@ -4867,7 +4882,7 @@
                                     VerticalAlignment="Center"
                                     Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
                                     IsHitTestVisible="False"
-                                    Text="🔍 筛选依赖项…">
+                                    Text="{DynamicResource Ui.FilterDependencies}">
                                     <TextBlock.Style>
                                         <Style TargetType="TextBlock">
                                             <Setter Property="Visibility" Value="Collapsed" />
@@ -4891,7 +4906,7 @@
                                 Content="✕"
                                 FontSize="12"
                                 FontWeight="Bold"
-                                ToolTip="清除筛选"
+                                ToolTip="{DynamicResource Ui.ClearFilter}"
                                 Visibility="Collapsed">
                                 <Button.Style>
                                     <Style BasedOn="{StaticResource BlueHoverButtonStyle}" TargetType="Button">
@@ -4912,7 +4927,7 @@
                                 FontSize="15"
                                 FontWeight="Bold"
                                 MouseWheel="DependenciesSortButton_MouseWheel"
-                                ToolTip="依赖排序（可滚轮切换）">
+                                ToolTip="{DynamicResource Ui.SortDependenciesScrollToNavigate}">
                                 <Button.Style>
                                     <Style BasedOn="{StaticResource BlueHoverButtonStyle}" TargetType="Button">
                                         <Setter Property="Width" Value="{Binding ElementName=DepsSearchBox, Path=ActualHeight}" />
@@ -4932,7 +4947,7 @@
                                     FontSize="15"
                                     FontWeight="Bold"
                                     Foreground="White"
-                                    ToolTip="下载所选的缺失依赖"
+                                    ToolTip="{DynamicResource Ui.DownloadSelectedMissingDependencies}"
                                     Visibility="Collapsed">
                                     <Button.Style>
                                         <Style BasedOn="{StaticResource BlueHoverButtonStyle}" TargetType="Button">
@@ -5022,9 +5037,9 @@
                                 VirtualizingPanel.VirtualizationMode="Recycling">
                                 <DataGrid.ContextMenu>
                                     <ContextMenu Opened="DependenciesContextMenu_Opened">
-                                        <MenuItem Click="ShowDependencyGraphDeps_Click" Header="📊 显示依赖关系图" />
-                                        <MenuItem Click="OpenInExplorerDeps_Click" Header="📁 在资源管理器中打开" />
-                                        <MenuItem Click="CopyPackageNameDeps_Click" Header="📋 复制包名" />
+                                        <MenuItem x:Name="ShowDependencyGraphDepsAction" Click="ShowDependencyGraphDeps_Click" Header="{DynamicResource Ui.ShowDependencyGraph}" />
+                                        <MenuItem x:Name="OpenInExplorerDepsAction" Click="OpenInExplorerDeps_Click" Header="{DynamicResource Ui.OpenInExplorer2}" />
+                                        <MenuItem Click="CopyPackageNameDeps_Click" Header="{DynamicResource Ui.CopyPackageName}" />
                                     </ContextMenu>
                                 </DataGrid.ContextMenu>
                                 <DataGrid.Resources>
@@ -5049,7 +5064,7 @@
                                     <DataGridTemplateColumn
                                         Width="*"
                                         CanUserSort="True"
-                                        Header="依赖项名称"
+                                        Header="{DynamicResource Ui.DependencyName}"
                                         SortMemberPath="DisplayName">
                                         <DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
@@ -5080,7 +5095,7 @@
                                     FontSize="14"
                                     FontWeight="SemiBold"
                                     Foreground="White"
-                                    Text="正在处理…" />
+                                    Text="{DynamicResource Ui.Processing}" />
                                 <ProgressBar
                                     x:Name="DependenciesTableLoadingProgress"
                                     Width="200"
@@ -5154,10 +5169,10 @@
                                     Margin="3"
                                     Padding="0"
                                     Click="LoadDependencies_Click"
-                                    Content=" 加载"
+                                    Content="{DynamicResource Ui.Load2}"
                                     FontSize="12"
                                     FontWeight="SemiBold"
-                                    ToolTip="加载所选依赖"
+                                    ToolTip="{DynamicResource Ui.LoadSelectedDependencies}"
                                     ToolTipService.ShowOnDisabled="True"
                                     Visibility="Collapsed">
                                     <Button.Style>
@@ -5219,10 +5234,10 @@
                                     Margin="3"
                                     Padding="0"
                                     Click="UnloadDependencies_Click"
-                                    Content=" 卸载"
+                                    Content="{DynamicResource Ui.Unload2}"
                                     FontSize="12"
                                     FontWeight="SemiBold"
-                                    ToolTip="卸载所选依赖"
+                                    ToolTip="{DynamicResource Ui.UnloadSelectedDependencies}"
                                     Visibility="Collapsed">
                                     <Button.Style>
                                         <Style BasedOn="{StaticResource BlueHoverButtonStyle}" TargetType="Button">
@@ -5367,7 +5382,7 @@
                         </TabControl.Template>
 
                         <!--  Default tab - Package Information  -->
-                        <TabItem Header="包信息">
+                        <TabItem Header="{DynamicResource Ui.PackageInfo}">
                             <TabItem.Resources>
                                 <!--  Custom style to override fixed height from theme  -->
                                 <Style BasedOn="{StaticResource {x:Type TextBox}}" TargetType="TextBox">
@@ -5394,13 +5409,13 @@
                                     BorderThickness="0"
                                     Foreground="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"
                                     IsReadOnly="True"
-                                    Text="选择一个包查看详情…"
+                                    Text="{DynamicResource Ui.SelectAPackageToViewDetails}"
                                     TextWrapping="Wrap" />
                             </ScrollViewer>
                         </TabItem>
 
                         <!--  VPB tags: edits apply immediately to the selection -->
-                        <TabItem x:Name="VpbTagsTab" Header="🏷 标签">
+                        <TabItem x:Name="VpbTagsTab" Header="{DynamicResource Ui.Tags2}">
                             <Grid Margin="8">
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto" />
@@ -5415,7 +5430,7 @@
                                     Margin="0,0,0,6"
                                     FontWeight="SemiBold"
                                     Foreground="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"
-                                    Text="选择一个包管理其 VPB 标签"
+                                    Text="{DynamicResource Ui.SelectAPackageToManageItsVPBTags}"
                                     TextWrapping="Wrap" />
 
                                 <Grid Grid.Row="1" Margin="0,0,0,6">
@@ -5435,15 +5450,15 @@
                                         Foreground="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"
                                         KeyDown="VpbTagInputBox_KeyDown"
                                         TextChanged="VpbTagInputBox_TextChanged"
-                                        ToolTip="输入关键词筛选标签，按回车为所选项添加新标签" />
+                                        ToolTip="{DynamicResource Ui.TypeToFilterTagsEnterToApplyA}" />
                                     <Button
                                         x:Name="VpbTagAddButton"
                                         Grid.Column="1"
                                         Margin="6,0,0,0"
                                         Padding="12,4"
                                         Click="VpbTagAddButton_Click"
-                                        Content="添加"
-                                        ToolTip="给所有选中的包添加此标签" />
+                                        Content="{DynamicResource Ui.Add}"
+                                        ToolTip="{DynamicResource Ui.ApplyThisTagToEverySelectedPackage}" />
                                 </Grid>
 
                                 <ItemsControl
@@ -5481,7 +5496,7 @@
                                                         FontSize="10"
                                                         Foreground="#E57373"
                                                         Tag="{Binding Name}"
-                                                        ToolTip="从所选项移除此标签" />
+                                                        ToolTip="{DynamicResource Ui.RemoveThisTagFromTheSelection}" />
                                                 </StackPanel>
                                             </Border>
                                         </DataTemplate>
@@ -5499,7 +5514,7 @@
                                         Margin="0,0,0,4"
                                         FontSize="11"
                                         Foreground="#E2B341"
-                                        Text="Hub 标签（只读）" />
+                                        Text="{DynamicResource Ui.HubTagsReadOnly}" />
                                     <ItemsControl x:Name="VpbHubTagsPanel">
                                         <ItemsControl.ItemsPanel>
                                             <ItemsPanelTemplate>
@@ -5532,12 +5547,12 @@
                                                             FontSize="10"
                                                             Foreground="#E57373"
                                                             Tag="{Binding Name}"
-                                                            ToolTip="对所选项隐藏此 Hub 标签，右键查看更多选项。">
+                                                            ToolTip="{DynamicResource Ui.HideThisHubTagOnTheSelectionRight}">
                                                             <Button.ContextMenu>
                                                                 <ContextMenu>
                                                                     <MenuItem
                                                                         Click="VpbHideHubTagEverywhere_Click"
-                                                                        Header="在全库隐藏此 Hub 标签"
+                                                                        Header="{DynamicResource Ui.HideThisHubTagEverywhere}"
                                                                         Tag="{Binding Name}" />
                                                                 </ContextMenu>
                                                             </Button.ContextMenu>
@@ -5596,7 +5611,7 @@
                 PreviewMouseLeftButtonDown="ImagesPaneSplitter_PreviewMouseLeftButtonDown"
                 ResizeBehavior="PreviousAndNext"
                 ShowsPreview="True"
-                ToolTip="拖动调整大小，双击折叠或展开。" />
+                ToolTip="{DynamicResource Ui.DragToResizeDoubleClickToCollapseExpand}" />
 
             <!--  Right Panel - Images with Preview  -->
             <Border
@@ -5688,11 +5703,11 @@
                                     Margin="0,0,3,0"
                                     Padding="6,0"
                                     Click="VpbPatchButton_Click"
-                                    Content="🧩 安装 VPB"
+                                    Content="{DynamicResource Ui.InstallVPB}"
                                     FontSize="12"
                                     FontWeight="SemiBold"
                                     Style="{StaticResource VamHubShimmerButtonStyle}"
-                                    ToolTip="为 VaM 安装 VPB 插件" />
+                                    ToolTip="{DynamicResource Ui.InstallVPBPluginForVaM}" />
                                 <Button
                                     x:Name="PlayVAMImageButton"
                                     Grid.Column="1"
@@ -5700,21 +5715,21 @@
                                     Margin="0,0,3,0"
                                     Padding="6,0"
                                     Click="PlayVAMButton_Click"
-                                    Content="🎮 启动 VaM"
+                                    Content="{DynamicResource Ui.PlayVaM}"
                                     FontSize="12"
                                     FontWeight="SemiBold"
-                                    ToolTip="点击选择 VaM 启动方式"
+                                    ToolTip="{DynamicResource Ui.LaunchVAMClickForOptions}"
                                     Visibility="Visible">
                                     <Button.ContextMenu>
                                         <ContextMenu>
-                                            <MenuItem Click="LaunchDesktop_Click" Header="🖥️ 桌面模式" />
+                                            <MenuItem Click="LaunchDesktop_Click" Header="{DynamicResource Ui.Desktop}" />
                                             <MenuItem Click="LaunchVR_Click" Header="🥽 VR" />
-                                            <MenuItem Click="LaunchConfig_Click" Header="⚙️ 配置" />
+                                            <MenuItem Click="LaunchConfig_Click" Header="{DynamicResource Ui.Config}" />
                                             <Separator />
-                                            <MenuItem Header="📄 日志模式">
-                                                <MenuItem Click="LaunchLogModeDesktop_Click" Header="日志模式（桌面）" />
-                                                <MenuItem Click="LaunchLogModeVR_Click" Header="日志模式（VR）" />
-                                                <MenuItem Click="LaunchLogModeCustom_Click" Header="日志模式（自定义）" />
+                                            <MenuItem Header="{DynamicResource Ui.LogMode}">
+                                                <MenuItem Click="LaunchLogModeDesktop_Click" Header="{DynamicResource Ui.LogModeDesktop}" />
+                                                <MenuItem Click="LaunchLogModeVR_Click" Header="{DynamicResource Ui.LogModeVR}" />
+                                                <MenuItem Click="LaunchLogModeCustom_Click" Header="{DynamicResource Ui.LogModeCustom}" />
                                             </MenuItem>
                                         </ContextMenu>
                                     </Button.ContextMenu>
@@ -5765,10 +5780,10 @@
                                     Margin="3,0,3,0"
                                     Padding="6,0"
                                     Click="ContentTypeFilterButton_Click"
-                                    Content="🔽 筛选"
+                                    Content="{DynamicResource Ui.Filter}"
                                     FontSize="12"
                                     FontWeight="SemiBold"
-                                    ToolTip="按内容类型筛选">
+                                    ToolTip="{DynamicResource Ui.FilterByContentType}">
                                     <Button.Style>
                                         <Style BasedOn="{StaticResource BlueHoverButtonStyle}" TargetType="Button">
                                             <Setter Property="Template">
@@ -5799,7 +5814,7 @@
                                     Content="✕"
                                     FontSize="16"
                                     FontWeight="Bold"
-                                    ToolTip="清除全部筛选"
+                                    ToolTip="{DynamicResource Ui.ClearAllFilters2}"
                                     Visibility="Collapsed">
                                     <Button.Style>
                                         <Style TargetType="Button">
@@ -5852,7 +5867,7 @@
                                                     x:Name="FilterShowAll"
                                                     VerticalAlignment="Center"
                                                     Checked="FilterShowAll_Checked"
-                                                    Content="显示全部"
+                                                    Content="{DynamicResource Ui.ShowAll}"
                                                     FontSize="12"
                                                     FontWeight="SemiBold"
                                                     Foreground="White"
@@ -5949,7 +5964,7 @@
                         </TabControl.Resources>
 
                         <!--  Images Tab  -->
-                        <TabItem x:Name="ImagesTab" Header="📷 预览">
+                        <TabItem x:Name="ImagesTab" Header="{DynamicResource Ui.Previews}">
                             <Grid>
                                 <windows:ImageListView
                                     x:Name="ImagesListView"
@@ -6039,11 +6054,16 @@
                                                                                 Margin="0,0,3,0"
                                                                                 Padding="0,0"
                                                                                 Click="PackageHeaderLoadUnload_Click"
-                                                                                Content="{Binding Items[0].PackageItem.Status, Converter={StaticResource PackageStatusToLoadButtonConverter}}"
                                                                                 FontSize="11"
                                                                                 FontWeight="SemiBold"
-                                                                                ToolTip="加载或卸载资源包"
+                                                                                ToolTip="{DynamicResource Ui.LoadUnloadPackage}"
                                                                                 Visibility="{Binding Items[0].ShowLoadButton, Converter={StaticResource BoolToVis}}">
+                                                                                <Button.Content>
+                                                                                    <MultiBinding Converter="{StaticResource PackageStatusToLoadButtonConverter}" Mode="OneWay">
+                                                                                        <Binding Path="Items[0].PackageItem.Status" />
+                                                                                        <Binding Source="{x:Static local:UiText.Current}" Path="Language" />
+                                                                                    </MultiBinding>
+                                                                                </Button.Content>
                                                                                 <Button.Style>
                                                                                     <Style BasedOn="{StaticResource BlueHoverButtonStyle}" TargetType="Button" />
                                                                                 </Button.Style>
@@ -6088,7 +6108,7 @@
                                                                                 Click="DeletePackageExtractedContent_Click"
                                                                                 Cursor="Hand"
                                                                                 Foreground="White"
-                                                                                ToolTip="删除从此包提取的所有项目">
+                                                                                ToolTip="{DynamicResource Ui.DeleteAllExtractedItemsInThisPackage}">
                                                                                 <Button.Visibility>
                                                                                     <MultiBinding Converter="{StaticResource HasExtractedItemsConverter}">
                                                                                         <Binding Path="Items" />
@@ -6141,10 +6161,10 @@
                                                                                 Margin="0,0,16,0"
                                                                                 Padding="10,0"
                                                                                 Click="PackageHeaderLoadMore_Click"
-                                                                                Content="加载更多"
+                                                                                Content="{DynamicResource Ui.LoadMore}"
                                                                                 FontSize="11"
                                                                                 FontWeight="SemiBold"
-                                                                                ToolTip="继续索引并显示此包中的 50 张图片"
+                                                                                ToolTip="{DynamicResource Ui.IndexAndShow50MoreImagesFromThis}"
                                                                                 Visibility="{Binding Items[0].HasMoreImages, Converter={StaticResource BoolToVis}}">
                                                                                 <Button.Style>
                                                                                     <Style BasedOn="{StaticResource BlueHoverButtonStyle}" TargetType="Button" />
@@ -6220,7 +6240,7 @@
                                                     Cursor="Hand"
                                                     FontSize="12"
                                                     Foreground="White"
-                                                    ToolTip="在 VaM 中启动场景">
+                                                    ToolTip="{DynamicResource Ui.LaunchSceneInVaM2}">
                                                     <Button.Style>
                                                         <Style TargetType="Button">
                                                             <Setter Property="Visibility" Value="Collapsed" />
@@ -6315,12 +6335,12 @@
                                                 FontSize="11"
                                                 FontWeight="SemiBold"
                                                 Foreground="White"
-                                                Text="0 张图片" />
+                                                Text="{DynamicResource Ui.0Images}" />
                                             <TextBlock
                                                 x:Name="ImageExtractedStatsTextBlock"
                                                 FontSize="10"
                                                 Foreground="#AAAAAA"
-                                                Text="0 个已提取项目" />
+                                                Text="{DynamicResource Ui.0ExtractedItems}" />
                                         </StackPanel>
 
                                         <!--  Filter button in the middle - stretch to fill space  -->
@@ -6336,10 +6356,10 @@
                                                 Padding="0,0"
                                                 HorizontalAlignment="Stretch"
                                                 Click="ToggleExtractedFilter_Click"
-                                                Content="  已提取  "
+                                                Content="{DynamicResource Ui.Extracted}"
                                                 FontSize="10"
                                                 FontWeight="Regular"
-                                                ToolTip="按下仅显示已提取项目，松开显示全部图片">
+                                                ToolTip="{DynamicResource Ui.ToggleShowOnlyExtractedItemsPressedOrAll}">
                                                 <Button.Style>
                                                     <Style BasedOn="{StaticResource BlueHoverButtonStyle}" TargetType="Button">
                                                         <Setter Property="Template">
@@ -6384,10 +6404,10 @@
                                                 Margin="0,0,8,0"
                                                 Padding="0,0"
                                                 Click="ToggleMatchWidth_Click"
-                                                Content="  自适应  "
+                                                Content="{DynamicResource Ui.Adaptive}"
                                                 FontSize="10"
                                                 FontWeight="Regular"
-                                                ToolTip="切换宽度匹配（填满最后一行）">
+                                                ToolTip="{DynamicResource Ui.ToggleMatchWidthFillLastRow}">
                                                 <Button.Style>
                                                     <Style BasedOn="{StaticResource BlueHoverButtonStyle}" TargetType="Button">
                                                         <Setter Property="Template">
@@ -6431,7 +6451,7 @@
                                                 Content="−"
                                                 FontSize="12"
                                                 FontWeight="Bold"
-                                                ToolTip="减少列数 (Ctrl+-)">
+                                                ToolTip="{DynamicResource Ui.DecreaseColumnsCtrl}">
                                                 <Button.Style>
                                                     <Style BasedOn="{StaticResource BlueHoverButtonStyle}" TargetType="Button">
                                                         <Setter Property="Template">
@@ -6468,7 +6488,7 @@
                                                 Content="+"
                                                 FontSize="12"
                                                 FontWeight="Bold"
-                                                ToolTip="增加列数 (Ctrl++)">
+                                                ToolTip="{DynamicResource Ui.IncreaseColumnsCtrl}">
                                                 <Button.Style>
                                                     <Style BasedOn="{StaticResource BlueHoverButtonStyle}" TargetType="Button">
                                                         <Setter Property="Template">
@@ -6506,7 +6526,7 @@
                         <!--  Hub Overview Tab - only visible when single package selected  -->
                         <TabItem
                             x:Name="HubOverviewTab"
-                            Header="🌐 Hub 概览"
+                            Header="{DynamicResource Ui.HubOverview}"
                             Visibility="Collapsed">
                             <Grid>
                                 <Grid.RowDefinitions>
@@ -6535,7 +6555,7 @@
                                             VerticalAlignment="Center"
                                             FontSize="12"
                                             Foreground="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"
-                                            Text="正在加载 Hub 概览…" />
+                                            Text="{DynamicResource Ui.LoadingHubOverview}" />
                                         <ProgressBar
                                             Grid.Column="1"
                                             Width="120"
@@ -6573,7 +6593,7 @@
                                             HorizontalAlignment="Center"
                                             FontSize="12"
                                             Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
-                                            Text="选择单个包查看 Hub 概览"
+                                            Text="{DynamicResource Ui.SelectASinglePackageToViewHubOverview}"
                                             TextAlignment="Center"
                                             TextWrapping="Wrap" />
                                     </StackPanel>
@@ -6600,7 +6620,7 @@
                                             HorizontalAlignment="Center"
                                             FontSize="12"
                                             Foreground="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"
-                                            Text="无法加载 Hub 内容"
+                                            Text="{DynamicResource Ui.UnableToLoadHubContent}"
                                             TextAlignment="Center"
                                             TextWrapping="Wrap" />
                                         <Button
@@ -6608,13 +6628,13 @@
                                             Margin="0,16,0,0"
                                             Padding="16,8"
                                             Click="HubOverviewRetry_Click"
-                                            Content="🔄 重试" />
+                                            Content="{DynamicResource Ui.Retry2}" />
                                         <Button
                                             x:Name="HubOverviewOpenInBrowserButton"
                                             Margin="0,10,0,0"
                                             Padding="16,8"
                                             Click="HubOverviewOpenInBrowser_Click"
-                                            Content="🔗 在浏览器中打开" />
+                                            Content="{DynamicResource Ui.OpenInBrowser}" />
                                     </StackPanel>
                                 </Border>
                             </Grid>
@@ -6672,7 +6692,7 @@
                                         FontSize="12"
                                         FontWeight="SemiBold"
                                         Foreground="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"
-                                        Text="预览" />
+                                        Text="{DynamicResource Ui.Preview}" />
 
                                     <!--  Search Panel Container  -->
                                     <Grid
@@ -6696,7 +6716,7 @@
                                             FontSize="12"
                                             FontWeight="SemiBold"
                                             Foreground="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"
-                                            Text="搜索" />
+                                            Text="{DynamicResource Ui.Search}" />
 
                                         <!--  Search textbox  -->
                                         <TextBox
@@ -6731,7 +6751,7 @@
                                             Content="Aa"
                                             FontSize="9"
                                             FontWeight="Bold"
-                                            ToolTip="区分大小写" />
+                                            ToolTip="{DynamicResource Ui.MatchCase}" />
 
                                         <!--  Previous button  -->
                                         <Button
@@ -6743,7 +6763,7 @@
                                             Content="▲"
                                             FontSize="12"
                                             FontWeight="Bold"
-                                            ToolTip="上一处 (Shift+Enter)" />
+                                            ToolTip="{DynamicResource Ui.PreviousMatchShiftEnter}" />
 
                                         <!--  Next button  -->
                                         <Button
@@ -6755,7 +6775,7 @@
                                             Content="▼"
                                             FontSize="12"
                                             FontWeight="Bold"
-                                            ToolTip="下一处 (Enter)" />
+                                            ToolTip="{DynamicResource Ui.NextMatchEnter}" />
                                     </Grid>
 
                                     <!--  Close button  -->
@@ -6771,7 +6791,7 @@
                                         FontSize="9"
                                         FontWeight="Bold"
                                         Foreground="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"
-                                        ToolTip="关闭预览">
+                                        ToolTip="{DynamicResource Ui.ClosePreview}">
                                         <Button.Style>
                                             <Style TargetType="Button">
                                                 <Setter Property="Background" Value="Transparent" />

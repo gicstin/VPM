@@ -39,7 +39,7 @@ namespace VPM.Windows
         public int Schema => Release.Schema;
 
         public string Notes =>
-            string.IsNullOrWhiteSpace(Release.Notes) ? "没有版本说明。" : Release.Notes.Trim();
+            string.IsNullOrWhiteSpace(Release.Notes) ? UiText.Get("NoReleaseNotes") : Release.Notes.Trim();
 
         public string DateText
         {
@@ -58,11 +58,11 @@ namespace VPM.Windows
             {
                 var days = Release.AgeDays;
                 if (days < 0) return "";
-                if (days == 0) return "今天";
-                if (days == 1) return "昨天";
-                if (days < 30) return $"{days} 天前";
-                if (days < 365) return $"{days / 30} 个月前";
-                return $"{days / 365} 年前";
+                if (days == 0) return UiText.Get("Today");
+                if (days == 1) return UiText.Get("Yesterday");
+                if (days < 30) return (UiText.IsChinese ? $"{days} 天前" : $"{days}d ago");
+                if (days < 365) return (UiText.IsChinese ? $"{days / 30} 个月前" : $"{days / 30}mo ago");
+                return (UiText.IsChinese ? $"{days / 365} 年前" : $"{days / 365}y ago");
             }
         }
 
@@ -127,10 +127,10 @@ namespace VPM.Windows
         {
             get
             {
-                if (IsPinned && IsInstalled) return "已固定 · 使用中";
-                if (IsPinned) return "已固定";
-                if (IsInstalled) return "已安装";
-                if (IsLatest) return "最新";
+                if (IsPinned && IsInstalled) return UiText.Get("PINNEDRUNNING");
+                if (IsPinned) return UiText.Get("PINNED");
+                if (IsInstalled) return UiText.Get("INSTALLED");
+                if (IsLatest) return UiText.Get("LATEST");
                 return "";
             }
         }
@@ -163,9 +163,9 @@ namespace VPM.Windows
         {
             get
             {
-                if (IsInstalled && IsPinned) return "重新安装";
-                if (IsInstalled) return "固定此版本";
-                return IsRollback ? "回退到此版本" : "切换到此版本";
+                if (IsInstalled && IsPinned) return UiText.Get("Reinstall");
+                if (IsInstalled) return UiText.Get("PinThisBuild");
+                return IsRollback ? UiText.Get("RollBackToThis") : UiText.Get("SwitchToThis");
             }
         }
 
@@ -250,10 +250,10 @@ namespace VPM.Windows
 
     public sealed class VpbManagerViewModel : ViewModelBase
     {
-        private string _statusHeadline = "正在检查 VPB…";
+        private string _statusHeadline = UiText.Get("CheckingVPB");
         private string _statusDetail = "";
         private VpbStatusKind _statusKind = VpbStatusKind.Info;
-        private string _primaryActionText = "重新检查";
+        private string _primaryActionText = UiText.Get("CheckAgain2");
         private bool _canPrimaryAction;
         private Visibility _primaryActionVisibility = Visibility.Collapsed;
         private string _noticeText;
@@ -267,7 +267,7 @@ namespace VPM.Windows
         private bool _forceReinstall;
         private string _selectedBranch = VpbUpdateConfigFile.DefaultBranch;
         private Visibility _returnToLatestVisibility = Visibility.Collapsed;
-        private string _returnToLatestText = "恢复最新版";
+        private string _returnToLatestText = UiText.Get("ReturnToLatest");
         private Visibility _progressVisibility = Visibility.Collapsed;
         private bool _progressIndeterminate = true;
         private double _progressValue;
@@ -518,18 +518,18 @@ namespace VPM.Windows
             if (check == null)
             {
                 StatusKind = VpbStatusKind.Error;
-                StatusHeadline = "无法检查 VPB";
+                StatusHeadline = UiText.Get("CouldNotCheckVPB");
                 StatusDetail = "";
                 PrimaryActionVisibility = Visibility.Collapsed;
             }
             else if (!installed)
             {
                 StatusKind = VpbStatusKind.Info;
-                StatusHeadline = "VPB 未安装";
+                StatusHeadline = UiText.Get("VPBIsNotInstalled");
                 StatusDetail = Join(
-                    check.RemoteVersion is { Length: > 0 } v ? $"{channel} 分支可安装 {v}" : $"跟随 {channel} 分支",
-                    $"{check.TotalFiles} 个文件");
-                PrimaryActionText = check.RemoteVersion is { Length: > 0 } iv ? $"安装 {iv}" : "安装 VPB";
+                    check.RemoteVersion is { Length: > 0 } v ? (UiText.IsChinese ? $"{channel} 分支可安装 {v}" : $"{v} available on {channel}") : (UiText.IsChinese ? $"跟随 {channel} 分支" : $"Following {channel}"),
+                    (UiText.IsChinese ? $"{check.TotalFiles} 个文件" : $"{check.TotalFiles} files"));
+                PrimaryActionText = check.RemoteVersion is { Length: > 0 } iv ? (UiText.IsChinese ? $"安装 {iv}" : $"Install {iv}") : UiText.Get("InstallVPB2");
                 PrimaryActionVisibility = Visibility.Visible;
                 CanPrimaryAction = true;
             }
@@ -538,11 +538,11 @@ namespace VPM.Windows
             {
                 StatusKind = pinned ? VpbStatusKind.Info : VpbStatusKind.Ok;
                 StatusHeadline = pinned
-                    ? $"已固定到 {installedVersion ?? config.PinnedVersion}"
-                    : $"已是最新版本 {installedVersion ?? check.RemoteVersion}";
+                    ? (UiText.IsChinese ? $"已固定到 {installedVersion ?? config.PinnedVersion}" : $"Pinned to {installedVersion ?? config.PinnedVersion}")
+                    : (UiText.IsChinese ? $"已是最新版本 {installedVersion ?? check.RemoteVersion}" : $"Up to date — {installedVersion ?? check.RemoteVersion}");
                 StatusDetail = pinned
                     ? Join($"This build stays put; {channel} will not update it", DescribeAge(index, installedVersion))
-                    : Join($"跟随 {channel} 分支", DescribeAge(index, installedVersion), $"已校验 {check.TotalFiles} 个文件");
+                    : Join((UiText.IsChinese ? $"跟随 {channel} 分支" : $"Following {channel}"), DescribeAge(index, installedVersion), (UiText.IsChinese ? $"已校验 {check.TotalFiles} 个文件" : $"{check.TotalFiles} files verified"));
                 PrimaryActionVisibility = Visibility.Collapsed;
                 CanPrimaryAction = false;
             }
@@ -559,36 +559,36 @@ namespace VPM.Windows
                 if (pinned)
                 {
                     StatusHeadline = target is { Length: > 0 }
-                        ? $"可以安装 {target}"
-                        : "可以安装固定的版本";
+                        ? (UiText.IsChinese ? $"可以安装 {target}" : $"Ready to apply {target}")
+                        : UiText.Get("ReadyToApplyThePinnedBuild");
                     StatusDetail = Join(
-                        $"已固定到 {config.PinnedVersion}",
+                        (UiText.IsChinese ? $"已固定到 {config.PinnedVersion}" : $"Pinned to {config.PinnedVersion}"),
                         installedVersion is { Length: > 0 } ? $"{installedVersion} on disk" : null,
                         DescribeWork(check));
                 }
                 else if (rollingBack)
                 {
-                    StatusHeadline = $"正在回退到 {target}";
+                    StatusHeadline = (UiText.IsChinese ? $"正在回退到 {target}" : $"Rolling back to {target}");
                     StatusDetail = Join($"{installedVersion} on disk", DescribeWork(check));
                 }
                 else
                 {
                     StatusHeadline = target is { Length: > 0 }
-                        ? $"有可用更新 {installedVersion} → {target}"
-                        : "有可用更新";
-                    StatusDetail = Join($"跟随 {channel} 分支", DescribeAge(index, target), DescribeWork(check));
+                        ? (UiText.IsChinese ? $"有可用更新 {installedVersion} → {target}" : $"Update available — {installedVersion} → {target}")
+                        : UiText.Get("UpdateAvailable2");
+                    StatusDetail = Join((UiText.IsChinese ? $"跟随 {channel} 分支" : $"Following {channel}"), DescribeAge(index, target), DescribeWork(check));
                 }
 
                 PrimaryActionText = target is { Length: > 0 }
-                    ? (rollingBack ? $"回退到 {target}" : $"更新到 {target}")
-                    : "应用补丁";
+                    ? (rollingBack ? (UiText.IsChinese ? $"回退到 {target}" : $"Roll back to {target}") : (UiText.IsChinese ? $"更新到 {target}" : $"Update to {target}"))
+                    : UiText.Get("ApplyPatch");
                 PrimaryActionVisibility = Visibility.Visible;
                 CanPrimaryAction = true;
             }
 
             // ── Return to latest ────────────────────────────────────────────────────────────────
             ReturnToLatestVisibility = pinned ? Visibility.Visible : Visibility.Collapsed;
-            ReturnToLatestText = $"恢复 {channel} 分支的最新版";
+            ReturnToLatestText = (UiText.IsChinese ? $"恢复 {channel} 分支的最新版" : $"Return to latest on {channel}");
 
             // ── Notice ──────────────────────────────────────────────────────────────────────────
             NoticeText = BuildNotice(check, index, config, localDbSchema, vamRunning, channel);
@@ -608,7 +608,7 @@ namespace VPM.Windows
             if (vamRunning)
             {
                 NoticeKind = VpbStatusKind.Warn;
-                return "VaM 正在运行，文件被锁定。请先关闭 VaM 再应用补丁。";
+                return UiText.Get("VaMIsRunningCloseItBeforeApplyingIts");
             }
 
             if (config?.Pinned == true && index != null && !index.IsEmpty && index.Find(config.PinnedVersion) == null)
@@ -640,9 +640,9 @@ namespace VPM.Windows
             var changed = check.MissingFiles + check.OutdatedFiles;
             if (changed <= 0) return null;
 
-            var text = $"{changed}/{check.TotalFiles} 个文件有差异";
+            var text = (UiText.IsChinese ? $"{changed}/{check.TotalFiles} 个文件有差异" : $"{changed} of {check.TotalFiles} files differ");
             if (check.BytesToDownload > 0)
-                text += $"  ·  需下载 {FormatBytes(check.BytesToDownload)}";
+                text += (UiText.IsChinese ? $"  ·  需下载 {FormatBytes(check.BytesToDownload)}" : $"  ·  {FormatBytes(check.BytesToDownload)} to download");
             return text;
         }
 
@@ -653,9 +653,9 @@ namespace VPM.Windows
 
             var days = release.AgeDays;
             if (days < 0) return null;
-            if (days == 0) return "今天发布";
-            if (days == 1) return "昨天发布";
-            return $"{days} 天前发布";
+            if (days == 0) return UiText.Get("ReleasedToday");
+            if (days == 1) return UiText.Get("ReleasedYesterday");
+            return (UiText.IsChinese ? $"{days} 天前发布" : $"released {days}d ago");
         }
 
         public static string FormatBytes(long bytes)
@@ -720,8 +720,8 @@ namespace VPM.Windows
 
             var channel = config?.Channel ?? VpbUpdateConfigFile.DefaultBranch;
             VersionListCaption = index.Releases.Count == 1
-                ? $"{channel} 分支已发布 1 个版本"
-                : $"{channel} 分支已发布 {index.Releases.Count} 个版本";
+                ? (UiText.IsChinese ? $"{channel} 分支已发布 1 个版本" : $"1 build published on {channel}")
+                : (UiText.IsChinese ? $"{channel} 分支已发布 {index.Releases.Count} 个版本" : $"{index.Releases.Count} builds published on {channel}");
 
             if (index.ExcludedBelowMin > 0)
             {

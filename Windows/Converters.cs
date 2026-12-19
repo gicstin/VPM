@@ -77,14 +77,20 @@ namespace VPM.Windows
     /// <summary>
     /// Converts package status to Load/Unload button text
     /// </summary>
-    public class PackageStatusToLoadButtonConverter : IValueConverter
+    public class PackageStatusToLoadButtonConverter : IValueConverter, IMultiValueConverter
     {
+        public object Convert(object[] values, Type type, object parameter, CultureInfo culture)
+            => Convert(values[0], type, parameter, culture);
+
+        public object[] ConvertBack(object value, Type[] types, object parameter, CultureInfo culture)
+            => throw new NotSupportedException();
+
         public static readonly PackageStatusToLoadButtonConverter Instance = new PackageStatusToLoadButtonConverter();
 
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
             if (value == null)
-                return "📥 加载";
+                return UiText.Get("Load");
 
             try
             {
@@ -95,7 +101,7 @@ namespace VPM.Windows
             }
             catch
             {
-                return "📥 加载";
+                return UiText.Get("Load");
             }
         }
 

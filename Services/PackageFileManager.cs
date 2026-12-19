@@ -1387,7 +1387,7 @@ namespace VPM.Services
                 if (File.Exists(destinationFile))
                 {
                     if (!string.Equals(_allPackagesFolder, VarRepository.Default(_rootFolder), StringComparison.OrdinalIgnoreCase))
-                        return (false, $"仓库中已有同名文件，已保留两份。请先处理重复包。\n{destinationFile}", null);
+                        return (false, (UiText.IsChinese ? $"仓库中已有同名文件，已保留两份。请先处理重复包。\n{destinationFile}" : $"A file with this name already exists in the repository. Both copies were kept. Resolve the duplicate first.\n{destinationFile}"), null);
                     try
                     {
                         if (!handlesAlreadyReleased)

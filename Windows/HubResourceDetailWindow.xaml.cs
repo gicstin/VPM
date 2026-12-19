@@ -52,7 +52,7 @@ namespace VPM.Windows
             var category = _resource.Category ?? "Free";
             CategoryText.Text = category switch
             {
-                "Free" => "🎁 免费",
+                "Free" => UiText.Get("Free"),
                 "Paid" => "💰 Paid",
                 _ => category
             };
@@ -170,7 +170,7 @@ namespace VPM.Windows
             DownloadAllButton.IsEnabled = downloadableCount > 0;
             DownloadAllButton.Content = downloadableCount > 0 
                 ? $"⬇ Download All ({downloadableCount})" 
-                : "⬇ 全部下载";
+                : UiText.Get("DownloadAll");
         }
 
         private async void DownloadFile_Click(object sender, RoutedEventArgs e)
@@ -234,7 +234,7 @@ namespace VPM.Windows
             {
                 file.IsDownloading = false;
                 StatusText.Text = $"Error: {ex.Message}";
-                MessageBox.Show($"Failed to download {file.Filename}:\n\n{ex.Message}", "下载错误",
+                MessageBox.Show($"Failed to download {file.Filename}:\n\n{ex.Message}", UiText.Get("DownloadError"),
                     MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }

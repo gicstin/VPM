@@ -291,7 +291,7 @@
     </Style>
 
     <!--  Shared Filter ListBoxItem Style  -->
-    <local:ChineseLabels x:Key="ChineseLabels" />
+    <local:LocalizedLabelConverter x:Key="LocalizedLabelConverter" />
     <Style x:Key="FilterListBoxItemStyle" TargetType="ListBoxItem">
         <Setter Property="Padding" Value="6" />
         <Setter Property="Template">
@@ -302,9 +302,10 @@
                             Margin="6,0,0,0"
                             TextWrapping="Wrap">
                             <TextBlock.Text>
-                                <MultiBinding Converter="{StaticResource ChineseLabels}" Mode="OneWay">
+                                <MultiBinding Converter="{StaticResource LocalizedLabelConverter}" Mode="OneWay">
                                     <Binding />
                                     <Binding Path="Name" RelativeSource="{RelativeSource AncestorType=ListBox}" />
+                                    <Binding Source="{x:Static local:UiText.Current}" Path="Language" />
                                 </MultiBinding>
                             </TextBlock.Text>
                         </TextBlock>
@@ -668,7 +669,7 @@
         <Setter Property="Margin" Value="0,0,6,0" />
         <Setter Property="Padding" Value="0" />
         <Setter Property="FontSize" Value="15" />
-        <Setter Property="ToolTip" Value="显示或收起此筛选区" />
+        <Setter Property="ToolTip" Value="{DynamicResource Ui.ToggleFilterSectionVisibility}" />
     </Style>
 
     <!--  Filter Move Up Button Style  -->
@@ -683,7 +684,7 @@
         <Setter Property="Content" Value="▲" />
         <Setter Property="FontSize" Value="12" />
         <Setter Property="FontWeight" Value="Bold" />
-        <Setter Property="ToolTip" Value="上移筛选区" />
+        <Setter Property="ToolTip" Value="{DynamicResource Ui.MoveFilterUp}" />
     </Style>
 
     <!--  Filter Move Down Button Style  -->
@@ -698,7 +699,7 @@
         <Setter Property="Content" Value="▼" />
         <Setter Property="FontSize" Value="12" />
         <Setter Property="FontWeight" Value="Bold" />
-        <Setter Property="ToolTip" Value="下移筛选区" />
+        <Setter Property="ToolTip" Value="{DynamicResource Ui.MoveFilterDown}" />
     </Style>
 
     <!--  Filter Sort Button Style  -->
@@ -712,7 +713,7 @@
         <Setter Property="Content" Value="⇅" />
         <Setter Property="FontSize" Value="12" />
         <Setter Property="FontWeight" Value="Bold" />
-        <Setter Property="ToolTip" Value="按名称排序" />
+        <Setter Property="ToolTip" Value="{DynamicResource Ui.SortAlphabetically}" />
     </Style>
 
     <!--  Filter Clear Button Style  -->
@@ -726,7 +727,7 @@
         <Setter Property="Content" Value="✕" />
         <Setter Property="FontSize" Value="12" />
         <Setter Property="FontWeight" Value="Bold" />
-        <Setter Property="ToolTip" Value="清除筛选" />
+        <Setter Property="ToolTip" Value="{DynamicResource Ui.ClearFilter}" />
         <Setter Property="Visibility" Value="Collapsed" />
     </Style>
 

@@ -464,7 +464,7 @@ namespace VPM.Models
         /// Pre-computed metadata line to reduce visual tree complexity in DataGrid
         /// Combines Deps, Dependents, Size, and Date into a single string
         /// </summary>
-        public string MetadataLine => $"依赖 {DependencyCount}  •  引用方 {DependentsCount}  •  大小 {FileSizeFormatted}  •  日期 {DateFormatted}";
+        public string MetadataLine => (UiText.IsChinese ? $"依赖 {DependencyCount}  •  引用方 {DependentsCount}  •  大小 {FileSizeFormatted}  •  日期 {DateFormatted}" : $"Deps: {DependencyCount}  •  Used by: {DependentsCount}  •  {FileSizeFormatted}  •  {DateFormatted}");
         
         public string VersionStatus => IsLatestVersion ? "" : "Outdated";
         

@@ -50,7 +50,7 @@ namespace VPM
                 LeftPaneSplitter.Visibility = Visibility.Visible;
             if (ShowFiltersPaneMenuItem != null)
             {
-                ShowFiltersPaneMenuItem.Header = showFilters ? "隐藏筛选面板" : "显示筛选面板";
+                ShowFiltersPaneMenuItem.SetResourceReference(MenuItem.HeaderProperty, showFilters ? "Ui.HideFilters" : "Ui.ShowFilters");
             }
 
             // Dependencies (right)
@@ -68,7 +68,7 @@ namespace VPM
                 DepsPaneSplitter.Visibility = Visibility.Visible;
             if (ShowDependenciesPaneMenuItem != null)
             {
-                ShowDependenciesPaneMenuItem.Header = showDeps ? "隐藏依赖面板" : "显示依赖面板";
+                ShowDependenciesPaneMenuItem.SetResourceReference(MenuItem.HeaderProperty, showDeps ? "Ui.HideDependencies" : "Ui.ShowDependencies");
             }
 
             // Images (far right)
@@ -87,7 +87,7 @@ namespace VPM
 
             if (ShowImagesPaneMenuItem != null)
             {
-                ShowImagesPaneMenuItem.Header = showImages ? "隐藏图片面板" : "显示图片面板";
+                ShowImagesPaneMenuItem.SetResourceReference(MenuItem.HeaderProperty, showImages ? "Ui.HideImages" : "Ui.ShowImages");
             }
         }
 
@@ -286,7 +286,7 @@ namespace VPM
                 DependentsCountText.Text = "(0)";
                 ClearCategoryTabs();
                 ClearImageGrid();
-                SetStatus("未选择资源包");
+                SetStatus(UiText.Get("NoPackagesSelected"));
                 return;
             }
 
@@ -324,8 +324,8 @@ namespace VPM
                     // Safeguard: if selection is too large, avoid heavy work
                     if (PackageDataGrid?.SelectedItems?.Count > _settingsManager.Settings.MaxSafeSelection)
                     {
-                        PackageInfoTextBlock.Text = $"{PackageDataGrid.SelectedItems.Count} 个包已选中，超出预览上限\n\n" +
-                            $"预览上限为 {_settingsManager.Settings.MaxSafeSelection} 个包。";
+                        PackageInfoTextBlock.Text = (UiText.IsChinese ? $"{PackageDataGrid.SelectedItems.Count} 个包已选中，超出预览上限\n\n" : $"{PackageDataGrid.SelectedItems.Count} packages selected – selection too large to preview\n\n") +
+                            (UiText.IsChinese ? $"预览上限为 {_settingsManager.Settings.MaxSafeSelection} 个包。" : $"Preview limit: {_settingsManager.Settings.MaxSafeSelection} packages (configurable via Config ' Preview Selection Limit)");
                         PreviewImages.Clear();
                         Dependencies.Clear();
                         ClearCategoryTabs();
@@ -769,7 +769,7 @@ namespace VPM
             {
                 if (_packageFileManager == null)
                 {
-                    SetStatus("资源包管理器尚未初始化");
+                    SetStatus(UiText.Get("PackageFileManagerNotInitialized"));
                     return;
                 }
 
@@ -780,7 +780,7 @@ namespace VPM
                 if (!string.IsNullOrEmpty(filePath))
                 {
                     OpenFolderAndSelectFile(filePath);
-                    SetStatus($"已打开所在目录 {package.Name}");
+                    SetStatus((UiText.IsChinese ? $"已打开所在目录 {package.Name}" : $"Opened folder for: {package.Name}"));
                 }
                 else
                 {
@@ -789,7 +789,7 @@ namespace VPM
             }
             catch (Exception ex)
             {
-                SetStatus($"无法打开目录 {ex.Message}");
+                SetStatus((UiText.IsChinese ? $"无法打开目录 {ex.Message}" : $"Failed to open folder: {ex.Message}"));
             }
         }
 
@@ -798,11 +798,11 @@ namespace VPM
             try
             {
                 System.Windows.Clipboard.SetText(package.Name);
-                SetStatus($"已复制到剪贴板 {package.Name}");
+                SetStatus((UiText.IsChinese ? $"已复制到剪贴板 {package.Name}" : $"Copied to clipboard: {package.Name}"));
             }
             catch (Exception ex)
             {
-                SetStatus($"复制到剪贴板失败 {ex.Message}");
+                SetStatus((UiText.IsChinese ? $"复制到剪贴板失败 {ex.Message}" : $"Failed to copy to clipboard: {ex.Message}"));
             }
         }
 
@@ -934,7 +934,7 @@ namespace VPM
             // Use Windows Forms FolderBrowserDialog as fallback
             using (var dialog = new System.Windows.Forms.FolderBrowserDialog())
             {
-                dialog.Description = "选择 VaM 根目录";
+                dialog.Description = UiText.Get("SelectVAMRootFolder");
                 dialog.ShowNewFolderButton = false;
                 
                 if (dialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
@@ -951,7 +951,7 @@ namespace VPM
                     // OnSettingsChanged initializes the manager for the new folder.
                     
                     UpdateUI();
-                    SetStatus($"已选择目录 {System.IO.Path.GetFileName(_selectedFolder)}");
+                    SetStatus((UiText.IsChinese ? $"已选择目录 {System.IO.Path.GetFileName(_selectedFolder)}" : $"Selected folder: {System.IO.Path.GetFileName(_selectedFolder)}"));
                     RefreshVpbToolbarChrome();
                     
                     RefreshPackages();
@@ -964,7 +964,7 @@ namespace VPM
             // Hold Shift for full refresh, otherwise use incremental
             if (Keyboard.Modifiers.HasFlag(ModifierKeys.Shift))
             {
-                SetStatus("正在完整刷新…");
+                SetStatus(UiText.Get("FullRefreshRequested"));
                 RefreshPackages();
             }
             else
@@ -996,7 +996,7 @@ namespace VPM
                 
                 if (oldVersions.Count == 0)
                 {
-                    DarkMessageBox.Show("所有包均为最新版本。", "没有旧版本",
+                    DarkMessageBox.Show(UiText.Get("AllPackagesAreAtTheirLatestVersions"), UiText.Get("NoOldVersionsFound"),
                                       MessageBoxButton.OK, MessageBoxImage.Information);
                     return;
                 }
@@ -1028,21 +1028,21 @@ namespace VPM
                 }
                 catch { }
                 
-                var message = $"发现 {oldVersions.Count} 个旧版本包。\n\n" +
-                             $"这些包将移到以下目录\n" +
+                var message = (UiText.IsChinese ? $"发现 {oldVersions.Count} 个旧版本包。\n\n" : $"Found {oldVersions.Count} old version package(s).\n\n") +
+                             (UiText.IsChinese ? $"这些包将移到以下目录\n" : $"These packages will be moved to:\n") +
                              $"{Path.Combine(_selectedFolder, "ArchivedPackages", "OldPackages")}\n\n";
 
                 if (unused > 0)
-                    message += $"其中 {unused} 个没有 VPB 游戏内使用记录。\n\n";
+                    message += (UiText.IsChinese ? $"其中 {unused} 个没有 VPB 游戏内使用记录。\n\n" : $"{unused} have no VPB in-game usage (never opened or no history).\n\n");
                 
                 if (!string.IsNullOrEmpty(warningMessage))
                 {
                     message += warningMessage + "\n";
                 }
                 
-                message += "确定继续吗？";
+                message += UiText.Get("DoYouWantToContinue");
                 
-                var result = DarkMessageBox.Show(message, "归档旧版本",
+                var result = DarkMessageBox.Show(message, UiText.Get("ArchiveOldVersions"),
                                                 MessageBoxButton.YesNo, MessageBoxImage.Question);
                 
                 if (result == MessageBoxResult.Yes)
@@ -1052,7 +1052,7 @@ namespace VPM
             }
             catch (Exception ex)
             {
-                DarkMessageBox.Show($"归档旧版本失败 {ex.Message}", "错误",
+                DarkMessageBox.Show((UiText.IsChinese ? $"归档旧版本失败 {ex.Message}" : $"Failed to archive old versions: {ex.Message}"), UiText.Get("Error"),
                                   MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
@@ -1074,7 +1074,7 @@ namespace VPM
                 
                 if (oldVersionPackages.Count == 0)
                 {
-                    DarkMessageBox.Show("尚未选择旧版本包。", "归档旧版本",
+                    DarkMessageBox.Show(UiText.Get("NoOldVersionPackagesSelected"), UiText.Get("ArchiveOldVersions"),
                                       MessageBoxButton.OK, MessageBoxImage.Information);
                     return;
                 }
@@ -1115,7 +1115,7 @@ namespace VPM
             }
             catch (Exception ex)
             {
-                DarkMessageBox.Show($"归档旧版本失败 {ex.Message}", "错误",
+                DarkMessageBox.Show((UiText.IsChinese ? $"归档旧版本失败 {ex.Message}" : $"Failed to archive old versions: {ex.Message}"), UiText.Get("Error"),
                                   MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
@@ -1396,7 +1396,7 @@ namespace VPM
         {
             var dialog = new Window
             {
-                Title = "设置文件大小筛选范围",
+                Title = UiText.Get("ConfigureFileSizeFilterRanges"),
                 Width = 450,
                 Height = 300,
                 WindowStartupLocation = WindowStartupLocation.CenterOwner,
@@ -1418,7 +1418,7 @@ namespace VPM
 
             // Tiny range
             var tinyPanel = new StackPanel { Orientation = Orientation.Horizontal };
-            tinyPanel.Children.Add(new TextBlock { Text = "微型 (0 - ", VerticalAlignment = VerticalAlignment.Center, Width = 80 });
+            tinyPanel.Children.Add(new TextBlock { Text = UiText.Get("Tiny0"), VerticalAlignment = VerticalAlignment.Center, Width = 80 });
             var tinyBox = new TextBox { Width = 80, Text = _filterManager.FileSizeTinyMax.ToString("F1") };
             tinyPanel.Children.Add(tinyBox);
             tinyPanel.Children.Add(new TextBlock { Text = " MB)", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(5, 0, 0, 0) });
@@ -1427,7 +1427,7 @@ namespace VPM
 
             // Small range
             var smallPanel = new StackPanel { Orientation = Orientation.Horizontal };
-            smallPanel.Children.Add(new TextBlock { Text = "小型 (", VerticalAlignment = VerticalAlignment.Center, Width = 80 });
+            smallPanel.Children.Add(new TextBlock { Text = UiText.Get("Small"), VerticalAlignment = VerticalAlignment.Center, Width = 80 });
             var smallMinLabel = new TextBlock { VerticalAlignment = VerticalAlignment.Center };
             smallPanel.Children.Add(smallMinLabel);
             smallPanel.Children.Add(new TextBlock { Text = " - ", VerticalAlignment = VerticalAlignment.Center });
@@ -1439,7 +1439,7 @@ namespace VPM
 
             // Medium range
             var mediumPanel = new StackPanel { Orientation = Orientation.Horizontal };
-            mediumPanel.Children.Add(new TextBlock { Text = "中型 (", VerticalAlignment = VerticalAlignment.Center, Width = 80 });
+            mediumPanel.Children.Add(new TextBlock { Text = UiText.Get("Medium"), VerticalAlignment = VerticalAlignment.Center, Width = 80 });
             var mediumMinLabel = new TextBlock { VerticalAlignment = VerticalAlignment.Center };
             mediumPanel.Children.Add(mediumMinLabel);
             mediumPanel.Children.Add(new TextBlock { Text = " - ", VerticalAlignment = VerticalAlignment.Center });
@@ -1451,7 +1451,7 @@ namespace VPM
 
             // Large range
             var largePanel = new StackPanel { Orientation = Orientation.Horizontal };
-            largePanel.Children.Add(new TextBlock { Text = "大型 (", VerticalAlignment = VerticalAlignment.Center, Width = 80 });
+            largePanel.Children.Add(new TextBlock { Text = UiText.Get("Large"), VerticalAlignment = VerticalAlignment.Center, Width = 80 });
             var largeMinLabel = new TextBlock { VerticalAlignment = VerticalAlignment.Center };
             largePanel.Children.Add(largeMinLabel);
             largePanel.Children.Add(new TextBlock { Text = " MB+)", VerticalAlignment = VerticalAlignment.Center });
@@ -1482,8 +1482,8 @@ namespace VPM
 
             // Buttons
             var buttonPanel = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right };
-            var okButton = new Button { Content = "确定", Width = 80, Height = 30, Margin = new Thickness(0, 0, 10, 0), IsDefault = true };
-            var cancelButton = new Button { Content = "取消", Width = 80, Height = 30, IsCancel = true };
+            var okButton = new Button { Content = UiText.Get("OK"), Width = 80, Height = 30, Margin = new Thickness(0, 0, 10, 0), IsDefault = true };
+            var cancelButton = new Button { Content = UiText.Get("Cancel"), Width = 80, Height = 30, IsCancel = true };
             
             okButton.Click += (s, args) =>
             {
@@ -1511,7 +1511,7 @@ namespace VPM
                 }
                 else
                 {
-                    CustomMessageBox.Show("请输入从小到大排列的有效数值。", "输入无效", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    CustomMessageBox.Show(UiText.Get("PleaseEnterValidNumbersWhereEachRangeIs"), UiText.Get("InvalidInput"), MessageBoxButton.OK, MessageBoxImage.Warning);
                 }
             };
             
@@ -1531,7 +1531,7 @@ namespace VPM
             CustomMessageBox.Show(
                 _keyboardNavigationManager?.GetKeyboardShortcutsHelp()
                     ?? "F5 — Refresh\nCtrl+F — Search\nF1 — Shortcuts",
-                "键盘快捷键",
+                UiText.Get("KeyboardShortcuts2"),
                 MessageBoxButton.OK,
                 MessageBoxImage.Information);
         }
@@ -1549,7 +1549,7 @@ namespace VPM
                 }
 
                 // Show progress message
-                SetStatus("正在更新资源包数据库…");
+                SetStatus(UiText.Get("UpdatingPackageDatabase"));
                 
                 // Get count before loading
                 int countBefore = _packageDownloader.GetPackageCount();
@@ -1560,7 +1560,7 @@ namespace VPM
                 if (!success)
                 {
                     // Database load failed
-                    SetStatus("数据库更新失败");
+                    SetStatus(UiText.Get("DatabaseUpdateFailed"));
                     CustomMessageBox.Show("Failed to load package database.\n\nPlease check:\n• Network connection\n• Firewall settings",
                         "Update Failed", MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
@@ -1581,7 +1581,7 @@ namespace VPM
                 }
                 else
                 {
-                    SetStatus("数据库更新失败，未加载任何包");
+                    SetStatus(UiText.Get("DatabaseUpdateFailedNoPackagesLoaded"));
                     CustomMessageBox.Show("No packages were loaded. The database may be empty or corrupted.",
                         "Update Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
                 }
@@ -1590,7 +1590,7 @@ namespace VPM
             {
                 CustomMessageBox.Show($"Failed to update package database:\n\n{ex.Message}",
                     "Update Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                SetStatus("数据库更新失败");
+                SetStatus(UiText.Get("DatabaseUpdateFailed"));
             }
         }
 
@@ -2385,7 +2385,7 @@ namespace VPM
                 // Refresh filter lists to apply change
                 RefreshFilterLists();
                 
-                SetStatus(settings.CascadeFiltering ? "已开启联动筛选" : "已关闭联动筛选");
+                SetStatus(settings.CascadeFiltering ? UiText.Get("LinkedFiltersEnabled") : UiText.Get("LinkedFiltersDisabled"));
             }
         }
 
@@ -2401,7 +2401,7 @@ namespace VPM
                 {
                     // On state - linked/connected
                     if (LinkedStatusText != null)
-                        LinkedStatusText.Text = "开";
+                        LinkedStatusText.Text = UiText.Get("On");
                     LinkedFiltersButton.FontWeight = FontWeights.Bold;
                     LinkedFiltersButton.BorderThickness = new Thickness(2);
                     LinkedFiltersButton.Background = new System.Windows.Media.SolidColorBrush(
@@ -2411,7 +2411,7 @@ namespace VPM
                 {
                     // Off state - isolated/disconnected
                     if (LinkedStatusText != null)
-                        LinkedStatusText.Text = "关";
+                        LinkedStatusText.Text = UiText.Get("Off");
                     LinkedFiltersButton.FontWeight = FontWeights.Normal;
                     LinkedFiltersButton.BorderThickness = new Thickness(1);
                     LinkedFiltersButton.Background = (System.Windows.Media.Brush)FindResource(SystemColors.ControlBrushKey);
@@ -2873,13 +2873,13 @@ namespace VPM
                     }
                     else
                     {
-                        SetStatus("请选中相同状态的包，再按空格。");
+                        SetStatus(UiText.Get("SpaceDoesNothingMixedLoadedAvailableSelectOne"));
                         e.Handled = true;
                     }
                 }
                 else
                 {
-                    SetStatus("空格操作单个包，多选请按 Ctrl+空格。");
+                    SetStatus(UiText.Get("SpaceLoadsOneItemCtrlSpaceForMultiple"));
                     e.Handled = true;
                 }
                 
@@ -2959,13 +2959,13 @@ namespace VPM
                     }
                     else
                     {
-                        SetStatus("请选中相同状态的包，再按空格。");
+                        SetStatus(UiText.Get("SpaceDoesNothingMixedStatusesSelectOneStatus"));
                         e.Handled = true;
                     }
                 }
                 else
                 {
-                    SetStatus("空格操作单个包，多选请按 Ctrl+空格。");
+                    SetStatus(UiText.Get("SpaceLoadsOneItemCtrlSpaceForMultiple"));
                     e.Handled = true;
                 }
                 
@@ -3156,7 +3156,7 @@ namespace VPM
                 
                 if (_packageFileManager == null)
                 {
-                    SetStatus("资源包管理器尚未初始化");
+                    SetStatus(UiText.Get("PackageFileManagerNotInitialized"));
                     return;
                 }
 
@@ -3167,7 +3167,7 @@ namespace VPM
                 {
                     // Open folder and select the external file
                     OpenFolderAndSelectFile(externalFilePath);
-                    SetStatus($"已打开所在目录 {dependency.Name}");
+                    SetStatus((UiText.IsChinese ? $"已打开所在目录 {dependency.Name}" : $"Opened folder for: {dependency.Name}"));
                     return;
                 }
 
@@ -3199,7 +3199,7 @@ namespace VPM
                 {
                     // Open folder and select the file - Explorer will reuse existing window if same folder
                     OpenFolderAndSelectFile(filePath);
-                    SetStatus($"已打开所在目录 {dependency.Name}");
+                    SetStatus((UiText.IsChinese ? $"已打开所在目录 {dependency.Name}" : $"Opened folder for: {dependency.Name}"));
                 }
                 else
                 {
@@ -3208,7 +3208,7 @@ namespace VPM
             }
             catch (Exception ex)
             {
-                SetStatus($"无法打开目录 {ex.Message}");
+                SetStatus((UiText.IsChinese ? $"无法打开目录 {ex.Message}" : $"Failed to open folder: {ex.Message}"));
             }
         }
         
@@ -3252,11 +3252,11 @@ namespace VPM
             try
             {
                 System.Windows.Clipboard.SetText(dependency.Name);
-                SetStatus($"已复制到剪贴板 {dependency.Name}");
+                SetStatus((UiText.IsChinese ? $"已复制到剪贴板 {dependency.Name}" : $"Copied to clipboard: {dependency.Name}"));
             }
             catch (Exception ex)
             {
-                SetStatus($"复制到剪贴板失败 {ex.Message}");
+                SetStatus((UiText.IsChinese ? $"复制到剪贴板失败 {ex.Message}" : $"Failed to copy to clipboard: {ex.Message}"));
             }
         }
 
@@ -3565,7 +3565,7 @@ namespace VPM
                 
                 if (selectedPackages.Count == 0)
                 {
-                    PackageInfoTextBlock.Text = "未选择资源包";
+                    PackageInfoTextBlock.Text = UiText.Get("NoPackagesSelected");
                     
                     // Clear images when no packages are selected
                     PreviewImages.Clear();
@@ -3642,7 +3642,7 @@ namespace VPM
                 {
                     // Clear images when no selection
                     PreviewImages.Clear();
-                    PackageInfoTextBlock.Text = "未选择资源包";
+                    PackageInfoTextBlock.Text = UiText.Get("NoPackagesSelected");
                     ClearDependenciesDisplay();
                     ClearCategoryTabs();
                     
@@ -3734,7 +3734,7 @@ namespace VPM
             {
                 if (string.IsNullOrWhiteSpace(filePath))
                 {
-                    SetStatus("文件路径无效，无法打开目录");
+                    SetStatus(UiText.Get("CannotOpenFolderInvalidFilePath"));
                     return;
                 }
 
@@ -4740,7 +4740,7 @@ namespace VPM
                 
                 if (missingDeps.Count == 0)
                 {
-                    CustomMessageBox.Show("没有发现缺失的依赖。",
+                    CustomMessageBox.Show(UiText.Get("NoMissingDependenciesFound"),
                         "No Missing Dependencies", MessageBoxButton.OK, MessageBoxImage.Information);
                     return;
                 }
@@ -4749,8 +4749,8 @@ namespace VPM
                 if (string.IsNullOrEmpty(_selectedFolder))
                 {
                     CustomMessageBox.Show(
-                        "请先选择 VaM 根目录。",
-                        "未选择目录",
+                        UiText.Get("PleaseSelectAVAMRootFolderFirst"),
+                        UiText.Get("NoFolderSelected"),
                         MessageBoxButton.OK,
                         MessageBoxImage.Information);
                     return;
@@ -4801,7 +4801,7 @@ namespace VPM
             catch (Exception ex)
             {
                 CustomMessageBox.Show($"Error opening downloads window: {ex.Message}", 
-                    "错误", MessageBoxButton.OK, MessageBoxImage.Error);
+                    UiText.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         
@@ -4837,7 +4837,7 @@ namespace VPM
                 
                 if (duplicatePackages.Count == 0)
                 {
-                    DarkMessageBox.Show("没有发现重复包。", "处理重复包",
+                    DarkMessageBox.Show(UiText.Get("NoDuplicatesFoundInThePackageCollection"), UiText.Get("FixDuplicates"),
                         MessageBoxButton.OK, MessageBoxImage.Information);
                     return;
                 }
@@ -4883,7 +4883,7 @@ namespace VPM
             catch (Exception ex)
             {
                 DarkMessageBox.Show($"Error opening duplicate management window: {ex.Message}", 
-                    "错误", MessageBoxButton.OK, MessageBoxImage.Error);
+                    UiText.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         
@@ -4899,7 +4899,7 @@ namespace VPM
                 
                 if (duplicatePackages.Count == 0)
                 {
-                    DarkMessageBox.Show("没有发现重复包。", "处理重复包",
+                    DarkMessageBox.Show(UiText.Get("NoDuplicatesFoundInThePackageCollection"), UiText.Get("FixDuplicates"),
                         MessageBoxButton.OK, MessageBoxImage.Information);
                     return;
                 }
@@ -4945,7 +4945,7 @@ namespace VPM
             catch (Exception ex)
             {
                 DarkMessageBox.Show($"Error opening duplicate management window: {ex.Message}", 
-                    "错误", MessageBoxButton.OK, MessageBoxImage.Error);
+                    UiText.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         
@@ -5128,14 +5128,14 @@ namespace VPM
                 }
 
                 // Show progress message
-                SetStatus("正在更新资源包数据库…");
+                SetStatus(UiText.Get("UpdatingPackageDatabase"));
                 
                 // Load package list (this will trigger network permission check if needed)
                 bool success = await LoadPackageDownloadListAsync();
                 
                 if (!success)
                 {
-                    SetStatus("数据库更新失败");
+                    SetStatus(UiText.Get("DatabaseUpdateFailed"));
                     return false;
                 }
                 
@@ -5148,13 +5148,13 @@ namespace VPM
                 }
                 else
                 {
-                    SetStatus("数据库更新失败，未加载任何包");
+                    SetStatus(UiText.Get("DatabaseUpdateFailedNoPackagesLoaded"));
                     return false;
                 }
             }
             catch
             {
-                SetStatus("数据库更新失败");
+                SetStatus(UiText.Get("DatabaseUpdateFailed"));
                 return false;
             }
         }
@@ -5207,8 +5207,8 @@ namespace VPM
                 
                 if (missingDeps.Count == 0)
                 {
-                    CustomMessageBox.Show("当前视图中没有缺失的依赖。",
-                        "下载缺失项", MessageBoxButton.OK, MessageBoxImage.Information);
+                    CustomMessageBox.Show(UiText.Get("NoMissingDependenciesFoundInTheCurrentView"),
+                        UiText.Get("DownloadMissing"), MessageBoxButton.OK, MessageBoxImage.Information);
                     return;
                 }
                 
@@ -5251,7 +5251,7 @@ namespace VPM
             catch (Exception ex)
             {
                 CustomMessageBox.Show($"Error downloading packages: {ex.Message}", 
-                    "下载错误", MessageBoxButton.OK, MessageBoxImage.Error);
+                    UiText.Get("DownloadError"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         
@@ -5270,7 +5270,7 @@ namespace VPM
                     CustomMessageBox.Show(
                         "Please select a VAM root folder first.\n\n" +
                         "Go to File -> Select Root Folder to choose your VAM installation directory.",
-                        "未选择目录",
+                        UiText.Get("NoFolderSelected"),
                         MessageBoxButton.OK,
                         MessageBoxImage.Information);
                     return;
@@ -5365,7 +5365,7 @@ namespace VPM
             catch (Exception ex)
             {
                 CustomMessageBox.Show($"Error opening Package Downloads window: {ex.Message}", 
-                    "错误", MessageBoxButton.OK, MessageBoxImage.Error);
+                    UiText.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         
@@ -5382,7 +5382,7 @@ namespace VPM
             catch (Exception ex)
             {
                 CustomMessageBox.Show($"Error showing downloads window: {ex.Message}", 
-                    "错误", MessageBoxButton.OK, MessageBoxImage.Error);
+                    UiText.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         
@@ -5409,8 +5409,8 @@ namespace VPM
         {
             if (string.IsNullOrEmpty(_selectedFolder))
             {
-                CustomMessageBox.Show("请先选择 VaM 根目录。",
-                    "未选择目录", MessageBoxButton.OK, MessageBoxImage.Information);
+                CustomMessageBox.Show(UiText.Get("PleaseSelectAVAMRootFolderFirst"),
+                    UiText.Get("NoFolderSelected"), MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
@@ -5459,7 +5459,7 @@ namespace VPM
         /// </summary>
         private void LaunchDesktop_Click(object sender, RoutedEventArgs e)
         {
-            LaunchVirtAMate("桌面模式", "-vrmode None");
+            LaunchVirtAMate(UiText.Get("Desktop2"), "-vrmode None");
         }
         
         /// <summary>
@@ -5494,8 +5494,8 @@ namespace VPM
             {
                 if (string.IsNullOrEmpty(_selectedFolder))
                 {
-                    CustomMessageBox.Show("请先选择 VaM 根目录。",
-                        "未选择目录", MessageBoxButton.OK, MessageBoxImage.Information);
+                    CustomMessageBox.Show(UiText.Get("PleaseSelectAVAMRootFolderFirst"),
+                        UiText.Get("NoFolderSelected"), MessageBoxButton.OK, MessageBoxImage.Information);
                     return;
                 }
 
@@ -5539,8 +5539,8 @@ namespace VPM
             {
                 if (string.IsNullOrEmpty(_selectedFolder))
                 {
-                    CustomMessageBox.Show("请先选择 VaM 根目录。",
-                        "未选择目录", MessageBoxButton.OK, MessageBoxImage.Information);
+                    CustomMessageBox.Show(UiText.Get("PleaseSelectAVAMRootFolderFirst"),
+                        UiText.Get("NoFolderSelected"), MessageBoxButton.OK, MessageBoxImage.Information);
                     return;
                 }
                 
@@ -5585,7 +5585,7 @@ namespace VPM
             // Hold Shift for full refresh, otherwise use incremental
             if (Keyboard.Modifiers.HasFlag(ModifierKeys.Shift))
             {
-                SetStatus("正在完整刷新…");
+                SetStatus(UiText.Get("FullRefreshRequested"));
                 RefreshPackages();
             }
             else
@@ -5824,7 +5824,7 @@ namespace VPM
             var selectedPackages = PackageDataGrid?.SelectedItems?.Cast<PackageItem>().ToList();
             if (selectedPackages == null || selectedPackages.Count == 0)
             {
-                DarkMessageBox.Show("请选择一个包查看其依赖关系图。", "未选择资源包",
+                DarkMessageBox.Show(UiText.Get("PleaseSelectAPackageToViewItsDependency"), UiText.Get("NoPackageSelected"),
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
@@ -5835,7 +5835,7 @@ namespace VPM
             
             if (metadata == null)
             {
-                DarkMessageBox.Show("Could not load package metadata.", "错误",
+                DarkMessageBox.Show("Could not load package metadata.", UiText.Get("Error"),
                     MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
@@ -5877,7 +5877,7 @@ namespace VPM
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"复制到剪贴板失败 {ex.Message}");
+                System.Diagnostics.Debug.WriteLine((UiText.IsChinese ? $"复制到剪贴板失败 {ex.Message}" : $"Failed to copy to clipboard: {ex.Message}"));
             }
         }
         
@@ -6046,7 +6046,7 @@ namespace VPM
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"复制到剪贴板失败 {ex.Message}");
+                System.Diagnostics.Debug.WriteLine((UiText.IsChinese ? $"复制到剪贴板失败 {ex.Message}" : $"Failed to copy to clipboard: {ex.Message}"));
             }
         }
 
@@ -6061,7 +6061,7 @@ namespace VPM
                 string gameRoot = _settingsManager?.Settings?.SelectedFolder;
                 if (string.IsNullOrEmpty(gameRoot))
                 {
-                    DarkMessageBox.Show("No game folder selected.", "错误",
+                    DarkMessageBox.Show("No game folder selected.", UiText.Get("Error"),
                         MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
@@ -6069,7 +6069,7 @@ namespace VPM
                 string discardedFolder = DiscardPaths.EnsureDiscardFolder(gameRoot, DiscardKind.Scene);
                 if (string.IsNullOrEmpty(discardedFolder))
                 {
-                    DarkMessageBox.Show($"Could not create the {DiscardPaths.DeletedScenes} folder.", "错误",
+                    DarkMessageBox.Show($"Could not create the {DiscardPaths.DeletedScenes} folder.", UiText.Get("Error"),
                         MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
@@ -6139,7 +6139,7 @@ namespace VPM
             }
             catch (Exception ex)
             {
-                DarkMessageBox.Show($"Error during discard operation: {ex.Message}", "错误",
+                DarkMessageBox.Show($"Error during discard operation: {ex.Message}", UiText.Get("Error"),
                     MessageBoxButton.OK, MessageBoxImage.Error);
                 System.Diagnostics.Debug.WriteLine($"Discard operation error: {ex}");
             }
@@ -6156,7 +6156,7 @@ namespace VPM
                 string gameRoot = _settingsManager?.Settings?.SelectedFolder;
                 if (string.IsNullOrEmpty(gameRoot))
                 {
-                    DarkMessageBox.Show("No game folder selected.", "错误",
+                    DarkMessageBox.Show("No game folder selected.", UiText.Get("Error"),
                         MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
@@ -6164,7 +6164,7 @@ namespace VPM
                 string discardedFolder = DiscardPaths.EnsureDiscardFolder(gameRoot, DiscardKind.Preset);
                 if (string.IsNullOrEmpty(discardedFolder))
                 {
-                    DarkMessageBox.Show($"Could not create the {DiscardPaths.DeletedPresets} folder.", "错误",
+                    DarkMessageBox.Show($"Could not create the {DiscardPaths.DeletedPresets} folder.", UiText.Get("Error"),
                         MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
@@ -6234,7 +6234,7 @@ namespace VPM
             }
             catch (Exception ex)
             {
-                DarkMessageBox.Show($"Error during discard operation: {ex.Message}", "错误",
+                DarkMessageBox.Show($"Error during discard operation: {ex.Message}", UiText.Get("Error"),
                     MessageBoxButton.OK, MessageBoxImage.Error);
                 System.Diagnostics.Debug.WriteLine($"Discard operation error: {ex}");
             }
@@ -6311,7 +6311,7 @@ namespace VPM
                 string gameRoot = _settingsManager?.Settings?.SelectedFolder;
                 if (string.IsNullOrEmpty(gameRoot))
                 {
-                    DarkMessageBox.Show("No game folder selected.", "错误",
+                    DarkMessageBox.Show("No game folder selected.", UiText.Get("Error"),
                         MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
@@ -6319,7 +6319,7 @@ namespace VPM
                 string discardedFolder = DiscardPaths.EnsureDiscardFolder(gameRoot, DiscardKind.Package);
                 if (string.IsNullOrEmpty(discardedFolder))
                 {
-                    DarkMessageBox.Show($"Could not create the {DiscardPaths.DeletedPackages} folder.", "错误",
+                    DarkMessageBox.Show($"Could not create the {DiscardPaths.DeletedPackages} folder.", UiText.Get("Error"),
                         MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
@@ -6411,7 +6411,7 @@ namespace VPM
             }
             catch (Exception ex)
             {
-                DarkMessageBox.Show($"Error during discard operation: {ex.Message}", "错误",
+                DarkMessageBox.Show($"Error during discard operation: {ex.Message}", UiText.Get("Error"),
                     MessageBoxButton.OK, MessageBoxImage.Error);
                 System.Diagnostics.Debug.WriteLine($"Discard operation error: {ex}");
             }
@@ -6439,7 +6439,7 @@ namespace VPM
                 string gameRoot = _settingsManager?.Settings?.SelectedFolder;
                 if (string.IsNullOrEmpty(gameRoot))
                 {
-                    DarkMessageBox.Show("No game folder selected.", "错误",
+                    DarkMessageBox.Show("No game folder selected.", UiText.Get("Error"),
                         MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
@@ -6447,7 +6447,7 @@ namespace VPM
                 string discardedFolder = DiscardPaths.ResolveFolderToOpen(gameRoot, GetDiscardKindForCurrentMode());
                 if (string.IsNullOrEmpty(discardedFolder))
                 {
-                    DarkMessageBox.Show("Could not resolve the discard folder.", "错误",
+                    DarkMessageBox.Show("Could not resolve the discard folder.", UiText.Get("Error"),
                         MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
@@ -6462,7 +6462,7 @@ namespace VPM
             }
             catch (Exception ex)
             {
-                DarkMessageBox.Show($"Error opening discard location: {ex.Message}", "错误",
+                DarkMessageBox.Show($"Error opening discard location: {ex.Message}", UiText.Get("Error"),
                     MessageBoxButton.OK, MessageBoxImage.Error);
                 System.Diagnostics.Debug.WriteLine($"Error opening discard location: {ex}");
             }
@@ -6507,7 +6507,7 @@ namespace VPM
             }
             catch (Exception ex)
             {
-                DarkMessageBox.Show($"Error opening destinations configuration: {ex.Message}", "错误",
+                DarkMessageBox.Show($"Error opening destinations configuration: {ex.Message}", UiText.Get("Error"),
                     MessageBoxButton.OK, MessageBoxImage.Error);
                 System.Diagnostics.Debug.WriteLine($"ConfigureMoveToDestinations error: {ex}");
             }
@@ -6648,22 +6648,18 @@ namespace VPM
                             unloadContextMenuItem = menuItem;
                         else if (menuItem.Name == "FixDuplicatesContextMenuItem")
                             fixDuplicatesContextMenuItem = menuItem;
-                        else
-                        {
-                            var header = menuItem.Header?.ToString() ?? "";
-                            if (header == "📊 显示依赖关系图")
-                                showDependencyItem = menuItem;
-                            else if (header == "📁 在资源管理器中打开")
-                                openInExplorerItem = menuItem;
-                            else if (header == "👤 按作者筛选")
-                                filterByCreatorItem = menuItem;
-                            else if (header.StartsWith("🚀 在 VaM 中启动场景", StringComparison.OrdinalIgnoreCase))
-                                launchSceneInVamMenuItem = menuItem;
-                            else if (header == "📦 移动到")
-                                moveToMenuItem = menuItem;
-                            else if (header == "🕹️ 添加到播放列表")
-                                addToPlaylistMenuItem = menuItem;
-                        }
+                        else if (menuItem.Name == "ShowDependencyGraphAction")
+                            showDependencyItem = menuItem;
+                        else if (menuItem.Name == "OpenInExplorerAction")
+                            openInExplorerItem = menuItem;
+                        else if (menuItem.Name == "FilterByCreatorAction")
+                            filterByCreatorItem = menuItem;
+                        else if (menuItem.Name == "LaunchSceneInVamMenuItem")
+                            launchSceneInVamMenuItem = menuItem;
+                        else if (menuItem.Name == "MoveToMenuItem")
+                            moveToMenuItem = menuItem;
+                        else if (menuItem.Name == "AddToPlaylistMenuItem")
+                            addToPlaylistMenuItem = menuItem;
                     }
                 }
                 
@@ -6707,7 +6703,7 @@ namespace VPM
                             if (baBlocks)
                             {
                                 loadContextMenuItem.IsEnabled = false;
-                                loadContextMenuItem.ToolTip = "由 BrowserAssist 管理时不可用";
+                                loadContextMenuItem.ToolTip = UiText.Get("DisabledWhileBrowserAssistIsManagingPackages");
                                 ToolTipService.SetShowOnDisabled(loadContextMenuItem, true);
                             }
                             else
@@ -6749,7 +6745,7 @@ namespace VPM
                     if (movePkgs != null && movePkgs.Count > 0 && IsAnyPackageBaManaged(movePkgs))
                     {
                         moveToMenuItem.IsEnabled = false;
-                        moveToMenuItem.ToolTip = "由 BrowserAssist 管理时不可用";
+                        moveToMenuItem.ToolTip = UiText.Get("DisabledWhileBrowserAssistIsManagingPackages");
                         ToolTipService.SetShowOnDisabled(moveToMenuItem, true);
                     }
                     else
@@ -6858,8 +6854,8 @@ namespace VPM
 
                     // Desktop
                     launchSceneInVamMenuItem.Items.Add(CreateLaunchSceneMenuItem(
-                        $"{scene.DisplayName}（桌面模式）",
-                        "桌面模式",
+                        (UiText.IsChinese ? $"{scene.DisplayName}（桌面模式）" : $"{scene.DisplayName} (Desktop)"),
+                        UiText.Get("Desktop2"),
                         $"-vrmode None --vpb.vds.scene \"{vdsSceneValue}\"",
                         vdsSceneValue));
 
@@ -6872,33 +6868,33 @@ namespace VPM
 
                     // Screen selector
                     launchSceneInVamMenuItem.Items.Add(CreateLaunchSceneMenuItem(
-                        $"{scene.DisplayName}（选择显示器）",
-                        "选择显示器",
+                        (UiText.IsChinese ? $"{scene.DisplayName}（选择显示器）" : $"{scene.DisplayName} (Screen Selector)"),
+                        UiText.Get("ScreenSelector"),
                         $"-show-screen-selector --vpb.vds.scene \"{vdsSceneValue}\"",
                         vdsSceneValue));
 
                     // Log mode submenu (3 options)
                     var logModeMenu = new MenuItem
                     {
-                        Header = $"{scene.DisplayName}（日志模式）",
+                        Header = (UiText.IsChinese ? $"{scene.DisplayName}（日志模式）" : $"{scene.DisplayName} (Log Mode)"),
                         ToolTip = vdsSceneValue
                     };
 
                     logModeMenu.Items.Add(CreateLaunchSceneMenuItem(
-                        "桌面模式（日志）",
-                        "桌面模式（日志）",
+                        UiText.Get("DesktopLog"),
+                        UiText.Get("DesktopLog"),
                         $"-vrmode None -logFile log.txt --vpb.vds.scene \"{vdsSceneValue}\"",
                         vdsSceneValue));
 
                     logModeMenu.Items.Add(CreateLaunchSceneMenuItem(
-                        "VR（日志）",
-                        "VR（日志）",
+                        UiText.Get("VRLog"),
+                        UiText.Get("VRLog"),
                         $"-vrmode OpenVR -logFile log.txt --vpb.vds.scene \"{vdsSceneValue}\"",
                         vdsSceneValue));
 
                     logModeMenu.Items.Add(CreateLaunchSceneMenuItem(
-                        "选择显示器（日志）",
-                        "选择显示器（日志）",
+                        UiText.Get("ScreenSelectorLog"),
+                        UiText.Get("ScreenSelectorLog"),
                         $"-show-screen-selector -logFile log.txt --vpb.vds.scene \"{vdsSceneValue}\"",
                         vdsSceneValue));
 
@@ -6923,14 +6919,14 @@ namespace VPM
             else
             {
                 // Mode -> list of scenes
-                var desktopMenu = new MenuItem { Header = "桌面模式" };
+                var desktopMenu = new MenuItem { Header = UiText.Get("Desktop2") };
                 var vrMenu = new MenuItem { Header = "VR" };
-                var screenSelectorMenu = new MenuItem { Header = "选择显示器" };
-                var logModeMenu = new MenuItem { Header = "日志模式" };
+                var screenSelectorMenu = new MenuItem { Header = UiText.Get("ScreenSelector") };
+                var logModeMenu = new MenuItem { Header = UiText.Get("LogMode2") };
 
-                var desktopLogMenu = new MenuItem { Header = "桌面模式（日志）" };
-                var vrLogMenu = new MenuItem { Header = "VR（日志）" };
-                var screenSelectorLogMenu = new MenuItem { Header = "选择显示器（日志）" };
+                var desktopLogMenu = new MenuItem { Header = UiText.Get("DesktopLog") };
+                var vrLogMenu = new MenuItem { Header = UiText.Get("VRLog") };
+                var screenSelectorLogMenu = new MenuItem { Header = UiText.Get("ScreenSelectorLog") };
 
                 var added = 0;
 
@@ -6945,7 +6941,7 @@ namespace VPM
 
                     desktopMenu.Items.Add(CreateLaunchSceneMenuItem(
                         label,
-                        "桌面模式",
+                        UiText.Get("Desktop2"),
                         $"-vrmode None --vpb.vds.scene \"{vdsSceneValue}\"",
                         vdsSceneValue));
 
@@ -6957,25 +6953,25 @@ namespace VPM
 
                     screenSelectorMenu.Items.Add(CreateLaunchSceneMenuItem(
                         label,
-                        "选择显示器",
+                        UiText.Get("ScreenSelector"),
                         $"-show-screen-selector --vpb.vds.scene \"{vdsSceneValue}\"",
                         vdsSceneValue));
 
                     desktopLogMenu.Items.Add(CreateLaunchSceneMenuItem(
                         label,
-                        "桌面模式（日志）",
+                        UiText.Get("DesktopLog"),
                         $"-vrmode None -logFile log.txt --vpb.vds.scene \"{vdsSceneValue}\"",
                         vdsSceneValue));
 
                     vrLogMenu.Items.Add(CreateLaunchSceneMenuItem(
                         label,
-                        "VR（日志）",
+                        UiText.Get("VRLog"),
                         $"-vrmode OpenVR -logFile log.txt --vpb.vds.scene \"{vdsSceneValue}\"",
                         vdsSceneValue));
 
                     screenSelectorLogMenu.Items.Add(CreateLaunchSceneMenuItem(
                         label,
-                        "选择显示器（日志）",
+                        UiText.Get("ScreenSelectorLog"),
                         $"-show-screen-selector -logFile log.txt --vpb.vds.scene \"{vdsSceneValue}\"",
                         vdsSceneValue));
 
@@ -7012,7 +7008,7 @@ namespace VPM
             MenuItem launchSceneMenuItem = null;
             foreach (var item in contextMenu.Items)
             {
-                if (item is MenuItem menuItem && menuItem.Header?.ToString().StartsWith("🚀 在 VaM 中启动场景", StringComparison.OrdinalIgnoreCase) == true)
+                if (item is MenuItem menuItem && menuItem.Name == "LaunchCustomSceneMenuItem")
                 {
                     launchSceneMenuItem = menuItem;
                     break;
@@ -7057,8 +7053,8 @@ namespace VPM
             void AddModeItems(ItemsControl targetMenu, List<string> deps)
             {
                 targetMenu.Items.Add(CreateLaunchSceneMenuItem(
-                    "桌面模式",
-                    "桌面模式",
+                    UiText.Get("Desktop2"),
+                    UiText.Get("Desktop2"),
                     $"-vrmode None --vpb.vds.scene \"{vdsSceneValue}\"",
                     toolTip,
                     deps));
@@ -7071,35 +7067,35 @@ namespace VPM
                     deps));
 
                 targetMenu.Items.Add(CreateLaunchSceneMenuItem(
-                    "选择显示器",
-                    "选择显示器",
+                    UiText.Get("ScreenSelector"),
+                    UiText.Get("ScreenSelector"),
                     $"-show-screen-selector --vpb.vds.scene \"{vdsSceneValue}\"",
                     toolTip,
                     deps));
 
                 var logModeMenu = new MenuItem
                 {
-                    Header = "日志模式",
+                    Header = UiText.Get("LogMode2"),
                     ToolTip = toolTip
                 };
 
                 logModeMenu.Items.Add(CreateLaunchSceneMenuItem(
-                    "桌面模式（日志）",
-                    "桌面模式（日志）",
+                    UiText.Get("DesktopLog"),
+                    UiText.Get("DesktopLog"),
                     $"-vrmode None -logFile log.txt --vpb.vds.scene \"{vdsSceneValue}\"",
                     toolTip,
                     deps));
 
                 logModeMenu.Items.Add(CreateLaunchSceneMenuItem(
-                    "VR（日志）",
-                    "VR（日志）",
+                    UiText.Get("VRLog"),
+                    UiText.Get("VRLog"),
                     $"-vrmode OpenVR -logFile log.txt --vpb.vds.scene \"{vdsSceneValue}\"",
                     toolTip,
                     deps));
 
                 logModeMenu.Items.Add(CreateLaunchSceneMenuItem(
-                    "选择显示器（日志）",
-                    "选择显示器（日志）",
+                    UiText.Get("ScreenSelectorLog"),
+                    UiText.Get("ScreenSelectorLog"),
                     $"-show-screen-selector -logFile log.txt --vpb.vds.scene \"{vdsSceneValue}\"",
                     toolTip,
                     deps));
@@ -7249,8 +7245,8 @@ namespace VPM
             {
                 if (string.IsNullOrEmpty(_selectedFolder))
                 {
-                    CustomMessageBox.Show("请先选择 VaM 根目录。",
-                        "未选择目录", MessageBoxButton.OK, MessageBoxImage.Information);
+                    CustomMessageBox.Show(UiText.Get("PleaseSelectAVAMRootFolderFirst"),
+                        UiText.Get("NoFolderSelected"), MessageBoxButton.OK, MessageBoxImage.Information);
                     return;
                 }
 
@@ -7271,8 +7267,8 @@ namespace VPM
                     var deps = dependencies;
 
                     targetMenu.Items.Add(CreateLaunchSceneMenuItem(
-                        "桌面模式",
-                        "桌面模式",
+                        UiText.Get("Desktop2"),
+                        UiText.Get("Desktop2"),
                         $"-vrmode None --vpb.vds.scene \"{vdsSceneValue}\"",
                         isVarScene ? vdsSceneValue : toolTip,
                         deps));
@@ -7285,35 +7281,35 @@ namespace VPM
                         deps));
 
                     targetMenu.Items.Add(CreateLaunchSceneMenuItem(
-                        "选择显示器",
-                        "选择显示器",
+                        UiText.Get("ScreenSelector"),
+                        UiText.Get("ScreenSelector"),
                         $"-show-screen-selector --vpb.vds.scene \"{vdsSceneValue}\"",
                         isVarScene ? vdsSceneValue : toolTip,
                         deps));
 
                     var logModeMenu = new MenuItem
                     {
-                        Header = "日志模式",
+                        Header = UiText.Get("LogMode2"),
                         ToolTip = isVarScene ? vdsSceneValue : toolTip
                     };
 
                     logModeMenu.Items.Add(CreateLaunchSceneMenuItem(
-                        "桌面模式（日志）",
-                        "桌面模式（日志）",
+                        UiText.Get("DesktopLog"),
+                        UiText.Get("DesktopLog"),
                         $"-vrmode None -logFile log.txt --vpb.vds.scene \"{vdsSceneValue}\"",
                         isVarScene ? vdsSceneValue : toolTip,
                         deps));
 
                     logModeMenu.Items.Add(CreateLaunchSceneMenuItem(
-                        "VR（日志）",
-                        "VR（日志）",
+                        UiText.Get("VRLog"),
+                        UiText.Get("VRLog"),
                         $"-vrmode OpenVR -logFile log.txt --vpb.vds.scene \"{vdsSceneValue}\"",
                         isVarScene ? vdsSceneValue : toolTip,
                         deps));
 
                     logModeMenu.Items.Add(CreateLaunchSceneMenuItem(
-                        "选择显示器（日志）",
-                        "选择显示器（日志）",
+                        UiText.Get("ScreenSelectorLog"),
+                        UiText.Get("ScreenSelectorLog"),
                         $"-show-screen-selector -logFile log.txt --vpb.vds.scene \"{vdsSceneValue}\"",
                         isVarScene ? vdsSceneValue : toolTip,
                         deps));
@@ -7507,7 +7503,7 @@ namespace VPM
             catch (Exception ex)
             {
                 CustomMessageBox.Show($"Error launching scene menu:\n\n{ex.Message}",
-                    "错误", MessageBoxButton.OK, MessageBoxImage.Error);
+                    UiText.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -7558,9 +7554,9 @@ namespace VPM
                 {
                     if (item is MenuItem menuItem)
                     {
-                        if (menuItem.Header?.ToString() == "📊 显示依赖关系图")
+                        if (menuItem.Name == "ShowDependencyGraphDepsAction")
                             showDependencyItem = menuItem;
-                        else if (menuItem.Header?.ToString() == "📁 在资源管理器中打开")
+                        else if (menuItem.Name == "OpenInExplorerDepsAction")
                             openInExplorerItem = menuItem;
                     }
                 }
@@ -7579,7 +7575,7 @@ namespace VPM
             // but preserve the Configure item
             var configureItem = moveToMenuItem.Items.Cast<object>()
                 .OfType<MenuItem>()
-                .FirstOrDefault(m => m.Header?.ToString()?.Contains("配置") == true);
+                .FirstOrDefault(m => m.Name == "ConfigureMoveToDestinationsAction");
 
             foreach (var item in moveToMenuItem.Items.Cast<object>().OfType<MenuItem>().ToList())
             {
@@ -7624,7 +7620,8 @@ namespace VPM
             }
             else
             {
-                var newConfigItem = new MenuItem { Header = "⚙️ 配置目标目录…" };
+                var newConfigItem = new MenuItem { Name = "ConfigureMoveToDestinationsAction" };
+                newConfigItem.SetResourceReference(MenuItem.HeaderProperty, "Ui.ConfigureDestinations");
                 newConfigItem.Click += ConfigureMoveToDestinations_Click;
                 moveToMenuItem.Items.Add(newConfigItem);
             }
@@ -7634,7 +7631,7 @@ namespace VPM
         {
             var manageItem = addToPlaylistMenuItem.Items.Cast<object>()
                 .OfType<MenuItem>()
-                .FirstOrDefault(m => m.Header?.ToString()?.Contains("管理播放列表") == true);
+                .FirstOrDefault(m => m.Name == "ManagePlaylistsAction");
 
             foreach (var item in addToPlaylistMenuItem.Items.Cast<object>().OfType<MenuItem>().ToList())
             {
@@ -7653,7 +7650,8 @@ namespace VPM
             }
             else
             {
-                var newManageItem = new MenuItem { Header = "🕹️ 管理播放列表…" };
+                var newManageItem = new MenuItem { Name = "ManagePlaylistsAction" };
+                newManageItem.SetResourceReference(MenuItem.HeaderProperty, "Ui.ManagePlaylists");
                 newManageItem.Click += ManagePlaylists_Click;
                 addToPlaylistMenuItem.Items.Add(newManageItem);
             }
@@ -7692,7 +7690,7 @@ namespace VPM
 
                 var moreMenuItem = new MenuItem
                 {
-                    Header = $"更多…（{remainingCount}）"
+                    Header = (UiText.IsChinese ? $"更多…（{remainingCount}）" : $"More... ({remainingCount})")
                 };
 
                 // Put the remaining playlists into a submenu so the top-level menu doesn't get too tall
@@ -7722,7 +7720,7 @@ namespace VPM
             var selectedPackages = PackageDataGrid?.SelectedItems?.Cast<PackageItem>().ToList();
             if (selectedPackages == null || selectedPackages.Count == 0)
             {
-                DarkMessageBox.Show("未选择资源包。", "添加到播放列表",
+                DarkMessageBox.Show(UiText.Get("NoPackagesSelected2"), UiText.Get("AddToPlaylist2"),
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
@@ -7755,7 +7753,7 @@ namespace VPM
             {
                 DarkMessageBox.Show(
                     $"No packages were added. They may already be in the playlist: {playlist.Name}",
-                    "添加到播放列表",
+                    UiText.Get("AddToPlaylist2"),
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
             }
@@ -7799,7 +7797,7 @@ namespace VPM
             var destination = tag.Destination;
             if (destination == null || string.IsNullOrEmpty(destination.Path))
             {
-                DarkMessageBox.Show("Invalid destination configuration.", "错误",
+                DarkMessageBox.Show("Invalid destination configuration.", UiText.Get("Error"),
                     MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
@@ -7837,14 +7835,14 @@ namespace VPM
                 }
                 catch (Exception ex)
                 {
-                    DarkMessageBox.Show($"Destination folder is not writable: {ex.Message}", "错误",
+                    DarkMessageBox.Show($"Destination folder is not writable: {ex.Message}", UiText.Get("Error"),
                         MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
             }
             catch (Exception ex)
             {
-                DarkMessageBox.Show($"Cannot access destination folder: {ex.Message}", "错误",
+                DarkMessageBox.Show($"Cannot access destination folder: {ex.Message}", UiText.Get("Error"),
                     MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
@@ -7857,14 +7855,14 @@ namespace VPM
             var selectedPackages = PackageDataGrid?.SelectedItems?.Cast<PackageItem>().ToList();
             if (selectedPackages == null || selectedPackages.Count == 0)
             {
-                DarkMessageBox.Show("未选择资源包。", "移动到",
+                DarkMessageBox.Show(UiText.Get("NoPackagesSelected2"), UiText.Get("MoveTo2"),
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
             if (IsAnyPackageBaManaged(selectedPackages))
             {
-                DarkMessageBox.Show("由 BrowserAssist 管理时不可用。", "移动到",
+                DarkMessageBox.Show(UiText.Get("DisabledWhileBrowserAssistIsManagingPackages2"), UiText.Get("MoveTo2"),
                     MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
@@ -7880,8 +7878,8 @@ namespace VPM
             {
                 // Confirm the operation
                 var confirmResult = DarkMessageBox.Show(
-                    $"移动到 {destination.Name}\n{destination.Path}\n\n{packageSummary}",
-                    "确认移动",
+                    (UiText.IsChinese ? $"移动到 {destination.Name}\n{destination.Path}\n\n{packageSummary}" : $"Move to: {destination.Name}\n{destination.Path}\n\n{packageSummary}"),
+                    UiText.Get("ConfirmMove"),
                     MessageBoxButton.YesNo,
                     MessageBoxImage.Question);
 
@@ -8227,11 +8225,11 @@ namespace VPM
                     // - Always show an error dialog when at least one move failed.
                     if (failureCount > 0)
                     {
-                        DarkMessageBox.Show(summaryMessage, "移动完成", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        DarkMessageBox.Show(summaryMessage, UiText.Get("MoveOperationComplete"), MessageBoxButton.OK, MessageBoxImage.Warning);
                     }
                     else if (!suppressDialogs)
                     {
-                        DarkMessageBox.Show(summaryMessage, "移动完成", MessageBoxButton.OK, MessageBoxImage.Information);
+                        DarkMessageBox.Show(summaryMessage, UiText.Get("MoveOperationComplete"), MessageBoxButton.OK, MessageBoxImage.Information);
                     }
                 }
                 
@@ -8256,7 +8254,7 @@ namespace VPM
             catch (Exception ex)
             {
                 SetStatus($"Error during move operation: {ex.Message}");
-                DarkMessageBox.Show($"Error during move operation: {ex.Message}", "错误",
+                DarkMessageBox.Show($"Error during move operation: {ex.Message}", UiText.Get("Error"),
                     MessageBoxButton.OK, MessageBoxImage.Error);
                 System.Diagnostics.Debug.WriteLine($"Move operation error: {ex}");
             }

@@ -42,12 +42,12 @@ namespace VPM.Services
         public static void Validate(string root, string folder)
         {
             if (!Path.IsPathFullyQualified(folder) || !Directory.Exists(folder))
-                throw new DirectoryNotFoundException($"找不到仓库，请检查磁盘连接或重新选择目录。\n{folder}");
+                throw new DirectoryNotFoundException((UiText.IsChinese ? $"找不到仓库，请检查磁盘连接或重新选择目录。\n{folder}" : $"Repository not found. Check the drive or select a different folder.\n{folder}"));
             if (Path.GetPathRoot(folder) == folder)
-                throw new IOException("请选择存放 VAR 的文件夹，不能使用整个磁盘。");
+                throw new IOException(UiText.Get("SelectAFolderForVARFilesNotAn"));
             foreach (var name in new[] { "AddonPackages", "ArchivedPackages", "InvalidPackages", "DeletedPackages" })
                 if (Overlaps(folder, Path.Combine(root, name)))
-                    throw new IOException($"仓库不能与 {name} 相同或互相包含。");
+                    throw new IOException((UiText.IsChinese ? $"仓库不能与 {name} 相同或互相包含。" : $"The repository and {name} must be separate folders with no overlap."));
             using var entries = Directory.EnumerateFileSystemEntries(folder).GetEnumerator();
             entries.MoveNext();
         }

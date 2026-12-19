@@ -150,7 +150,7 @@ namespace VPM.Windows
             {
                 resource.InLibrary = status.InLibrary;
                 resource.UpdateAvailable = status.UpdateAvailable;
-                resource.UpdateMessage = status.UpdateAvailable ? "有可用更新" : null;
+                resource.UpdateMessage = status.UpdateAvailable ? UiText.Get("UpdateAvailable2") : null;
                 ApplyDependencyStatus(resource, depStatus);
                 resource.CardDownloadStatusReady = true;
             }), DispatcherPriority.Normal).Task.ConfigureAwait(false);
@@ -473,7 +473,7 @@ namespace VPM.Windows
                     
                     // Show as "正在更新…" instead of "正在加载…"
                     IsLoading = false; 
-                    StatusText = "正在更新…";
+                    StatusText = UiText.Get("Updating");
                 }
 
                 await filterTask;
@@ -531,7 +531,7 @@ namespace VPM.Windows
         {
             try
             {
-                StatusText = "正在加载筛选项…";
+                StatusText = UiText.Get("LoadingFilterOptions");
                 var result = await _hubService.GetFilterOptionsResultAsync();
 
                 if (!result.Success)
@@ -566,11 +566,11 @@ namespace VPM.Windows
                     SortSecondaryOptions.Add(s);
 
                 if (result.Success)
-                    StatusText = "就绪";
+                    StatusText = UiText.Get("Ready");
             }
             catch (Exception ex)
             {
-                StatusText = $"加载筛选条件失败 {ex.Message}";
+                StatusText = (UiText.IsChinese ? $"加载筛选条件失败 {ex.Message}" : $"Error loading filter options: {ex.Message}");
             }
         }
 
@@ -626,7 +626,7 @@ namespace VPM.Windows
                 var showOverlay = (explicitSearch && !suppressOverlay) || (!_hasLoadedResultsOnce && !suppressOverlay) || HasError;
                 
                 IsLoading = showOverlay;
-                StatusText = showOverlay ? "正在加载…" : "正在更新…";
+                StatusText = showOverlay ? UiText.Get("Loading") : UiText.Get("Updating");
 
                 var searchParams = BuildSearchParams();
 
@@ -673,7 +673,7 @@ namespace VPM.Windows
                     
                     if (!IsLoading)
                     {
-                        StatusText = "已是最新";
+                        StatusText = UiText.Get("UpToDate");
                     }
                 }
                 else
@@ -750,7 +750,7 @@ namespace VPM.Windows
                                 {
                                     resource.InLibrary = status.InLibrary;
                                     resource.UpdateAvailable = status.UpdateAvailable;
-                                    resource.UpdateMessage = status.UpdateAvailable ? "有可用更新" : null;
+                                    resource.UpdateMessage = status.UpdateAvailable ? UiText.Get("UpdateAvailable2") : null;
                                     ApplyDependencyStatus(resource, depStatus);
                                     resource.CardDownloadStatusReady = true;
                                 }), DispatcherPriority.Background).Task.ConfigureAwait(false);

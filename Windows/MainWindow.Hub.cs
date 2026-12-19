@@ -45,7 +45,7 @@ namespace VPM
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Failed to open Hub Browser:\n\n{ex.Message}", "错误",
+                MessageBox.Show($"Failed to open Hub Browser:\n\n{ex.Message}", UiText.Get("Error"),
                     MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }

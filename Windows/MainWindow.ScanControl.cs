@@ -41,17 +41,17 @@ namespace VPM
             if (StatusScanModeText != null)
             {
                 if (!whitelist)
-                    StatusScanModeText.Text = "扫描方式为移动文件";
+                    StatusScanModeText.Text = UiText.Get("ScanFileMove");
                 else if (_scanControl.Whitelist?.Enabled == true)
-                    StatusScanModeText.Text = "扫描方式为白名单";
+                    StatusScanModeText.Text = UiText.Get("ScanWhitelist");
                 else
-                    StatusScanModeText.Text = "扫描已关闭";
+                    StatusScanModeText.Text = UiText.Get("ScanOff");
             }
 
             if (StatusScanApplyText != null)
             {
                 StatusScanApplyText.Visibility = whitelist && vamRunning ? Visibility.Visible : Visibility.Collapsed;
-                StatusScanApplyText.Text = "下次启动生效";
+                StatusScanApplyText.Text = UiText.Get("AppliesNextLaunch");
             }
 
             if (StatusScanBudgetText != null)
@@ -98,8 +98,8 @@ namespace VPM
             }
 
             var confirm = DarkMessageBox.Show(
-                $"白名单模式将包保存在 AddonPackages 中。\n\n现在将 AllPackages 中的 {parked:N0} 个包移入 AddonPackages 吗？此操作只需执行一次。",
-                "合并仓库",
+                (UiText.IsChinese ? $"白名单模式将包保存在 AddonPackages 中。\n\n现在将 AllPackages 中的 {parked:N0} 个包移入 AddonPackages 吗？此操作只需执行一次。" : $"Whitelist mode keeps packages in AddonPackages.\n\nMove {parked:N0} package(s) from AllPackages into AddonPackages now? Required once."),
+                UiText.Get("ConsolidateLibrary"),
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Question);
             if (confirm != MessageBoxResult.Yes)
@@ -109,7 +109,7 @@ namespace VPM
                 return false;
             }
 
-            ShowMainTableLoading("正在将包移入 AddonPackages…", parked);
+            ShowMainTableLoading(UiText.Get("MovingPackagesIntoAddonPackages"), parked);
             try
             {
                 var progress = new Progress<(int done, int total, string name)>(p =>
@@ -137,13 +137,13 @@ namespace VPM
             {
                 var report = _scanControl.Include(keys, exclusive, withDeps);
                 ApplyWhitelistStatusesToUi();
-                SetStatus(withDeps ? "已将包及其依赖加入扫描列表" : "已加入扫描列表");
+                SetStatus(withDeps ? UiText.Get("AddedToScanSetDeps") : UiText.Get("AddedToScanSet"));
                 ReportWhitelistProblems(report);
                 return true;
             }
             catch (Exception ex)
             {
-                DarkMessageBox.Show(ex.Message, "扫描列表", MessageBoxButton.OK, MessageBoxImage.Warning);
+                DarkMessageBox.Show(ex.Message, UiText.Get("ScanSet"), MessageBoxButton.OK, MessageBoxImage.Warning);
                 return true;
             }
         }
@@ -162,7 +162,7 @@ namespace VPM
             {
                 var report = _scanControl.Include(packageNames, exclusive: false, withDeps: true);
                 ApplyWhitelistStatusesToUi();
-                SetStatus("已将包及其依赖加入扫描列表");
+                SetStatus(UiText.Get("AddedToScanSetDeps"));
                 if (interactive)
                     ReportWhitelistProblems(report);
                 return (true, missingCount);
@@ -170,8 +170,8 @@ namespace VPM
             catch (Exception ex)
             {
                 if (interactive)
-                    DarkMessageBox.Show(ex.Message, "扫描列表", MessageBoxButton.OK, MessageBoxImage.Warning);
-                SetStatus("扫描列表更新失败");
+                    DarkMessageBox.Show(ex.Message, UiText.Get("ScanSet"), MessageBoxButton.OK, MessageBoxImage.Warning);
+                SetStatus(UiText.Get("ScanSetUpdateFailed"));
                 return (false, missingCount);
             }
         }
@@ -245,12 +245,12 @@ namespace VPM
             {
                 _scanControl.Exclude(keys);
                 ApplyWhitelistStatusesToUi();
-                SetStatus("已从扫描列表移除");
+                SetStatus(UiText.Get("RemovedFromScanSet"));
                 return true;
             }
             catch (Exception ex)
             {
-                DarkMessageBox.Show(ex.Message, "扫描列表", MessageBoxButton.OK, MessageBoxImage.Warning);
+                DarkMessageBox.Show(ex.Message, UiText.Get("ScanSet"), MessageBoxButton.OK, MessageBoxImage.Warning);
                 return true;
             }
         }
@@ -346,7 +346,7 @@ namespace VPM
             }
             catch (Exception ex)
             {
-                DarkMessageBox.Show(ex.Message, "扫描列表", MessageBoxButton.OK, MessageBoxImage.Warning);
+                DarkMessageBox.Show(ex.Message, UiText.Get("ScanSet"), MessageBoxButton.OK, MessageBoxImage.Warning);
                 return true;
             }
         }
@@ -395,7 +395,7 @@ namespace VPM
             if (!Enum.TryParse<ScanControlMode>(tag, out var mode)) return;
             if (mode != ScanControlMode.FileMove && !string.IsNullOrEmpty(_settingsManager.Settings.VarRepositoryFolder))
             {
-                MessageBox.Show(this, "自定义仓库使用文件移动模式。使用白名单前，请先恢复默认仓库。", "扫描模式");
+                MessageBox.Show(this, UiText.Get("CustomRepositoriesUseFileMoveModeRestoreThe"), UiText.Get("ScanMode"));
                 return;
             }
             _settingsManager.Settings.ScanControlMode = mode;
@@ -412,7 +412,7 @@ namespace VPM
             EnsureScanControl();
             if (_scanControl?.IsWhitelistMode != true)
             {
-                DarkMessageBox.Show("此功能需要安装 VPB 并启用白名单模式。", "加入扫描列表", MessageBoxButton.OK, MessageBoxImage.Information);
+                DarkMessageBox.Show(UiText.Get("PromoteNeedsWhitelistModeVPBInstalled"), UiText.Get("Promote"), MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
@@ -424,7 +424,7 @@ namespace VPM
             }
             catch (Exception ex)
             {
-                DarkMessageBox.Show("读取 VPB 数据库失败 " + ex.Message, "加入扫描列表", MessageBoxButton.OK, MessageBoxImage.Warning);
+                DarkMessageBox.Show(UiText.Get("CouldNotReadVPBDatabase") + ex.Message, UiText.Get("Promote"), MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -437,15 +437,15 @@ namespace VPM
 
             if (hot.Count == 0)
             {
-                DarkMessageBox.Show("扫描列表以外没有按需加载的记录。", "加入扫描列表", MessageBoxButton.OK, MessageBoxImage.Information);
+                DarkMessageBox.Show(UiText.Get("NoOnDemandHitsOutsideTheScanSet"), UiText.Get("Promote"), MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
             var preview = string.Join("\n", hot.Take(12).Select(r => $"{r.Uid}  ×{r.OnDemandHits}"));
             if (hot.Count > 12) preview += $"\n… and {hot.Count - 12} more";
             var result = DarkMessageBox.Show(
-                $"将 {hot.Count} 个经常按需加载的包加入扫描列表吗？\n\n{preview}",
-                "加入扫描列表",
+                (UiText.IsChinese ? $"将 {hot.Count} 个经常按需加载的包加入扫描列表吗？\n\n{preview}" : $"Promote {hot.Count} frequently on-demand package(s) into the scan set?\n\n{preview}"),
+                UiText.Get("PromoteToScanSet"),
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Question);
             if (result != MessageBoxResult.Yes) return;
@@ -460,12 +460,12 @@ namespace VPM
             EnsureScanControl();
             if (_scanControl?.IsWhitelistMode != true)
             {
-                DarkMessageBox.Show("加入场景需要安装 VPB 并启用白名单模式。", "扫描列表", MessageBoxButton.OK, MessageBoxImage.Information);
+                DarkMessageBox.Show(UiText.Get("SceneIncludeNeedsWhitelistModeVPBInstalled"), UiText.Get("ScanSet"), MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
             if (ScenesDataGrid?.SelectedItem is not SceneItem scene)
             {
-                DarkMessageBox.Show("请先选择场景。", "扫描列表", MessageBoxButton.OK, MessageBoxImage.Information);
+                DarkMessageBox.Show(UiText.Get("SelectASceneFirst"), UiText.Get("ScanSet"), MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
             var key = scene.SourcePackage;
@@ -473,7 +473,7 @@ namespace VPM
                 key = Path.GetFileNameWithoutExtension(scene.FilePath);
             if (string.IsNullOrWhiteSpace(key))
             {
-                DarkMessageBox.Show("Could not resolve the scene's package UID.", "扫描列表", MessageBoxButton.OK, MessageBoxImage.Warning);
+                DarkMessageBox.Show("Could not resolve the scene's package UID.", UiText.Get("ScanSet"), MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
             try
@@ -485,7 +485,7 @@ namespace VPM
             }
             catch (Exception ex)
             {
-                DarkMessageBox.Show(ex.Message, "扫描列表", MessageBoxButton.OK, MessageBoxImage.Warning);
+                DarkMessageBox.Show(ex.Message, UiText.Get("ScanSet"), MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
 
@@ -493,20 +493,20 @@ namespace VPM
         {
             if (ScenesDataGrid?.SelectedItem is not SceneItem scene)
             {
-                DarkMessageBox.Show("请先选择场景。", "在 VaM 中加载", MessageBoxButton.OK, MessageBoxImage.Information);
+                DarkMessageBox.Show(UiText.Get("SelectASceneFirst"), UiText.Get("LoadInVaM"), MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
             var root = _settingsManager?.Settings?.SelectedFolder ?? _selectedFolder;
             var path = VpbScenePath.ToSceneValue(root, scene.FilePath) ?? scene.Name;
             if (string.IsNullOrEmpty(path))
             {
-                DarkMessageBox.Show("无法解析 VPB 支持的场景路径。", "在 VaM 中加载", MessageBoxButton.OK, MessageBoxImage.Warning);
+                DarkMessageBox.Show(UiText.Get("CouldNotResolveAScenePathVPBUnderstands"), UiText.Get("LoadInVaM"), MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
             if (!VpbCompanionClient.TryLoadScene(path))
-                DarkMessageBox.Show("未连接 VaM。请先运行已安装 VPB 的 VaM。", "在 VaM 中加载", MessageBoxButton.OK, MessageBoxImage.Information);
+                DarkMessageBox.Show(UiText.Get("VaMNotConnectedSceneLoadNeedsARunning"), UiText.Get("LoadInVaM"), MessageBoxButton.OK, MessageBoxImage.Information);
             else
-                SetStatus("已请求 VaM 加载场景");
+                SetStatus(UiText.Get("AskedVaMToLoadScene"));
         }
     }
 }

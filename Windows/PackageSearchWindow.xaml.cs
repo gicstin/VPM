@@ -76,7 +76,7 @@ namespace VPM
             ResultsDataGrid.ItemsSource = _searchResults;
 
             // Set initial title
-            Title = "资源包下载 - 就绪";
+            Title = UiText.Get("PackageDownloadsReady");
 
             // Apply dark title bar
             SourceInitialized += (s, e) => ApplyDarkTitleBar();
@@ -1079,20 +1079,20 @@ namespace VPM
                             item.IsDownloading = true;
                             item.StatusText = "Queued";
                             item.StatusColor = "#FFA500"; // Orange
-                            item.ProgressText = "排队中…";
+                            item.ProgressText = UiText.Get("WaitingInQueue");
                             item.ProgressVisibility = Visibility.Visible;
                         }
                         else
                         {
-                            item.StatusText = "已加入队列";
+                            item.StatusText = UiText.Get("AlreadyQueued");
                             item.StatusColor = "#9E9E9E"; // Gray
                         }
                     }
                     else
                     {
-                        item.StatusText = "✗ 未找到";
+                        item.StatusText = UiText.Get("NotFound");
                         item.StatusColor = "#F44336"; // Red
-                        item.ProgressText = "数据库中没有此包";
+                        item.ProgressText = UiText.Get("PackageNotInDatabase");
                     }
                 }
                 
@@ -1147,7 +1147,7 @@ namespace VPM
                     result.IsDownloading = false;
                     result.StatusText = "✓ Completed";
                     result.StatusColor = "#4CAF50"; // Green
-                    result.ProgressText = "下载完成";
+                    result.ProgressText = UiText.Get("DownloadCompletedSuccessfully");
                     result.ProgressVisibility = Visibility.Collapsed;
                     result.Location = e.FilePath;
                     result.LocalPackageName = Path.GetFileNameWithoutExtension(e.FilePath);
@@ -1245,12 +1245,12 @@ namespace VPM
                     if (updateDatabase)
                     {
                         // Update database using the main window's method
-                        SetStatus("正在更新资源包数据库…");
+                        SetStatus(UiText.Get("UpdatingPackageDatabase"));
                         bool success = await _updateDatabaseCallback();
                         
                         if (!success)
                         {
-                            SetStatus("数据库更新失败");
+                            SetStatus(UiText.Get("DatabaseUpdateFailed"));
                             return; // Don't proceed with search
                         }
                         
@@ -1281,7 +1281,7 @@ namespace VPM
             {
                 HideLocalCheckBox.IsChecked = false;
             }
-            SetStatus("就绪");
+            SetStatus(UiText.Get("Ready"));
             UpdateDownloadButtons();
         }
 
@@ -1294,11 +1294,11 @@ namespace VPM
 
                 DownloadMissingButton.Content = missingCount > 0 
                     ? $"Download Missing ({missingCount})" 
-                    : "下载缺失项";
+                    : UiText.Get("DownloadMissing");
                 
                 DownloadSelectedButton.Content = selectedCount > 0 
                     ? $"Download Selected ({selectedCount})" 
-                    : "下载所选项";
+                    : UiText.Get("DownloadSelected2");
                     
                 DownloadMissingButton.IsEnabled = missingCount > 0;
                 DownloadSelectedButton.IsEnabled = selectedCount > 0;
@@ -1341,7 +1341,7 @@ namespace VPM
                             result.IsDownloading = true;
                             result.StatusText = "Queued";
                             result.StatusColor = "#FFA500"; // Orange
-                            result.ProgressText = "排队中…";
+                            result.ProgressText = UiText.Get("WaitingInQueue");
                             result.ProgressVisibility = Visibility.Visible;
                         }
                     }
@@ -1384,7 +1384,7 @@ namespace VPM
             if (!missingPackages.Any())
             {
                 CustomMessageBox.Show("No missing packages available for download.",
-                    "下载缺失项", MessageBoxButton.OK, MessageBoxImage.Information);
+                    UiText.Get("DownloadMissing"), MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
@@ -1444,7 +1444,7 @@ namespace VPM
                             result.IsDownloading = true;
                             result.StatusText = "Queued";
                             result.StatusColor = "#FFA500"; // Orange
-                            result.ProgressText = "排队中…";
+                            result.ProgressText = UiText.Get("WaitingInQueue");
                             result.ProgressVisibility = Visibility.Visible;
                         }
                     }
@@ -1475,7 +1475,7 @@ namespace VPM
                     result.IsDownloading = false;
                     result.StatusText = "Cancelled";
                     result.StatusColor = "#9E9E9E"; // Gray
-                    result.ProgressText = "用户已取消";
+                    result.ProgressText = UiText.Get("CancelledByUser");
                     result.ProgressVisibility = Visibility.Collapsed;
                     
                     string action = cancelledActive ? "Cancelled active download" : "Removed from queue";
@@ -1505,7 +1505,7 @@ namespace VPM
                 result.IsDownloading = false;
                 result.StatusText = "Cancelled";
                 result.StatusColor = "#9E9E9E"; // Gray
-                result.ProgressText = "用户已取消";
+                result.ProgressText = UiText.Get("CancelledByUser");
                 result.ProgressVisibility = Visibility.Collapsed;
             }
             

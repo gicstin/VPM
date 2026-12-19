@@ -80,24 +80,24 @@ namespace VPM
                         return;
                     }
                     
-                    SetStatus("正在检查资源包更新…");
+                    SetStatus(UiText.Get("CheckingForPackageUpdates"));
                 
                 // Load package source (local links.txt or Hub resources)
                 var sourceLoaded = await _updateChecker.LoadPackageSourceAsync();
                 if (!sourceLoaded)
                 {
-                    SetStatus("加载更新来源失败");
+                    SetStatus(UiText.Get("FailedToLoadPackageSourceForUpdateChecking"));
                     return;
                 }
                 
                 // Show which source is being used
                 if (_updateChecker.IsUsingLocalLinks)
                 {
-                    SetStatus("正在通过本地 links.txt 检查更新…");
+                    SetStatus(UiText.Get("CheckingForUpdatesUsingLocalLinksTxt"));
                 }
                 else
                 {
-                    SetStatus("正在通过 Hub 检查资源包更新…");
+                    SetStatus(UiText.Get("CheckingForUpdatesUsingHubResources"));
                 }
                 
                 // CRITICAL FIX: Use the UNFILTERED package metadata, not the filtered UI collection!
@@ -156,7 +156,7 @@ namespace VPM
                 
                 if (onDiskPackages.Count == 0)
                 {
-                    SetStatus("没有需要检查更新的包");
+                    SetStatus(UiText.Get("NoPackagesToCheckForUpdates"));
                     return;
                 }
                 
@@ -183,11 +183,11 @@ namespace VPM
                     // Report when the background update check has completed.
                     if (_updateCount > 0)
                     {
-                        var sourceInfo = _updateChecker.IsUsingLocalLinks ? "（来自 links.txt）" : "（来自 Hub）";
-                        SetStatus($"发现 {_updateCount} 个可更新的包{sourceInfo}");
+                        var sourceInfo = _updateChecker.IsUsingLocalLinks ? UiText.Get("FromLinksTxt") : UiText.Get("FromHub");
+                        SetStatus((UiText.IsChinese ? $"发现 {_updateCount} 个可更新的包{sourceInfo}" : $"Found {_updateCount} package update(s) available{sourceInfo}"));
                     }
-                    else if (StatusText?.Text?.StartsWith("正在通过") == true)
-                        SetStatus("就绪");
+                    else if (StatusText?.Text?.StartsWith(UiText.Get("CheckingForUpdatesUsing")) == true)
+                        SetStatus(UiText.Get("Ready"));
                 }
                 finally
                 {
@@ -197,7 +197,7 @@ namespace VPM
             }
             catch (Exception)
             {
-                SetStatus("检查更新失败");
+                SetStatus(UiText.Get("ErrorCheckingForUpdates"));
             }
         }
         
@@ -312,7 +312,7 @@ namespace VPM
             try
             {
                 // Button removed from menu - this method is kept for compatibility
-                SetStatus("正在检查更新…");
+                SetStatus(UiText.Get("CheckingForUpdates2"));
                 await CheckForPackageUpdatesAsync();
                 
                 // If no updates found, return early
@@ -324,8 +324,8 @@ namespace VPM
                 // Otherwise, button shows results - open downloads window if updates available
                 if (_availableUpdatePackages == null || _availableUpdatePackages.Count == 0)
                 {
-                    CustomMessageBox.Show("没有可用更新。",
-                        "没有更新", MessageBoxButton.OK, MessageBoxImage.Information);
+                    CustomMessageBox.Show(UiText.Get("NoUpdatesAvailable"),
+                        UiText.Get("NoUpdates"), MessageBoxButton.OK, MessageBoxImage.Information);
                     return;
                 }
                 
@@ -333,8 +333,8 @@ namespace VPM
                 if (string.IsNullOrEmpty(_selectedFolder))
                 {
                     CustomMessageBox.Show(
-                        "请先选择 VaM 根目录。",
-                        "未选择目录",
+                        UiText.Get("PleaseSelectAVAMRootFolderFirst"),
+                        UiText.Get("NoFolderSelected"),
                         MessageBoxButton.OK,
                         MessageBoxImage.Information);
                     return;
@@ -409,7 +409,7 @@ namespace VPM
             catch (Exception ex)
             {
                 CustomMessageBox.Show($"Error opening downloads window: {ex.Message}", 
-                    "错误", MessageBoxButton.OK, MessageBoxImage.Error);
+                    UiText.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         

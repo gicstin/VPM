@@ -1,7 +1,7 @@
 ﻿<Window x:Class="VPM.FirstLaunchSetup"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="欢迎使用 VPM"
+        Title="{DynamicResource Ui.WelcomeToVPM}"
         Height="500" Width="700"
         WindowStartupLocation="CenterScreen"
         ResizeMode="NoResize"
@@ -83,12 +83,12 @@
             <!-- Header -->
             <Border Grid.Row="0" Background="#0078D4" CornerRadius="8,8,0,0" Padding="30,25">
                 <StackPanel>
-                    <TextBlock Text="🎮 欢迎使用 VPM"
+                    <TextBlock Text="{DynamicResource Ui.WelcomeToVPM2}"
                              FontSize="28" 
                              FontWeight="Bold" 
                              Foreground="White"
                              HorizontalAlignment="Center"/>
-                    <TextBlock Text="先设置 VaM 目录"
+                    <TextBlock Text="{DynamicResource Ui.LetSGetYouSetUpInSeconds}"
                              FontSize="14" 
                              Foreground="#E0E0E0"
                              HorizontalAlignment="Center"
@@ -111,12 +111,12 @@
                             CornerRadius="8" 
                             Padding="20">
                         <StackPanel>
-                            <TextBlock Text="✅ 已检测到游戏目录"
+                            <TextBlock Text="{DynamicResource Ui.GameFolderDetected}"
                                      FontSize="18" 
                                      FontWeight="Bold" 
                                      Foreground="#66BB6A"
                                      Margin="0,0,0,10"/>
-                            <TextBlock Text="当前程序就在你的 VaM 游戏目录中。"
+                            <TextBlock Text="{DynamicResource Ui.WeFoundThatThisApplicationIsAlreadyInside}"
                                      FontSize="13" 
                                      Foreground="#CCCCCC"
                                      TextWrapping="Wrap"
@@ -127,7 +127,7 @@
                                      Foreground="#A5D6A7"
                                      TextWrapping="Wrap"
                                      Margin="0,0,0,12"/>
-                            <Button Content="✅ 使用此路径"
+                            <Button Content="{DynamicResource Ui.UseThisPath}"
                                   Style="{StaticResource ModernButton}"
                                   Background="#4CAF50"
                                   HorizontalAlignment="Center"
@@ -136,7 +136,7 @@
                         </StackPanel>
                     </Border>
 
-                    <TextBlock Text="或"
+                    <TextBlock Text="{DynamicResource Ui.OR}"
                              FontSize="14" 
                              FontWeight="Bold" 
                              Foreground="#666666"
@@ -153,20 +153,20 @@
                             Padding="25">
                         <StackPanel>
                             <TextBlock x:Name="ManualSelectionTitle"
-                                     Text="📁 选择游戏目录"
+                                     Text="{DynamicResource Ui.ChooseYourGameFolder}"
                                      FontSize="18" 
                                      FontWeight="Bold" 
                                      Foreground="#FFFFFF"
                                      HorizontalAlignment="Center"
                                      Margin="0,0,0,15"/>
-                            <TextBlock Text="请选择包含 VaM.exe 和 AddonPackages 的目录"
+                            <TextBlock Text="{DynamicResource Ui.SelectTheFolderThatContainsVaMExeAnd}"
                                      FontSize="13" 
                                      Foreground="#AAAAAA"
                                      TextWrapping="Wrap"
                                      HorizontalAlignment="Center"
                                      TextAlignment="Center"
                                      Margin="0,0,0,20"/>
-                            <Button Content="📁 浏览游戏目录"
+                            <Button Content="{DynamicResource Ui.BrowseForGameFolder}"
                                   Style="{StaticResource SecondaryButton}"
                                   HorizontalAlignment="Center"
                                   MinWidth="220"
@@ -182,7 +182,7 @@
                                   Margin="0,20,0,0"
                                   Visibility="Collapsed">
                                 <StackPanel>
-                                    <TextBlock Text="所选路径"
+                                    <TextBlock Text="{DynamicResource Ui.SelectedPath}"
                                              FontSize="11" 
                                              Foreground="#AAAAAA"
                                              Margin="0,0,0,5"/>
@@ -207,14 +207,14 @@
                     Padding="30,20">
                 <Grid>
                     <Button x:Name="ContinueButton"
-                          Content="继续 →"
+                          Content="{DynamicResource Ui.Continue2}"
                           Style="{StaticResource ModernButton}"
                           HorizontalAlignment="Right"
                           MinWidth="140"
                           IsEnabled="False"
                           Click="Continue_Click"/>
                     <TextBlock x:Name="StatusText"
-                             Text="请选择 VaM 游戏目录以继续"
+                             Text="{DynamicResource Ui.PleaseSelectYourVaMGameFolderToContinue}"
                              FontSize="12"
                              Foreground="#AAAAAA"
                              VerticalAlignment="Center"

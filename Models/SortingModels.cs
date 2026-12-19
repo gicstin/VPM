@@ -8,39 +8,39 @@ namespace VPM.Models
     /// </summary>
     public enum PackageSortOption
     {
-        [Description("名称")]
+        [Description("Name")]
         Name,
-        [Description("日期")]
+        [Description("Date")]
         Date,
-        [Description("大小")]
+        [Description("Size")]
         Size,
-        [Description("依赖项")]
+        [Description("Dependencies")]
         Dependencies,
-        [Description("引用方")]
+        [Description("Dependents")]
         Dependents,
-        [Description("状态")]
+        [Description("Status")]
         Status,
-        [Description("变形")]
+        [Description("Morphs")]
         Morphs,
-        [Description("毛发")]
+        [Description("Hair")]
         Hair,
-        [Description("服装")]
+        [Description("Clothing")]
         Clothing,
-        [Description("场景")]
+        [Description("Scenes")]
         Scenes,
-        [Description("外观")]
+        [Description("Looks")]
         Looks,
-        [Description("姿势")]
+        [Description("Poses")]
         Poses,
-        [Description("资产")]
+        [Description("Assets")]
         Assets,
-        [Description("脚本")]
+        [Description("Scripts")]
         Scripts,
-        [Description("插件")]
+        [Description("Plugins")]
         Plugins,
-        [Description("子场景")]
+        [Description("SubScenes")]
         SubScenes,
-        [Description("皮肤")]
+        [Description("Skins")]
         Skins
     }
 
@@ -49,15 +49,15 @@ namespace VPM.Models
     /// </summary>
     public enum SceneSortOption
     {
-        [Description("名称")]
+        [Description("Name")]
         Name,
-        [Description("日期")]
+        [Description("Date")]
         Date,
-        [Description("大小")]
+        [Description("Size")]
         Size,
-        [Description("依赖项")]
+        [Description("Dependencies")]
         Dependencies,
-        [Description("原子数")]
+        [Description("Atoms")]
         Atoms
     }
 
@@ -66,17 +66,17 @@ namespace VPM.Models
     /// </summary>
     public enum PresetSortOption
     {
-        [Description("名称")]
+        [Description("Name")]
         Name,
-        [Description("日期")]
+        [Description("Date")]
         Date,
-        [Description("大小")]
+        [Description("Size")]
         Size,
-        [Description("分类")]
+        [Description("Category")]
         Category,
-        [Description("子目录")]
+        [Description("Subfolder")]
         Subfolder,
-        [Description("状态")]
+        [Description("Status")]
         Status
     }
 
@@ -85,9 +85,9 @@ namespace VPM.Models
     /// </summary>
     public enum DependencySortOption
     {
-        [Description("名称")]
+        [Description("Name")]
         Name,
-        [Description("状态")]
+        [Description("Status")]
         Status
     }
 
@@ -96,9 +96,9 @@ namespace VPM.Models
     /// </summary>
     public enum FilterSortOption
     {
-        [Description("名称")]
+        [Description("Name")]
         Name,
-        [Description("数量")]
+        [Description("Count")]
         Count
     }
 
@@ -153,7 +153,8 @@ namespace VPM.Models
         {
             var field = value.GetType().GetField(value.ToString());
             var attribute = (DescriptionAttribute)Attribute.GetCustomAttribute(field, typeof(DescriptionAttribute));
-            return attribute?.Description ?? value.ToString();
+            var name = attribute?.Description ?? value.ToString();
+            return LocalizedLabelConverter.Label(name);
         }
 
         public static string GetDisplayText(this Enum value, bool isAscending)

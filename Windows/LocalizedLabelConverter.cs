@@ -5,9 +5,9 @@ using System.Windows.Data;
 namespace VPM
 {
     // Keep the original filter keys for selection, sorting and persisted settings.
-    public sealed class ChineseLabels : IMultiValueConverter, IValueConverter
+    public sealed class LocalizedLabelConverter : IMultiValueConverter, IValueConverter
     {
-        public static string Label(string key) => key switch
+        public static string Label(string key) => !UiText.IsChinese ? key : key switch
         {
             "Packages" => "资源包", "Custom" => "自定义", "Presets" => "预设",
             "Loaded" => "已加载", "Available" => "可用", "Archived" => "已归档",
@@ -38,6 +38,9 @@ namespace VPM
             "Most Loved" or "Most Liked" => "最受欢迎", "Title" => "标题", "Creator" => "作者",
             "Untagged" => "无标签", "No hub category" => "无 Hub 分类", "No hub tags" => "无 Hub 标签",
             "Unmatched" => "未匹配",
+            "Name" => "名称", "Date" => "日期", "Size" => "大小", "Dependencies" => "依赖项",
+            "Dependents" => "引用方", "Status" => "状态", "Count" => "数量", "Atoms" => "原子数",
+            "Category" => "分类", "Subfolder" => "子目录",
             _ => key
         };
 
@@ -49,7 +52,9 @@ namespace VPM
 
         public object Convert(object[] values, Type type, object parameter, CultureInfo culture)
         {
-            if (values[0] is not string text) return values[0];
+            if (values[0] is Models.PackageItem package) return package.MetadataLine;
+            if (!UiText.IsChinese || values[0] is not string text) return values[0];
+            if (parameter is "Hub") return Label(text);
             if (values[1] is "VpbLookFilterList" or "VpbTagFilterList" or "VpbHubTagFilterList" or "VpbHubCategoryFilterList")
             {
                 var index = text.LastIndexOf(" (", StringComparison.Ordinal);

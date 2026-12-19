@@ -106,15 +106,15 @@ namespace VPM
                 ? "Hidden by a local preference. The data pack still carries it; VPM just stops showing it."
                 : "From the creator's Hub resource listing. Read-only — type the same word above to add it as your own tag.";
 
-            public string ScopeActionLabel => HiddenHere ? "在此显示" : "在此隐藏";
+            public string ScopeActionLabel => HiddenHere ? UiText.Get("ShowHere") : UiText.Get("HideHere");
 
             public string ScopeActionTip => SelectionSize > 1
-                ? "仅对所选包隐藏此标签。"
+                ? UiText.Get("HideThisTagOnTheSelectedPackagesOnly")
                 : "Hide this tag on this package only — for when the creator's tag is wrong here.";
 
-            public string GlobalActionLabel => HiddenEverywhere ? "全库显示" : "全库隐藏";
+            public string GlobalActionLabel => HiddenEverywhere ? UiText.Get("ShowEverywhere") : UiText.Get("HideEverywhere");
 
-            public string GlobalActionTip => "在整个仓库中隐藏此标签。";
+            public string GlobalActionTip => UiText.Get("HideThisTagAcrossTheWholeLibrary");
 
             public event PropertyChangedEventHandler PropertyChanged;
 
@@ -323,7 +323,7 @@ namespace VPM
             if (normalized.Length == 0)
             {
                 HintText.Text = string.IsNullOrWhiteSpace(TagInput.Text)
-                    ? "请先输入标签名。"
+                    ? UiText.Get("TypeATagNameFirst")
                     : "That name cannot be used as a tag (line breaks and control characters are not allowed).";
                 return;
             }
@@ -364,8 +364,8 @@ namespace VPM
             if (addCount == 0 && removeCount == 0 && hubHideCount == 0 && hubShowCount == 0)
             {
                 HintText.Text = _allRows.Count == 0
-                    ? "暂无标签，请在上方输入名称并按回车创建。"
-                    : "输入搜索内容，按回车创建新标签。";
+                    ? UiText.Get("NoTagsExistYetTypeANameAbove")
+                    : UiText.Get("TypeToSearchEnterToCreateANew");
                 return;
             }
 

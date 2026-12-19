@@ -36,24 +36,24 @@ namespace VPM.Services
 
         public static bool UseWhitelistVerbs => ScanControlService.Current?.IsWhitelistMode == true;
 
-        public static string IncludeVerb => UseWhitelistVerbs ? "✅ 加入白名单" : "📥 加载";
-        public static string ExcludeVerb => UseWhitelistVerbs ? "🚫 移出白名单" : "📤 卸载";
-        public static string IncludeDepsVerb => UseWhitelistVerbs ? "✅ 含依赖加入白名单" : "📥 加载含依赖";
+        public static string IncludeVerb => UseWhitelistVerbs ? UiText.Get("Whitelist2") : UiText.Get("Load");
+        public static string ExcludeVerb => UseWhitelistVerbs ? UiText.Get("Unlist") : UiText.Get("Unload");
+        public static string IncludeDepsVerb => UseWhitelistVerbs ? UiText.Get("WhitelistDeps") : UiText.Get("LoadDeps2");
 
         public static string IncludeTooltip => UseWhitelistVerbs
-            ? "加入 VaM 启动扫描白名单"
-            : "加载所选包";
+            ? UiText.Get("WhitelistForVaMBootScan")
+            : UiText.Get("LoadSelectedPackages");
         public static string ExcludeTooltip => UseWhitelistVerbs
-            ? "从启动扫描移除，文件仍保留在磁盘上，按需加载"
-            : "卸载所选包";
+            ? UiText.Get("UnlistFromVaMBootScanStaysOnDisk")
+            : UiText.Get("UnloadSelectedPackages");
         public static string IncludeDepsTooltip => UseWhitelistVerbs
-            ? "将包和依赖加入启动扫描白名单"
-            : "加载所选包及其依赖";
+            ? UiText.Get("WhitelistPackageAndItsDependenciesForVaMBoot")
+            : UiText.Get("LoadSelectedPackagesAndDependencies");
         public static string IncludeDepsRowTooltip => UseWhitelistVerbs
-            ? "将所选依赖加入启动扫描白名单"
-            : "加载所选依赖";
+            ? UiText.Get("WhitelistSelectedDependenciesForVaMBootScan")
+            : UiText.Get("LoadSelectedDependencies");
         public static string ExcludeDepsRowTooltip => UseWhitelistVerbs
-            ? "将所选依赖移出启动扫描白名单"
-            : "卸载所选依赖";
+            ? UiText.Get("UnlistSelectedDependenciesFromVaMBootScan")
+            : UiText.Get("UnloadSelectedDependencies");
     }
 }

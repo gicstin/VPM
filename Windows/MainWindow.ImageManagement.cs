@@ -260,16 +260,16 @@ namespace VPM
                 
                 if (ImageStatsTextBlock != null)
                 {
-                    ImageStatsTextBlock.Text = stats.TotalItems == 1 
+                    ImageStatsTextBlock.Text = !UiText.IsChinese && stats.TotalItems == 1
                         ? "1 image" 
-                        : $"{stats.TotalItems} 张图片";
+                        : (UiText.IsChinese ? $"{stats.TotalItems} 张图片" : $"{stats.TotalItems} images");
                 }
                 
                 if (ImageExtractedStatsTextBlock != null)
                 {
-                    ImageExtractedStatsTextBlock.Text = stats.ExtractedItems == 1
+                    ImageExtractedStatsTextBlock.Text = !UiText.IsChinese && stats.ExtractedItems == 1
                         ? "1 extracted item"
-                        : $"{stats.ExtractedItems} 个已提取项目";
+                        : (UiText.IsChinese ? $"{stats.ExtractedItems} 个已提取项目" : $"{stats.ExtractedItems} extracted items");
                 }
                 
                 // Log loading metrics for performance monitoring
@@ -1058,14 +1058,14 @@ namespace VPM
                 
                 if (!System.IO.File.Exists(metadata.FilePath))
                 {
-                    MessageBox.Show($"Package file not found: {metadata.FilePath}", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show($"Package file not found: {metadata.FilePath}", UiText.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
 
                 var gameFolder = _settingsManager.Settings.SelectedFolder;
                 if (string.IsNullOrEmpty(gameFolder)) 
                 {
-                    MessageBox.Show("Game folder not set in settings.", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show("Game folder not set in settings.", UiText.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
 
@@ -1119,7 +1119,7 @@ namespace VPM
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error during content operation: {ex.Message}", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Error during content operation: {ex.Message}", UiText.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -1145,14 +1145,14 @@ namespace VPM
                 
                 if (!System.IO.File.Exists(metadata.FilePath))
                 {
-                    MessageBox.Show($"Package file not found: {metadata.FilePath}", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show($"Package file not found: {metadata.FilePath}", UiText.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
 
                 var gameFolder = _settingsManager.Settings.SelectedFolder;
                 if (string.IsNullOrEmpty(gameFolder)) 
                 {
-                    MessageBox.Show("Game folder not set in settings.", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show("Game folder not set in settings.", UiText.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
                 
@@ -1190,7 +1190,7 @@ namespace VPM
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error during extraction: {ex.Message}", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Error during extraction: {ex.Message}", UiText.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
             finally
             {
@@ -1220,7 +1220,7 @@ namespace VPM
 
                 if (!System.IO.File.Exists(metadata.FilePath))
                 {
-                    MessageBox.Show($"Package file not found: {metadata.FilePath}", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show($"Package file not found: {metadata.FilePath}", UiText.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
 
@@ -1249,7 +1249,7 @@ namespace VPM
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error deleting files: {ex.Message}", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Error deleting files: {ex.Message}", UiText.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
             finally
             {
@@ -1295,7 +1295,7 @@ namespace VPM
 
                 if (!System.IO.File.Exists(metadata.FilePath))
                 {
-                    MessageBox.Show($"Package file not found: {metadata.FilePath}", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show($"Package file not found: {metadata.FilePath}", UiText.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
 
@@ -1320,7 +1320,7 @@ namespace VPM
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error deleting extracted items: {ex.Message}", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Error deleting extracted items: {ex.Message}", UiText.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
             finally
             {
@@ -1373,7 +1373,7 @@ namespace VPM
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error clearing items: {ex.Message}", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Error clearing items: {ex.Message}", UiText.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -1759,7 +1759,7 @@ namespace VPM
                         // Change button content to "正在加载…"
                         button.IsEnabled = false;
                         var originalContent = button.Content;
-                        button.Content = "正在加载…";
+                        button.Content = UiText.Get("Loading");
 
                         // Index 50 more images
                         bool added = await _imageManager.IndexMoreImagesAsync(metadata.FilePath, 50);
