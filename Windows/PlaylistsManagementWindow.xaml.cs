@@ -62,7 +62,7 @@ namespace VPM.Windows
             
             InitializeComponent();
             if (_scanControl?.IsWhitelistMode == true && UnloadOthersCheckBox != null)
-                UnloadOthersCheckBox.Content = "Exclusive: replace scan set";
+                UnloadOthersCheckBox.Content = UiText.Get("ExclusiveReplaceScanSet");
             LoadPlaylists();
             _hasUnsavedChanges = false;
             UpdateUIState();
@@ -181,7 +181,7 @@ namespace VPM.Windows
 
             if (_playlistPackagesView == null)
             {
-                PackageCountTextBlock.Text = "0 items";
+                PackageCountTextBlock.Text = UiText.Get("0Items");
                 return;
             }
 
@@ -222,7 +222,7 @@ namespace VPM.Windows
             PlaylistDescriptionTextBox.Text = "";
             UnloadOthersCheckBox.IsChecked = false;
             PlaylistPackagesListBox.ItemsSource = null;
-            PackageCountTextBlock.Text = "0 items";
+            PackageCountTextBlock.Text = UiText.Get("0Items");
 
             if (PlaylistPackagesSearchBox != null)
                 PlaylistPackagesSearchBox.Text = "";
@@ -519,8 +519,8 @@ namespace VPM.Windows
                 return;
 
             var result = DarkMessageBox.Show(
-                $"Are you sure you want to delete the playlist \"{_currentPlaylist.Name}\"?",
-                "Delete Playlist",
+                (UiText.IsChinese ? $"确定删除播放列表“{_currentPlaylist.Name}”吗？" : $"Are you sure you want to delete the playlist \"{_currentPlaylist.Name}\"?"),
+                UiText.Get("DeletePlaylist2"),
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Question);
 
@@ -549,8 +549,8 @@ namespace VPM.Windows
                 return;
 
             var result = DarkMessageBox.Show(
-                $"Are you sure you want to delete the playlist \"{playlist.Name}\"?",
-                "Delete Playlist",
+                (UiText.IsChinese ? $"确定删除播放列表“{playlist.Name}”吗？" : $"Are you sure you want to delete the playlist \"{playlist.Name}\"?"),
+                UiText.Get("DeletePlaylist2"),
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Question);
 
@@ -621,8 +621,8 @@ namespace VPM.Windows
             if (_hasUnsavedChanges)
             {
                 var saveResult = DarkMessageBox.Show(
-                    "You have unsaved changes.\n\nYes = Save & Activate\nNo = Activate Without Saving\nCancel = Go Back",
-                    "Unsaved Changes",
+                    UiText.Get("YouHaveUnsavedChangesYesSaveActivateNo"),
+                    UiText.Get("UnsavedChanges"),
                     MessageBoxButton.YesNoCancel,
                     MessageBoxImage.Question);
 
@@ -649,13 +649,13 @@ namespace VPM.Windows
             }
 
             var result = DarkMessageBox.Show(
-                $"Activate playlist \"{_currentPlaylist.Name}\"?\n\n" +
+                (UiText.IsChinese ? $"激活播放列表“{_currentPlaylist.Name}”吗？\n\n" : $"Activate playlist \"{_currentPlaylist.Name}\"?\n\n") +
                 (_scanControl?.IsWhitelistMode == true
-                    ? $"This writes the VaM scan set from {_currentPlaylist.PackageKeys.Count} packages and their dependencies."
-                        + (_currentPlaylist.UnloadOtherPackages ? "\n\nExclusive: replaces the current scan set." : "\n\nAdditive: unions into the current scan set.")
-                    : $"This will load {_currentPlaylist.PackageKeys.Count} packages and their dependencies."
-                        + (_currentPlaylist.UnloadOtherPackages ? "\n\nPackages not in this playlist will be unloaded." : "")),
-                "Activate Playlist",
+                    ? (UiText.IsChinese ? $"将 {_currentPlaylist.PackageKeys.Count} 个包和依赖写入 VaM 扫描列表。" : $"This writes the VaM scan set from {_currentPlaylist.PackageKeys.Count} packages and their dependencies.")
+                        + (_currentPlaylist.UnloadOtherPackages ? UiText.Get("ExclusiveReplacesTheCurrentScanSet") : UiText.Get("AdditiveUnionsIntoTheCurrentScanSet"))
+                    : (UiText.IsChinese ? $"将加载 {_currentPlaylist.PackageKeys.Count} 个包及其依赖。" : $"This will load {_currentPlaylist.PackageKeys.Count} packages and their dependencies.")
+                        + (_currentPlaylist.UnloadOtherPackages ? UiText.Get("PackagesNotInThisPlaylistWillBeUnloaded") : "")),
+                UiText.Get("ActivatePlaylist"),
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Question);
 
@@ -677,14 +677,14 @@ namespace VPM.Windows
                 var activationResult = await ActivatePlaylistAsync(_currentPlaylist);
 
                 var unloadText = _currentPlaylist.UnloadOtherPackages
-                    ? (_scanControl?.IsWhitelistMode == true ? "Exclusive: Yes" : "Unload others: Yes")
-                    : (_scanControl?.IsWhitelistMode == true ? "Exclusive: No" : "Unload others: No");
+                    ? (_scanControl?.IsWhitelistMode == true ? UiText.Get("ExclusiveYes") : UiText.Get("UnloadOthersYes"))
+                    : (_scanControl?.IsWhitelistMode == true ? UiText.Get("ExclusiveNo") : UiText.Get("UnloadOthersNo"));
                 var details = _scanControl?.IsWhitelistMode == true
                     ? $"{activationResult.Message}\n{unloadText}"
                     : $"Loaded: {activationResult.LoadedCount:N0}\nUnloaded: {activationResult.UnloadedCount:N0}\n{unloadText}";
 
                 DarkMessageBox.Show(
-                    $"Playlist activated successfully!\n\n{details}",
+                    (UiText.IsChinese ? $"播放列表已激活！\n\n{details}" : $"Playlist activated successfully!\n\n{details}"),
                     "Success",
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
@@ -692,7 +692,7 @@ namespace VPM.Windows
             }
             catch (Exception ex)
             {
-                DarkMessageBox.Show($"Error activating playlist: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                DarkMessageBox.Show((UiText.IsChinese ? $"激活播放列表失败 {ex.Message}" : $"Error activating playlist: {ex.Message}"), UiText.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
             finally
             {
@@ -808,8 +808,8 @@ namespace VPM.Windows
             if (_hasUnsavedChanges)
             {
                 var result = DarkMessageBox.Show(
-                    "You have unsaved changes. Do you want to save before closing?",
-                    "Unsaved Changes",
+                    UiText.Get("YouHaveUnsavedChangesDoYouWantTo"),
+                    UiText.Get("UnsavedChanges"),
                     MessageBoxButton.YesNoCancel,
                     MessageBoxImage.Question);
 

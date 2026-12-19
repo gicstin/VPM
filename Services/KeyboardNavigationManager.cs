@@ -583,33 +583,7 @@ namespace VPM.Services
         /// </summary>
         public string GetKeyboardShortcutsHelp()
         {
-            return @"Keyboard shortcuts
-
-Global
-• F5 — Refresh packages
-• Ctrl+F — Focus package search
-• Ctrl+/- — Image columns
-• Ctrl+Alt++ / Ctrl+Alt+- — UI scale (5%)
-• Ctrl+Alt+0 — Reset UI scale to 100%
-• F1 — This list
-• Esc — Clear focused search box
-• Ctrl+← / Ctrl+→ — Move between packages, dependencies and filters
-
-Package list
-• Space — Whitelist/unlist (whitelist mode) or load/unload (file-move mode)
-• Ctrl+Space — Same for multiple selected packages
-• Shift+Space — Whitelist/load together with dependencies
-• C — Filter by creator (one selected)
-• Delete — Discard selected
-
-Filter lists (status / content types / creators)
-• Space — Toggle the focused filter entry
-
-Scenes / presets
-• Space — Load available dependencies
-• Delete — Discard selected
-
-Tab / Shift+Tab follow normal Windows focus order.";
+            return UiText.Get("KeyboardShortcutsGlobalF5RefreshPackagesCtrlF");
         }
     }
 }

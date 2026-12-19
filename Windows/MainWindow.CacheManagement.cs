@@ -33,8 +33,8 @@ namespace VPM
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    $"Error opening cache folder: {ex.Message}",
-                    "Error",
+                    (UiText.IsChinese ? $"打开缓存目录失败 {ex.Message}" : $"Error opening cache folder: {ex.Message}"),
+                    UiText.Get("Error"),
                     MessageBoxButton.OK,
                     MessageBoxImage.Error);
             }
@@ -48,8 +48,8 @@ namespace VPM
             try
             {
                 var result = MessageBox.Show(
-                    "Clear all metadata cache? This will force all packages to be re-parsed on next load.\n\nThe application will need to be restarted for changes to take effect.",
-                    "Clear Metadata Cache",
+                    UiText.Get("ClearAllMetadataCacheThisWillForceAll"),
+                    UiText.Get("ClearMetadataCache"),
                     MessageBoxButton.OKCancel,
                     MessageBoxImage.Question);
 
@@ -57,8 +57,8 @@ namespace VPM
                 {
                     _packageManager.ClearMetadataCache();
                     MessageBox.Show(
-                        "Metadata cache cleared successfully.\n\nPlease restart the application to reload packages with fresh metadata.",
-                        "Cache Cleared",
+                        UiText.Get("MetadataCacheClearedSuccessfullyPleaseRestartTheApplication"),
+                        UiText.Get("CacheCleared"),
                         MessageBoxButton.OK,
                         MessageBoxImage.Information);
                 }
@@ -66,8 +66,8 @@ namespace VPM
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    $"Error clearing metadata cache: {ex.Message}",
-                    "Error",
+                    (UiText.IsChinese ? $"清除元数据缓存失败 {ex.Message}" : $"Error clearing metadata cache: {ex.Message}"),
+                    UiText.Get("Error"),
                     MessageBoxButton.OK,
                     MessageBoxImage.Error);
             }
@@ -83,7 +83,7 @@ namespace VPM
             {
                 var result = MessageBox.Show(
                     "Clear Hub resources cache? This will force a fresh download of the Hub packages index on next access.\n\nThis is useful if you're experiencing issues with package updates or Hub browsing.",
-                    "Clear Hub Cache",
+                    UiText.Get("ClearHubCache"),
                     MessageBoxButton.OKCancel,
                     MessageBoxImage.Question);
 
@@ -97,7 +97,7 @@ namespace VPM
                     {
                         MessageBox.Show(
                             "Hub resources cache cleared successfully.\n\nThe Hub packages index will be downloaded fresh on next access.",
-                            "Cache Cleared",
+                            UiText.Get("CacheCleared"),
                             MessageBoxButton.OK,
                             MessageBoxImage.Information);
                     }
@@ -115,7 +115,7 @@ namespace VPM
             {
                 MessageBox.Show(
                     $"Error clearing Hub cache: {ex.Message}",
-                    "Error",
+                    UiText.Get("Error"),
                     MessageBoxButton.OK,
                     MessageBoxImage.Error);
             }

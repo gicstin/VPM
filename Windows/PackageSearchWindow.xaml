@@ -1,8 +1,9 @@
 ﻿<Window x:Class="VPM.PackageSearchWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:lang="clr-namespace:VPM"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Name="MainWindowElement"
-        Title="Package Downloads"
+        Title="{DynamicResource Ui.PackageDownloads}"
         Height="700" Width="900"
         WindowStartupLocation="CenterOwner"
         ShowInTaskbar="True"
@@ -133,9 +134,9 @@
             <Setter Property="ContextMenu">
                 <Setter.Value>
                     <ContextMenu>
-                        <MenuItem Command="ApplicationCommands.Cut" Header="Cut"/>
-                        <MenuItem Command="ApplicationCommands.Copy" Header="Copy"/>
-                        <MenuItem Command="ApplicationCommands.Paste" Header="Paste"/>
+                        <MenuItem Command="ApplicationCommands.Cut" Header="{DynamicResource Ui.Cut}"/>
+                        <MenuItem Command="ApplicationCommands.Copy" Header="{DynamicResource Ui.Copy}"/>
+                        <MenuItem Command="ApplicationCommands.Paste" Header="{DynamicResource Ui.Paste}"/>
                     </ContextMenu>
                 </Setter.Value>
             </Setter>
@@ -176,7 +177,7 @@
                                    FontSize="16" 
                                    Margin="0,0,8,0"
                                    VerticalAlignment="Center"/>
-                        <TextBlock Text="Package Names" 
+                        <TextBlock Text="{DynamicResource Ui.PackageNames}"
                                    FontSize="14" 
                                    FontWeight="SemiBold"
                                    VerticalAlignment="Center"
@@ -215,12 +216,7 @@
                             
                             <!-- Placeholder Text -->
                             <TextBlock x:Name="PlaceholderText"
-                                       Text="Paste package names here...
-
-Examples:
-  Creator.PackageName.1
-  Creator.PackageName.2
-  ..."
+                                       Text="{DynamicResource Ui.PastePackageNamesHereOnePerLineE}"
                                        Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
                                        Padding="10"
                                        FontSize="11"
@@ -259,7 +255,7 @@ Examples:
                         <!-- Action Buttons (Right) -->
                         <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
                             <Button x:Name="ClearButton"
-                                    Content="Clear"
+                                    Content="{DynamicResource Ui.Clear}"
                                     MinWidth="80"
                                     Height="38"
                                     Margin="0,0,5,0"
@@ -267,7 +263,7 @@ Examples:
                                     Click="ClearButton_Click"
                                     Style="{StaticResource RoundedButton}"/>
                             <Button x:Name="ParseButton"
-                                    Content="Search"
+                                    Content="{DynamicResource Ui.Search2}"
                                     MinWidth="100"
                                     Height="38"
                                     Padding="12,7,12,9"
@@ -303,7 +299,7 @@ Examples:
                     <!-- Top Row: Checkbox and Cancel All Button -->
                     <Grid Grid.Row="0">
                         <CheckBox x:Name="HideLocalCheckBox"
-                                  Content="Hide local packages"
+                                  Content="{DynamicResource Ui.HideLocalPackages}"
                                   VerticalAlignment="Center"
                                   HorizontalAlignment="Left"
                                   FontSize="13"
@@ -350,7 +346,7 @@ Examples:
                         </CheckBox>
                         
                         <Button x:Name="CancelAllButton"
-                                Content="Cancel All"
+                                Content="{DynamicResource Ui.CancelAll}"
                                 MinWidth="120"
                                 Height="38"
                                 Padding="12,7,12,9"
@@ -500,7 +496,7 @@ Examples:
                                                                     </MultiDataTrigger.Conditions>
                                                                     <Setter Property="Text">
                                                                         <Setter.Value>
-                                                                            <MultiBinding StringFormat="Size: {0} • Update available v{1} -> v{2}">
+                                                                            <MultiBinding StringFormat="{x:Static lang:UiText.SearchUpdateFormat}">
                                                                                 <Binding Path="SizeFormatted"/>
                                                                                 <Binding Path="LocalVersionNumber"/>
                                                                                 <Binding Path="OnlineVersionNumber"/>
@@ -518,7 +514,7 @@ Examples:
                                                                     </MultiDataTrigger.Conditions>
                                                                     <Setter Property="Text">
                                                                         <Setter.Value>
-                                                                            <MultiBinding StringFormat="Size: {0} • Local">
+                                                                            <MultiBinding StringFormat="{x:Static lang:UiText.SearchLocalFormat}">
                                                                                 <Binding Path="SizeFormatted"/>
                                                                             </MultiBinding>
                                                                         </Setter.Value>
@@ -560,7 +556,7 @@ Examples:
                                                 Height="32"
                                                 HorizontalAlignment="Center"
                                                 VerticalAlignment="Center"
-                                                ToolTip="Cancel download"
+                                                ToolTip="{DynamicResource Ui.CancelDownload2}"
                                                 Tag="{Binding}"
                                                 Click="CancelDownload_Click"
                                                 Cursor="Hand"
@@ -606,7 +602,7 @@ Examples:
                         <!-- Buttons -->
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                             <Button x:Name="DownloadMissingButton"
-                                    Content="Download Missing"
+                                    Content="{DynamicResource Ui.DownloadMissing}"
                                     MinWidth="180"
                                     Height="38"
                                     Margin="0,0,5,0"
@@ -615,7 +611,7 @@ Examples:
                                     Style="{StaticResource RoundedButton}"
                                     IsEnabled="False"/>
                             <Button x:Name="DownloadSelectedButton"
-                                    Content="Download Selected"
+                                    Content="{DynamicResource Ui.DownloadSelected2}"
                                     MinWidth="180"
                                     Height="38"
                                     Padding="12,7,12,9"

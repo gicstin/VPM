@@ -76,7 +76,7 @@ namespace VPM.Windows
         private void UpdateStatus()
         {
             int enabledCount = _destinations.Count(d => d.IsEnabled);
-            StatusText.Text = $"{_destinations.Count} destination(s) configured, {enabledCount} enabled";
+            StatusText.Text = (UiText.IsChinese ? $"已配置 {_destinations.Count} 个目录，启用 {enabledCount} 个" : $"{_destinations.Count} destination(s) configured, {enabledCount} enabled");
         }
 
         private MessageBoxResult ShowDarkThemedDialog(string message, string title, MessageBoxButton buttons, MessageBoxImage icon)
@@ -153,7 +153,7 @@ namespace VPM.Windows
             {
                 var yesButton = new Button
                 {
-                    Content = "Yes",
+                    Content = UiText.Get("Yes"),
                     Width = 80,
                     Height = 32,
                     Margin = new Thickness(0, 0, 10, 0)
@@ -163,7 +163,7 @@ namespace VPM.Windows
 
                 var noButton = new Button
                 {
-                    Content = "No",
+                    Content = UiText.Get("No"),
                     Width = 80,
                     Height = 32
                 };
@@ -177,7 +177,7 @@ namespace VPM.Windows
             {
                 var okButton = new Button
                 {
-                    Content = "OK",
+                    Content = UiText.Get("OK"),
                     Width = 80,
                     Height = 32
                 };
@@ -248,8 +248,8 @@ namespace VPM.Windows
             if (DestinationsDataGrid.SelectedItem is MoveToDestinationViewModel selected)
             {
                 var result = ShowDarkThemedDialog(
-                    $"Are you sure you want to remove the destination '{selected.Name}'?",
-                    "Confirm Removal",
+                    (UiText.IsChinese ? $"确定移除目标目录“{selected.Name}”吗？" : $"Are you sure you want to remove the destination '{selected.Name}'?"),
+                    UiText.Get("ConfirmRemoval"),
                     MessageBoxButton.YesNo,
                     MessageBoxImage.Question);
 
@@ -303,8 +303,8 @@ namespace VPM.Windows
             if (invalidDests.Any())
             {
                 ShowDarkThemedDialog(
-                    "Some destinations have invalid names or paths. Please fix them before saving.",
-                    "Validation Error",
+                    UiText.Get("SomeDestinationsHaveInvalidNamesOrPathsPlease"),
+                    UiText.Get("ValidationError"),
                     MessageBoxButton.OK,
                     MessageBoxImage.Warning);
                 return;
@@ -320,8 +320,10 @@ namespace VPM.Windows
             if (duplicateNames.Any())
             {
                 ShowDarkThemedDialog(
-                    $"Duplicate destination names found: {string.Join(", ", duplicateNames)}. Please use unique names.",
-                    "Validation Error",
+                    UiText.IsChinese
+                        ? $"发现重复的目标名称 {string.Join("、", duplicateNames)}，请使用不同的名称。"
+                        : $"Duplicate destination names found: {string.Join(", ", duplicateNames)}. Please use unique names.",
+                    UiText.Get("ValidationError"),
                     MessageBoxButton.OK,
                     MessageBoxImage.Warning);
                 return;
@@ -339,7 +341,7 @@ namespace VPM.Windows
             }
             else
             {
-                ShowDarkThemedDialog("Error: Settings manager is not available.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                ShowDarkThemedDialog("Error: Settings manager is not available.", UiText.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
             
@@ -392,7 +394,7 @@ namespace VPM.Windows
 
         public ColorPickerDialog(string currentColor)
         {
-            Title = "Select Color";
+            Title = UiText.Get("SelectColor");
             Width = 400;
             Height = 480;
             WindowStartupLocation = WindowStartupLocation.CenterOwner;
@@ -515,7 +517,7 @@ namespace VPM.Windows
 
             // Color preview
             var previewPanel = new StackPanel { Orientation = Orientation.Horizontal };
-            var previewLabel = new TextBlock { Text = "Selected:", Foreground = Foreground, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 10, 0) };
+            var previewLabel = new TextBlock { Text = UiText.Get("Selected"), Foreground = Foreground, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 10, 0) };
             _previewBorder = new Border
             {
                 Width = 80,
@@ -554,7 +556,7 @@ namespace VPM.Windows
             var buttonPanel = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right };
             var okButton = new Button
             {
-                Content = "OK",
+                Content = UiText.Get("OK"),
                 Width = 90,
                 Height = 32,
                 Margin = new Thickness(0, 0, 10, 0),
@@ -567,7 +569,7 @@ namespace VPM.Windows
             
             var cancelButton = new Button
             {
-                Content = "Cancel",
+                Content = UiText.Get("Cancel"),
                 Width = 90,
                 Height = 32,
                 Background = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(70, 70, 70)),
@@ -963,7 +965,7 @@ namespace VPM.Windows
 
         private void InitializeDialog(MoveToDestination existing)
         {
-            Title = existing == null ? "Add Destination" : "Edit Destination";
+            Title = existing == null ? UiText.Get("AddDestination") : UiText.Get("EditDestination");
             Width = 500;
             Height = 280;
             WindowStartupLocation = WindowStartupLocation.CenterOwner;
@@ -987,7 +989,7 @@ namespace VPM.Windows
 
             // Name row
             var namePanel = new DockPanel();
-            var nameLabel = new TextBlock { Text = "Name:", Width = 80, VerticalAlignment = VerticalAlignment.Center };
+            var nameLabel = new TextBlock { Text = UiText.Get("Name2"), Width = 80, VerticalAlignment = VerticalAlignment.Center };
             nameLabel.SetResourceReference(TextBlock.ForegroundProperty, SystemColors.ControlTextBrushKey);
             _nameTextBox = new TextBox { Text = existing?.Name ?? "", VerticalContentAlignment = VerticalAlignment.Center, Height = 28 };
             _nameTextBox.SetResourceReference(TextBox.BackgroundProperty, SystemColors.ControlBrushKey);
@@ -1001,7 +1003,7 @@ namespace VPM.Windows
 
             // Path row
             var pathPanel = new DockPanel();
-            var pathLabel = new TextBlock { Text = "Path:", Width = 80, VerticalAlignment = VerticalAlignment.Center };
+            var pathLabel = new TextBlock { Text = UiText.Get("Path3"), Width = 80, VerticalAlignment = VerticalAlignment.Center };
             pathLabel.SetResourceReference(TextBlock.ForegroundProperty, SystemColors.ControlTextBrushKey);
             var browseButton = new Button { Content = "...", Width = 30, Height = 28, Margin = new Thickness(5, 0, 0, 0) };
             browseButton.Click += BrowseButton_Click;
@@ -1019,7 +1021,7 @@ namespace VPM.Windows
 
             // Description row
             var descPanel = new DockPanel();
-            var descLabel = new TextBlock { Text = "Description:", Width = 80, VerticalAlignment = VerticalAlignment.Center };
+            var descLabel = new TextBlock { Text = UiText.Get("Description2"), Width = 80, VerticalAlignment = VerticalAlignment.Center };
             descLabel.SetResourceReference(TextBlock.ForegroundProperty, SystemColors.ControlTextBrushKey);
             _descriptionTextBox = new TextBox { Text = existing?.Description ?? "", VerticalContentAlignment = VerticalAlignment.Center, Height = 28 };
             _descriptionTextBox.SetResourceReference(TextBox.BackgroundProperty, SystemColors.ControlBrushKey);
@@ -1033,9 +1035,9 @@ namespace VPM.Windows
 
             // Buttons row
             var buttonPanel = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right };
-            var okButton = new Button { Content = "OK", Width = 80, Height = 32, Margin = new Thickness(0, 0, 10, 0) };
+            var okButton = new Button { Content = UiText.Get("OK"), Width = 80, Height = 32, Margin = new Thickness(0, 0, 10, 0) };
             okButton.Click += OkButton_Click;
-            var cancelButton = new Button { Content = "Cancel", Width = 80, Height = 32 };
+            var cancelButton = new Button { Content = UiText.Get("Cancel"), Width = 80, Height = 32 };
             cancelButton.Click += (s, e) => { DialogResult = false; Close(); };
             buttonPanel.Children.Add(okButton);
             buttonPanel.Children.Add(cancelButton);
@@ -1049,7 +1051,7 @@ namespace VPM.Windows
         {
             var dialog = new System.Windows.Forms.FolderBrowserDialog
             {
-                Description = "Select destination folder",
+                Description = UiText.Get("SelectDestinationFolder"),
                 ShowNewFolderButton = true
             };
 
@@ -1074,14 +1076,14 @@ namespace VPM.Windows
         {
             if (string.IsNullOrWhiteSpace(_nameTextBox.Text))
             {
-                MessageBox.Show("Please enter a name for this destination.", "Validation Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(UiText.Get("PleaseEnterANameForThisDestination"), UiText.Get("ValidationError"), MessageBoxButton.OK, MessageBoxImage.Warning);
                 _nameTextBox.Focus();
                 return;
             }
 
             if (string.IsNullOrWhiteSpace(_pathTextBox.Text))
             {
-                MessageBox.Show("Please enter or select a path for this destination.", "Validation Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(UiText.Get("PleaseEnterOrSelectAPathForThis"), UiText.Get("ValidationError"), MessageBoxButton.OK, MessageBoxImage.Warning);
                 _pathTextBox.Focus();
                 return;
             }

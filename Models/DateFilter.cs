@@ -104,19 +104,19 @@ namespace VPM.Models
 
             return FilterType switch
             {
-                DateFilterType.AllTime => "Showing packages from all time periods",
-                DateFilterType.Today => "Showing packages modified today",
-                DateFilterType.PastWeek => "Showing packages modified in the past 7 days",
-                DateFilterType.PastMonth => "Showing packages modified in the past 30 days",
-                DateFilterType.Past3Months => "Showing packages modified in the past 90 days",
-                DateFilterType.PastYear => "Showing packages modified in the past year",
+                DateFilterType.AllTime => UiText.Get("ShowingPackagesFromAllTimePeriods"),
+                DateFilterType.Today => UiText.Get("ShowingPackagesModifiedToday"),
+                DateFilterType.PastWeek => UiText.Get("ShowingPackagesModifiedInThePast7Days"),
+                DateFilterType.PastMonth => UiText.Get("ShowingPackagesModifiedInThePast30Days"),
+                DateFilterType.Past3Months => UiText.Get("ShowingPackagesModifiedInThePast90Days"),
+                DateFilterType.PastYear => UiText.Get("ShowingPackagesModifiedInThePastYear"),
                 DateFilterType.CustomRange when startDate.HasValue && endDate.HasValue => 
-                    $"Showing packages from {startDate.Value:MMM dd, yyyy} to {endDate.Value:MMM dd, yyyy}",
+                    (UiText.IsChinese ? $"{startDate.Value:yyyy-MM-dd} 至 {endDate.Value:yyyy-MM-dd}" : $"Showing packages from {startDate.Value:MMM dd, yyyy} to {endDate.Value:MMM dd, yyyy}"),
                 DateFilterType.CustomRange when startDate.HasValue => 
-                    $"Showing packages from {startDate.Value:MMM dd, yyyy} onwards",
+                    (UiText.IsChinese ? $"从 {startDate.Value:yyyy-MM-dd} 起" : $"Showing packages from {startDate.Value:MMM dd, yyyy} onwards"),
                 DateFilterType.CustomRange when endDate.HasValue => 
-                    $"Showing packages up to {endDate.Value:MMM dd, yyyy}",
-                _ => "Showing packages from all time periods"
+                    (UiText.IsChinese ? $"截至 {endDate.Value:yyyy-MM-dd}" : $"Showing packages up to {endDate.Value:MMM dd, yyyy}"),
+                _ => UiText.Get("ShowingPackagesFromAllTimePeriods")
             };
         }
     }

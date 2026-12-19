@@ -251,7 +251,7 @@ namespace VPM
                             {
                                 var text = ExtractFilterValue(GetListBoxItemText(item));
                                 if (!string.IsNullOrEmpty(text))
-                                    tokens.Add(new ActiveFilterToken { Kind = "SceneType", Label = $"Type: {text}", Value = text });
+                                    tokens.Add(new ActiveFilterToken { Kind = "SceneType", Label = (UiText.IsChinese ? $"类型　{LocalizedLabelConverter.Label(text)}" : $"Type: {text}"), Value = text });
                             }
                         }
                         if (SceneCreatorFilterList?.SelectedItems?.Count > 0)
@@ -260,7 +260,7 @@ namespace VPM
                             {
                                 var text = ExtractFilterValue(GetListBoxItemText(item));
                                 if (!string.IsNullOrEmpty(text))
-                                    tokens.Add(new ActiveFilterToken { Kind = "SceneCreator", Label = $"Creator: {text}", Value = text });
+                                    tokens.Add(new ActiveFilterToken { Kind = "SceneCreator", Label = (UiText.IsChinese ? $"作者　{text}" : $"Creator: {text}"), Value = text });
                             }
                         }
                         if (SceneStatusFilterList?.SelectedItems?.Count > 0)
@@ -269,7 +269,7 @@ namespace VPM
                             {
                                 var text = ExtractFilterValue(GetListBoxItemText(item));
                                 if (!string.IsNullOrEmpty(text))
-                                    tokens.Add(new ActiveFilterToken { Kind = "SceneStatus", Label = $"Status: {text}", Value = text });
+                                    tokens.Add(new ActiveFilterToken { Kind = "SceneStatus", Label = (UiText.IsChinese ? $"状态　{LocalizedLabelConverter.Label(text)}" : $"Status: {text}"), Value = text });
                             }
                         }
                         if (SceneSourceFilterList?.SelectedItems?.Count > 0)
@@ -278,7 +278,7 @@ namespace VPM
                             {
                                 var text = ExtractFilterValue(GetListBoxItemText(item));
                                 if (!string.IsNullOrEmpty(text))
-                                    tokens.Add(new ActiveFilterToken { Kind = "SceneSource", Label = $"Source: {text}", Value = text });
+                                    tokens.Add(new ActiveFilterToken { Kind = "SceneSource", Label = (UiText.IsChinese ? $"来源　{LocalizedLabelConverter.Label(text)}" : $"Source: {text}"), Value = text });
                             }
                         }
                         if (SceneDateFilterList?.SelectedItems?.Count > 0)
@@ -287,7 +287,7 @@ namespace VPM
                             {
                                 var text = ExtractFilterValue(GetListBoxItemText(item));
                                 if (!string.IsNullOrEmpty(text))
-                                    tokens.Add(new ActiveFilterToken { Kind = "SceneDate", Label = $"Date: {text}", Value = text });
+                                    tokens.Add(new ActiveFilterToken { Kind = "SceneDate", Label = (UiText.IsChinese ? $"日期　{LocalizedLabelConverter.Label(text)}" : $"Date: {text}"), Value = text });
                             }
                         }
                         if (SceneFileSizeFilterList?.SelectedItems?.Count > 0)
@@ -296,7 +296,7 @@ namespace VPM
                             {
                                 var text = GetListBoxItemText(item);
                                 if (!string.IsNullOrEmpty(text))
-                                    tokens.Add(new ActiveFilterToken { Kind = "SceneFileSize", Label = $"Size: {text}", Value = text });
+                                    tokens.Add(new ActiveFilterToken { Kind = "SceneFileSize", Label = (UiText.IsChinese ? $"大小　{LocalizedLabelConverter.Label(text)}" : $"Size: {text}"), Value = text });
                             }
                         }
 
@@ -304,7 +304,7 @@ namespace VPM
                         {
                             var text = GetSearchText(SceneSearchBox);
                             if (!string.IsNullOrEmpty(text))
-                                tokens.Add(new ActiveFilterToken { Kind = "SceneSearch", Label = $"Search: {text}", Value = text });
+                                tokens.Add(new ActiveFilterToken { Kind = "SceneSearch", Label = (UiText.IsChinese ? $"搜索　{text}" : $"Search: {text}"), Value = text });
                         }
 
                         break;
@@ -317,7 +317,7 @@ namespace VPM
                             {
                                 var text = ExtractFilterValue(GetListBoxItemText(item));
                                 if (!string.IsNullOrEmpty(text))
-                                    tokens.Add(new ActiveFilterToken { Kind = "PresetCategory", Label = $"Category: {text}", Value = text });
+                                    tokens.Add(new ActiveFilterToken { Kind = "PresetCategory", Label = (UiText.IsChinese ? $"分类　{LocalizedLabelConverter.Label(text)}" : $"Category: {text}"), Value = text });
                             }
                         }
                         if (PresetSubfolderFilterList?.SelectedItems?.Count > 0)
@@ -326,7 +326,7 @@ namespace VPM
                             {
                                 var text = ExtractFilterValue(GetListBoxItemText(item));
                                 if (!string.IsNullOrEmpty(text))
-                                    tokens.Add(new ActiveFilterToken { Kind = "PresetSubfolder", Label = $"Subfolder: {text}", Value = text });
+                                    tokens.Add(new ActiveFilterToken { Kind = "PresetSubfolder", Label = (UiText.IsChinese ? $"子目录　{text}" : $"Subfolder: {text}"), Value = text });
                             }
                         }
                         if (PresetDateFilterList?.SelectedItems?.Count > 0)
@@ -335,7 +335,7 @@ namespace VPM
                             {
                                 var text = ExtractFilterValue(GetListBoxItemText(item));
                                 if (!string.IsNullOrEmpty(text))
-                                    tokens.Add(new ActiveFilterToken { Kind = "PresetDate", Label = $"Date: {text}", Value = text });
+                                    tokens.Add(new ActiveFilterToken { Kind = "PresetDate", Label = (UiText.IsChinese ? $"日期　{LocalizedLabelConverter.Label(text)}" : $"Date: {text}"), Value = text });
                             }
                         }
                         if (PresetFileSizeFilterList?.SelectedItems?.Count > 0)
@@ -344,7 +344,7 @@ namespace VPM
                             {
                                 var text = GetListBoxItemText(item);
                                 if (!string.IsNullOrEmpty(text))
-                                    tokens.Add(new ActiveFilterToken { Kind = "PresetFileSize", Label = $"Size: {text}", Value = text });
+                                    tokens.Add(new ActiveFilterToken { Kind = "PresetFileSize", Label = (UiText.IsChinese ? $"大小　{LocalizedLabelConverter.Label(text)}" : $"Size: {text}"), Value = text });
                             }
                         }
                         if (PresetStatusFilterList?.SelectedItems?.Count > 0)
@@ -353,7 +353,7 @@ namespace VPM
                             {
                                 var text = ExtractFilterValue(GetListBoxItemText(item));
                                 if (!string.IsNullOrEmpty(text))
-                                    tokens.Add(new ActiveFilterToken { Kind = "PresetStatus", Label = $"Status: {text}", Value = text });
+                                    tokens.Add(new ActiveFilterToken { Kind = "PresetStatus", Label = (UiText.IsChinese ? $"状态　{LocalizedLabelConverter.Label(text)}" : $"Status: {text}"), Value = text });
                             }
                         }
 
@@ -361,7 +361,7 @@ namespace VPM
                         {
                             var text = GetSearchText(CustomAtomSearchBox);
                             if (!string.IsNullOrEmpty(text))
-                                tokens.Add(new ActiveFilterToken { Kind = "PresetSearch", Label = $"Search: {text}", Value = text });
+                                tokens.Add(new ActiveFilterToken { Kind = "PresetSearch", Label = (UiText.IsChinese ? $"搜索　{text}" : $"Search: {text}"), Value = text });
                         }
 
                         if (VpbRatingFilterList?.SelectedItems?.Count > 0)
@@ -370,7 +370,7 @@ namespace VPM
                             {
                                 var text = ExtractFilterValue(GetListBoxItemText(item));
                                 if (!string.IsNullOrEmpty(text))
-                                    tokens.Add(new ActiveFilterToken { Kind = "VpbRating", Label = $"Rating: {text}", Value = text });
+                                    tokens.Add(new ActiveFilterToken { Kind = "VpbRating", Label = (UiText.IsChinese ? $"评分　{text}" : $"Rating: {text}"), Value = text });
                             }
                         }
 
@@ -380,7 +380,7 @@ namespace VPM
                             {
                                 var text = ExtractFilterValue(GetListBoxItemText(item));
                                 if (!string.IsNullOrEmpty(text))
-                                    tokens.Add(new ActiveFilterToken { Kind = "VpbTag", Label = $"Tag: {text}", Value = text });
+                                    tokens.Add(new ActiveFilterToken { Kind = "VpbTag", Label = (UiText.IsChinese ? $"标签　{text}" : $"Tag: {text}"), Value = text });
                             }
                         }
 
@@ -397,7 +397,7 @@ namespace VPM
                                     text = "Duplicate";
 
                                 if (!string.IsNullOrEmpty(text))
-                                    tokens.Add(new ActiveFilterToken { Kind = "Status", Label = $"Status: {text}", Value = text });
+                                    tokens.Add(new ActiveFilterToken { Kind = "Status", Label = (UiText.IsChinese ? $"状态　{LocalizedLabelConverter.Label(text)}" : $"Status: {text}"), Value = text });
                             }
                         }
 
@@ -407,7 +407,7 @@ namespace VPM
                             {
                                 var text = ExtractFilterValue(GetListBoxItemText(item));
                                 if (!string.IsNullOrEmpty(text))
-                                    tokens.Add(new ActiveFilterToken { Kind = "Creator", Label = $"Creator: {text}", Value = text });
+                                    tokens.Add(new ActiveFilterToken { Kind = "Creator", Label = (UiText.IsChinese ? $"作者　{text}" : $"Creator: {text}"), Value = text });
                             }
                         }
 
@@ -417,7 +417,7 @@ namespace VPM
                             {
                                 var text = ExtractFilterValue(GetListBoxItemText(item));
                                 if (!string.IsNullOrEmpty(text))
-                                    tokens.Add(new ActiveFilterToken { Kind = "ContentType", Label = $"Type: {text}", Value = text });
+                                    tokens.Add(new ActiveFilterToken { Kind = "ContentType", Label = (UiText.IsChinese ? $"类型　{LocalizedLabelConverter.Label(text)}" : $"Type: {text}"), Value = text });
                             }
                         }
 
@@ -427,7 +427,7 @@ namespace VPM
                             {
                                 var text = ExtractFilterValue(GetListBoxItemText(item));
                                 if (!string.IsNullOrEmpty(text))
-                                    tokens.Add(new ActiveFilterToken { Kind = "License", Label = $"License: {text}", Value = text });
+                                    tokens.Add(new ActiveFilterToken { Kind = "License", Label = (UiText.IsChinese ? $"许可　{text}" : $"License: {text}"), Value = text });
                             }
                         }
 
@@ -437,7 +437,7 @@ namespace VPM
                             {
                                 var text = GetListBoxItemText(item);
                                 if (!string.IsNullOrEmpty(text))
-                                    tokens.Add(new ActiveFilterToken { Kind = "FileSize", Label = $"Size: {text}", Value = text });
+                                    tokens.Add(new ActiveFilterToken { Kind = "FileSize", Label = (UiText.IsChinese ? $"大小　{LocalizedLabelConverter.Label(text)}" : $"Size: {text}"), Value = text });
                             }
                         }
 
@@ -447,7 +447,7 @@ namespace VPM
                             {
                                 var text = ExtractFilterValue(GetListBoxItemText(item));
                                 if (!string.IsNullOrEmpty(text))
-                                    tokens.Add(new ActiveFilterToken { Kind = "Subfolder", Label = $"Subfolder: {text}", Value = text });
+                                    tokens.Add(new ActiveFilterToken { Kind = "Subfolder", Label = (UiText.IsChinese ? $"子目录　{text}" : $"Subfolder: {text}"), Value = text });
                             }
                         }
 
@@ -456,7 +456,7 @@ namespace VPM
                             var selected = DamagedFilterList.SelectedItem.ToString();
                             if (!string.IsNullOrEmpty(selected) && !selected.StartsWith("All Packages", StringComparison.OrdinalIgnoreCase))
                             {
-                                tokens.Add(new ActiveFilterToken { Kind = "Damaged", Label = $"Damaged: {selected}", Value = selected });
+                                tokens.Add(new ActiveFilterToken { Kind = "Damaged", Label = (UiText.IsChinese ? $"完整性　{selected}" : $"Damaged: {selected}"), Value = selected });
                             }
                         }
 
@@ -466,7 +466,7 @@ namespace VPM
                             {
                                 var text = ExtractFilterValue(GetListBoxItemText(item));
                                 if (!string.IsNullOrEmpty(text))
-                                    tokens.Add(new ActiveFilterToken { Kind = "Destination", Label = $"Destination: {text}", Value = text });
+                                    tokens.Add(new ActiveFilterToken { Kind = "Destination", Label = (UiText.IsChinese ? $"目标目录　{text}" : $"Destination: {text}"), Value = text });
                             }
                         }
 
@@ -476,7 +476,7 @@ namespace VPM
                             {
                                 var text = ExtractFilterValue(GetListBoxItemText(item));
                                 if (!string.IsNullOrEmpty(text))
-                                    tokens.Add(new ActiveFilterToken { Kind = "Playlist", Label = $"Playlist: {text}", Value = text });
+                                    tokens.Add(new ActiveFilterToken { Kind = "Playlist", Label = (UiText.IsChinese ? $"播放列表　{LocalizedLabelConverter.Label(text)}" : $"Playlist: {text}"), Value = text });
                             }
                         }
 
@@ -486,7 +486,7 @@ namespace VPM
                             {
                                 var text = ExtractFilterValue(GetListBoxItemText(item));
                                 if (!string.IsNullOrEmpty(text))
-                                    tokens.Add(new ActiveFilterToken { Kind = "VpbRating", Label = $"Rating: {text}", Value = text });
+                                    tokens.Add(new ActiveFilterToken { Kind = "VpbRating", Label = (UiText.IsChinese ? $"评分　{text}" : $"Rating: {text}"), Value = text });
                             }
                         }
 
@@ -496,7 +496,7 @@ namespace VPM
                             {
                                 var text = ExtractFilterValue(GetListBoxItemText(item));
                                 if (!string.IsNullOrEmpty(text))
-                                    tokens.Add(new ActiveFilterToken { Kind = "VpbTag", Label = $"Tag: {text}", Value = text });
+                                    tokens.Add(new ActiveFilterToken { Kind = "VpbTag", Label = (UiText.IsChinese ? $"标签　{text}" : $"Tag: {text}"), Value = text });
                             }
                         }
 
@@ -506,7 +506,7 @@ namespace VPM
                             {
                                 var text = ExtractFilterValue(GetListBoxItemText(item));
                                 if (!string.IsNullOrEmpty(text))
-                                    tokens.Add(new ActiveFilterToken { Kind = "VpbLook", Label = $"Looks like: {text}", Value = text });
+                                    tokens.Add(new ActiveFilterToken { Kind = "VpbLook", Label = (UiText.IsChinese ? $"相似外观　{text}" : $"Looks like: {text}"), Value = text });
                             }
                         }
 
@@ -516,7 +516,7 @@ namespace VPM
                             {
                                 var text = ExtractFilterValue(GetListBoxItemText(item));
                                 if (!string.IsNullOrEmpty(text))
-                                    tokens.Add(new ActiveFilterToken { Kind = "VpbHubCategory", Label = $"Hub category: {text}", Value = text });
+                                    tokens.Add(new ActiveFilterToken { Kind = "VpbHubCategory", Label = (UiText.IsChinese ? $"Hub 分类　{text}" : $"Hub category: {text}"), Value = text });
                             }
                         }
 
@@ -526,7 +526,7 @@ namespace VPM
                             {
                                 var text = ExtractFilterValue(GetListBoxItemText(item));
                                 if (!string.IsNullOrEmpty(text))
-                                    tokens.Add(new ActiveFilterToken { Kind = "VpbHubTag", Label = $"Hub tag: {text}", Value = text });
+                                    tokens.Add(new ActiveFilterToken { Kind = "VpbHubTag", Label = (UiText.IsChinese ? $"Hub 标签　{text}" : $"Hub tag: {text}"), Value = text });
                             }
                         }
 
@@ -534,14 +534,14 @@ namespace VPM
                         {
                             var description = _filterManager?.DateFilter != null ? _filterManager.DateFilter.GetDescription() : "Date";
                             if (!string.IsNullOrEmpty(description) && !string.Equals(description, "All Time", StringComparison.OrdinalIgnoreCase))
-                                tokens.Add(new ActiveFilterToken { Kind = "Date", Label = $"Date: {description}", Value = description });
+                                tokens.Add(new ActiveFilterToken { Kind = "Date", Label = (UiText.IsChinese ? $"日期　{description}" : $"Date: {description}"), Value = description });
                         }
 
                         if (IsTextBoxActiveFilter(PackageSearchBox, null))
                         {
                             var text = GetSearchText(PackageSearchBox);
                             if (!string.IsNullOrEmpty(text))
-                                tokens.Add(new ActiveFilterToken { Kind = "Search", Label = $"Search: {text}", Value = text });
+                                tokens.Add(new ActiveFilterToken { Kind = "Search", Label = (UiText.IsChinese ? $"搜索　{text}" : $"Search: {text}"), Value = text });
                         }
 
                         break;

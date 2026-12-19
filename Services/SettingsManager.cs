@@ -97,7 +97,7 @@ namespace VPM.Services
                 {
                     // Fall back to user's local app data directory if app directory is not writable
                     var localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-                    var vpmFolder = Path.Combine(localAppData, "VPM");
+                    var vpmFolder = Path.Combine(localAppData, "VPM-zhCN");
                     if (!Directory.Exists(vpmFolder))
                     {
                         Directory.CreateDirectory(vpmFolder);
@@ -110,7 +110,7 @@ namespace VPM.Services
             
             // Determine cache folder
             var appDataPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-            _cacheFolder = Path.Combine(appDataPath, "VPM", "Cache");
+            _cacheFolder = Path.Combine(appDataPath, "VPM-zhCN", "Cache");
 
             // Initialize PlaylistCache
             _playlistCache = new PlaylistCache(_cacheFolder);

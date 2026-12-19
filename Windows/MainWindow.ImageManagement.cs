@@ -260,16 +260,16 @@ namespace VPM
                 
                 if (ImageStatsTextBlock != null)
                 {
-                    ImageStatsTextBlock.Text = stats.TotalItems == 1 
+                    ImageStatsTextBlock.Text = !UiText.IsChinese && stats.TotalItems == 1
                         ? "1 image" 
-                        : $"{stats.TotalItems} images";
+                        : (UiText.IsChinese ? $"{stats.TotalItems} 张图片" : $"{stats.TotalItems} images");
                 }
                 
                 if (ImageExtractedStatsTextBlock != null)
                 {
-                    ImageExtractedStatsTextBlock.Text = stats.ExtractedItems == 1
+                    ImageExtractedStatsTextBlock.Text = !UiText.IsChinese && stats.ExtractedItems == 1
                         ? "1 extracted item"
-                        : $"{stats.ExtractedItems} extracted items";
+                        : (UiText.IsChinese ? $"{stats.ExtractedItems} 个已提取项目" : $"{stats.ExtractedItems} extracted items");
                 }
                 
                 // Log loading metrics for performance monitoring
@@ -415,7 +415,7 @@ namespace VPM
                 {
                     _selectedContentTypes.Add(contentType);
                     
-                    // Uncheck "Show All" when a content type is selected
+                    // Uncheck "显示全部" when a content type is selected
                     var filterShowAll = FindName("FilterShowAll") as System.Windows.Controls.CheckBox;
                     if (filterShowAll != null && filterShowAll.IsChecked == true)
                     {
@@ -436,7 +436,7 @@ namespace VPM
         }
 
         /// <summary>
-        /// Handles "Show All" checkbox
+        /// Handles "显示全部" checkbox
         /// </summary>
         private void FilterShowAll_Checked(object sender, RoutedEventArgs e)
         {
@@ -466,7 +466,7 @@ namespace VPM
         }
 
         /// <summary>
-        /// Handles "Show All" checkbox unchecked
+        /// Handles "显示全部" checkbox unchecked
         /// </summary>
         private void FilterShowAll_Unchecked(object sender, RoutedEventArgs e)
         {
@@ -474,7 +474,7 @@ namespace VPM
         }
 
         /// <summary>
-        /// Clears all filters and selects "Show All"
+        /// Clears all filters and selects "显示全部"
         /// </summary>
         private void ClearFilters_Click(object sender, RoutedEventArgs e)
         {
@@ -482,7 +482,7 @@ namespace VPM
             {
                 _selectedContentTypes.Clear();
                 
-                // Check "Show All"
+                // Check "显示全部"
                 var filterShowAll = FindName("FilterShowAll") as System.Windows.Controls.CheckBox;
                 if (filterShowAll != null)
                 {
@@ -527,7 +527,7 @@ namespace VPM
                 var clearButton = FindName("ClearFiltersButton") as System.Windows.Controls.Button;
                 if (clearButton != null)
                 {
-                    // Show button only if there are selected content types (not "Show All")
+                    // Show button only if there are selected content types (not "显示全部")
                     clearButton.Visibility = _selectedContentTypes.Count > 0 
                         ? System.Windows.Visibility.Visible 
                         : System.Windows.Visibility.Collapsed;
@@ -1058,14 +1058,14 @@ namespace VPM
                 
                 if (!System.IO.File.Exists(metadata.FilePath))
                 {
-                    MessageBox.Show($"Package file not found: {metadata.FilePath}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show($"Package file not found: {metadata.FilePath}", UiText.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
 
                 var gameFolder = _settingsManager.Settings.SelectedFolder;
                 if (string.IsNullOrEmpty(gameFolder)) 
                 {
-                    MessageBox.Show("Game folder not set in settings.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show("Game folder not set in settings.", UiText.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
 
@@ -1119,7 +1119,7 @@ namespace VPM
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error during content operation: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Error during content operation: {ex.Message}", UiText.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -1145,14 +1145,14 @@ namespace VPM
                 
                 if (!System.IO.File.Exists(metadata.FilePath))
                 {
-                    MessageBox.Show($"Package file not found: {metadata.FilePath}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show($"Package file not found: {metadata.FilePath}", UiText.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
 
                 var gameFolder = _settingsManager.Settings.SelectedFolder;
                 if (string.IsNullOrEmpty(gameFolder)) 
                 {
-                    MessageBox.Show("Game folder not set in settings.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show("Game folder not set in settings.", UiText.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
                 
@@ -1190,7 +1190,7 @@ namespace VPM
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error during extraction: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Error during extraction: {ex.Message}", UiText.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
             finally
             {
@@ -1220,7 +1220,7 @@ namespace VPM
 
                 if (!System.IO.File.Exists(metadata.FilePath))
                 {
-                    MessageBox.Show($"Package file not found: {metadata.FilePath}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show($"Package file not found: {metadata.FilePath}", UiText.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
 
@@ -1249,7 +1249,7 @@ namespace VPM
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error deleting files: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Error deleting files: {ex.Message}", UiText.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
             finally
             {
@@ -1295,7 +1295,7 @@ namespace VPM
 
                 if (!System.IO.File.Exists(metadata.FilePath))
                 {
-                    MessageBox.Show($"Package file not found: {metadata.FilePath}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show($"Package file not found: {metadata.FilePath}", UiText.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
 
@@ -1320,7 +1320,7 @@ namespace VPM
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error deleting extracted items: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Error deleting extracted items: {ex.Message}", UiText.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
             finally
             {
@@ -1373,7 +1373,7 @@ namespace VPM
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error clearing items: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Error clearing items: {ex.Message}", UiText.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -1756,10 +1756,10 @@ namespace VPM
                         var metadata = GetCachedPackageMetadata(!string.IsNullOrEmpty(packageItem.MetadataKey) ? packageItem.MetadataKey : packageItem.Name);
                         if (metadata == null || string.IsNullOrEmpty(metadata.FilePath)) return;
 
-                        // Change button content to "Loading..."
+                        // Change button content to "正在加载…"
                         button.IsEnabled = false;
                         var originalContent = button.Content;
-                        button.Content = "Loading...";
+                        button.Content = UiText.Get("Loading");
 
                         // Index 50 more images
                         bool added = await _imageManager.IndexMoreImagesAsync(metadata.FilePath, 50);
@@ -2024,18 +2024,18 @@ namespace VPM
                     if (!string.IsNullOrEmpty(gameFolder))
                     {
                         // Check AddonPackages if original was in AllPackages
-                        if (varFilePath.Contains("AllPackages", StringComparison.OrdinalIgnoreCase))
+                        if (VPM.Services.VarRepository.Contains(RepositoryFolder, varFilePath))
                         {
-                            var addonPath = System.IO.Path.Combine(gameFolder, "AddonPackages", fileName);
+                            var addonPath = System.IO.Path.Combine(gameFolder, "AddonPackages", System.IO.Path.GetRelativePath(RepositoryFolder, varFilePath));
                             if (System.IO.File.Exists(addonPath))
                             {
                                 actualFilePath = addonPath;
                             }
                         }
                         // Check AllPackages if original was in AddonPackages
-                        else if (varFilePath.Contains("AddonPackages", StringComparison.OrdinalIgnoreCase))
+                        else if (VPM.Services.VarRepository.Contains(System.IO.Path.Combine(gameFolder, "AddonPackages"), varFilePath))
                         {
-                            var allPath = System.IO.Path.Combine(gameFolder, "AllPackages", fileName);
+                            var allPath = System.IO.Path.Combine(RepositoryFolder, System.IO.Path.GetRelativePath(System.IO.Path.Combine(gameFolder, "AddonPackages"), varFilePath));
                             if (System.IO.File.Exists(allPath))
                             {
                                 actualFilePath = allPath;

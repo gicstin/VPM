@@ -36,24 +36,24 @@ namespace VPM.Services
 
         public static bool UseWhitelistVerbs => ScanControlService.Current?.IsWhitelistMode == true;
 
-        public static string IncludeVerb => UseWhitelistVerbs ? "✅ Whitelist" : "📥 Load";
-        public static string ExcludeVerb => UseWhitelistVerbs ? "🚫 Unlist" : "📤 Unload";
-        public static string IncludeDepsVerb => UseWhitelistVerbs ? "✅ Whitelist +Deps" : "📥 Load +Deps";
+        public static string IncludeVerb => UseWhitelistVerbs ? UiText.Get("Whitelist2") : UiText.Get("Load");
+        public static string ExcludeVerb => UseWhitelistVerbs ? UiText.Get("Unlist") : UiText.Get("Unload");
+        public static string IncludeDepsVerb => UseWhitelistVerbs ? UiText.Get("WhitelistDeps") : UiText.Get("LoadDeps2");
 
         public static string IncludeTooltip => UseWhitelistVerbs
-            ? "Whitelist for VaM boot scan"
-            : "Load selected packages";
+            ? UiText.Get("WhitelistForVaMBootScan")
+            : UiText.Get("LoadSelectedPackages");
         public static string ExcludeTooltip => UseWhitelistVerbs
-            ? "Unlist from VaM boot scan (stays on disk, loads on demand)"
-            : "Unload selected packages";
+            ? UiText.Get("UnlistFromVaMBootScanStaysOnDisk")
+            : UiText.Get("UnloadSelectedPackages");
         public static string IncludeDepsTooltip => UseWhitelistVerbs
-            ? "Whitelist package and its dependencies for VaM boot scan"
-            : "Load selected packages and dependencies";
+            ? UiText.Get("WhitelistPackageAndItsDependenciesForVaMBoot")
+            : UiText.Get("LoadSelectedPackagesAndDependencies");
         public static string IncludeDepsRowTooltip => UseWhitelistVerbs
-            ? "Whitelist selected dependencies for VaM boot scan"
-            : "Load selected dependencies";
+            ? UiText.Get("WhitelistSelectedDependenciesForVaMBootScan")
+            : UiText.Get("LoadSelectedDependencies");
         public static string ExcludeDepsRowTooltip => UseWhitelistVerbs
-            ? "Unlist selected dependencies from VaM boot scan"
-            : "Unload selected dependencies";
+            ? UiText.Get("UnlistSelectedDependenciesFromVaMBootScan")
+            : UiText.Get("UnloadSelectedDependencies");
     }
 }

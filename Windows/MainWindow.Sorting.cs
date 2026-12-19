@@ -256,7 +256,7 @@ namespace VPM
             // If using VirtualPackageList, sorting is handled during key generation in ApplyViewFilterAsync
             // Just update the button tooltip
             var directionText = isAscending ? "↑" : "↓";
-            PackageSortButton.ToolTip = $"Sort packages (Current: {sortOption.GetDescription()} {directionText})";
+            PackageSortButton.ToolTip = (UiText.IsChinese ? $"资源包排序（{sortOption.GetDescription()} {directionText}）" : $"Sort packages (Current: {sortOption.GetDescription()} {directionText})");
         }
         
         /// <summary>
@@ -295,7 +295,7 @@ namespace VPM
                 
                 // Update button tooltip
                 var directionText = isAscending ? "†‘" : "†“";
-                DependenciesSortButton.ToolTip = $"Sort dependencies (Current: {sortOption.GetDescription()} {directionText})";
+                DependenciesSortButton.ToolTip = (UiText.IsChinese ? $"依赖排序（{sortOption.GetDescription()} {directionText}）" : $"Sort dependencies (Current: {sortOption.GetDescription()} {directionText})");
             }
             catch (Exception)
             {
@@ -370,7 +370,7 @@ namespace VPM
             
             // Update tooltip
             var directionText = isAscending ? "↑" : "↓";
-            PackageSortButton.ToolTip = $"Sort (Current: {sortOption.GetDescription()} {directionText}) - Scroll to navigate";
+            PackageSortButton.ToolTip = (UiText.IsChinese ? $"排序（{sortOption.GetDescription()} {directionText}），滚轮切换" : $"Sort (Current: {sortOption.GetDescription()} {directionText}) - Scroll to navigate");
         }
 
         private void ClearPackageSorting()
@@ -378,7 +378,7 @@ namespace VPM
             try
             {
                 _sortingManager?.ClearSorting("Packages");
-                PackageSortButton.ToolTip = "Sort (Scroll to navigate)";
+                PackageSortButton.ToolTip = UiText.Get("SortScrollToNavigate2");
 
                 // Trigger refresh to reset sorting in VirtualPackageList
                 _ = UpdatePackageListAsync(false);
@@ -434,7 +434,7 @@ namespace VPM
 
                 // Update button tooltip to show current sort
                 var directionText = direction ? "↑" : "↓";
-                PackageSortButton.ToolTip = $"Sort (Current: {sortOption.GetDescription()} {directionText}) - Scroll to navigate";
+                PackageSortButton.ToolTip = (UiText.IsChinese ? $"排序（{sortOption.GetDescription()} {directionText}），滚轮切换" : $"Sort (Current: {sortOption.GetDescription()} {directionText}) - Scroll to navigate");
             }
             catch (Exception)
             {
@@ -447,7 +447,7 @@ namespace VPM
             try
             {
                 _sortingManager?.ClearSorting("Scenes");
-                PackageSortButton.ToolTip = "Sort (Scroll to navigate)";
+                PackageSortButton.ToolTip = UiText.Get("SortScrollToNavigate2");
 
                 // Clear sorting from CollectionView
                 if (ScenesView != null)
@@ -501,7 +501,7 @@ namespace VPM
 
                 // Update button tooltip to show current sort
                 var directionText = direction ? "↑" : "↓";
-                PackageSortButton.ToolTip = $"Sort (Current: {sortOption.GetDescription()} {directionText}) - Scroll to navigate";
+                PackageSortButton.ToolTip = (UiText.IsChinese ? $"排序（{sortOption.GetDescription()} {directionText}），滚轮切换" : $"Sort (Current: {sortOption.GetDescription()} {directionText}) - Scroll to navigate");
             }
             catch (Exception)
             {
@@ -514,7 +514,7 @@ namespace VPM
             try
             {
                 _sortingManager?.ClearSorting("Presets");
-                PackageSortButton.ToolTip = "Sort (Scroll to navigate)";
+                PackageSortButton.ToolTip = UiText.Get("SortScrollToNavigate2");
 
                 // Clear sorting from CollectionView
                 if (CustomAtomItemsView != null)
@@ -580,7 +580,7 @@ namespace VPM
 
                 // Update button tooltip to show current sort
                 var directionText = direction ? "†‘" : "†“";
-                DependenciesSortButton.ToolTip = $"Sort dependencies (Current: {sortOption.GetDescription()} {directionText})";
+                DependenciesSortButton.ToolTip = (UiText.IsChinese ? $"依赖排序（{sortOption.GetDescription()} {directionText}）" : $"Sort dependencies (Current: {sortOption.GetDescription()} {directionText})");
             }
             catch (Exception)
             {
@@ -593,7 +593,7 @@ namespace VPM
             try
             {
                 _sortingManager?.ClearSorting("Dependencies");
-                DependenciesSortButton.ToolTip = "Sort dependencies";
+                DependenciesSortButton.ToolTip = UiText.Get("SortDependencies");
 
                 // Clear sorting from CollectionView
                 if (DependenciesDataGrid != null)
@@ -658,7 +658,7 @@ namespace VPM
                 // Add clear sorting option at the top
                 var clearItem = new MenuItem
                 {
-                    Header = "Clear Sorting",
+                    Header = UiText.Get("ClearSorting"),
                     Tag = new { FilterType = filterType, ListBox = listBox, SortButton = sortButton, Option = "Clear" }
                 };
                 clearItem.Click += FilterSortMenuItem_Click;
@@ -895,7 +895,7 @@ namespace VPM
                 contextMenu.StaysOpen = false;
 
                 // Add clear sorting option
-                var clearItem = new MenuItem { Header = "Clear Sorting", Tag = "Clear" };
+                var clearItem = new MenuItem { Header = UiText.Get("ClearSorting"), Tag = "Clear" };
                 clearItem.Click += menuClickHandler;
                 contextMenu.Items.Add(clearItem);
                 contextMenu.Items.Add(new Separator());

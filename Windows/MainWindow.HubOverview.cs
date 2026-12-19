@@ -256,14 +256,14 @@ namespace VPM
             // Get the selected package
             if (PackageDataGrid?.SelectedItems?.Count != 1)
             {
-                ShowHubOverviewPlaceholder("Select a single package to view Hub overview");
+                ShowHubOverviewPlaceholder(UiText.Get("SelectASinglePackageToViewHubOverview"));
                 return;
             }
             
             var selectedPackage = PackageDataGrid.SelectedItem as PackageItem;
             if (selectedPackage == null)
             {
-                ShowHubOverviewPlaceholder("Select a single package to view Hub overview");
+                ShowHubOverviewPlaceholder(UiText.Get("SelectASinglePackageToViewHubOverview"));
                 return;
             }
 
@@ -287,7 +287,7 @@ namespace VPM
             _currentHubResourceId = null;
             
             // Show loading state
-            ShowHubOverviewLoading($"Loading Hub Overview for:\n{packageGroupName}");
+            ShowHubOverviewLoading((UiText.IsChinese ? $"正在加载 Hub 概览\n{packageGroupName}" : $"Loading Hub Overview for:\n{packageGroupName}"));
             
             try
             {
@@ -504,7 +504,7 @@ namespace VPM
                 HubOverviewPlaceholder.Visibility = Visibility.Collapsed;
                 if (HubOverviewLoadingBannerText != null)
                 {
-                    HubOverviewLoadingBannerText.Text = $"Loading Hub Overview for:\n{_currentHubPackageName}";
+                    HubOverviewLoadingBannerText.Text = (UiText.IsChinese ? $"正在加载 Hub 概览\n{_currentHubPackageName}" : $"Loading Hub Overview for:\n{_currentHubPackageName}");
                 }
                 if (HubOverviewLoadingBanner != null)
                 {
@@ -603,13 +603,13 @@ namespace VPM
                 var packageGroupName = GetPackageGroupName(selectedPackage.Name);
                 if (!string.IsNullOrEmpty(packageGroupName))
                 {
-                    ShowHubOverviewLoading($"Loading Hub Overview for:\n{packageGroupName}");
+                    ShowHubOverviewLoading((UiText.IsChinese ? $"正在加载 Hub 概览\n{packageGroupName}" : $"Loading Hub Overview for:\n{packageGroupName}"));
                     return;
                 }
             }
 
             // Fallback: still keep it package-oriented (selection should almost always yield a group name)
-            ShowHubOverviewLoading("Loading Hub Overview for:\n(Unknown package)");
+            ShowHubOverviewLoading(UiText.Get("LoadingHubOverviewForUnknownPackage"));
         }
 
         private async void HubOverviewRetry_Click(object sender, RoutedEventArgs e)

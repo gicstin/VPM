@@ -2,7 +2,7 @@
     x:Class="VPM.Windows.UpdateOverviewWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    Title="Updates Overview"
+    Title="{DynamicResource Ui.UpdatesOverview}"
     Width="500"
     Height="400"
     Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
@@ -38,7 +38,7 @@
             HorizontalAlignment="Center"
             FontSize="20"
             FontWeight="Bold"
-            Text="Update Status" />
+            Text="{DynamicResource Ui.UpdateStatus}" />
 
         <!--  VPM Section  -->
         <Border
@@ -57,11 +57,11 @@
                     <TextBlock
                         FontSize="14"
                         FontWeight="Bold"
-                        Text="VPM (Application)" />
+                        Text="{DynamicResource Ui.VPMApplication}" />
                     <TextBlock
                         x:Name="VpmStatusText"
                         Margin="0,5,0,0"
-                        Text="Checking..." />
+                        Text="{DynamicResource Ui.Checking}" />
                     <TextBlock
                         x:Name="VpmVersionText"
                         Margin="0,2,0,0"
@@ -75,7 +75,7 @@
                     Height="32"
                     VerticalAlignment="Center"
                     Click="VpmUpdateButton_Click"
-                    Content="Update"
+                    Content="{DynamicResource Ui.Update2}"
                     Visibility="Collapsed" />
             </Grid>
         </Border>
@@ -97,11 +97,11 @@
                     <TextBlock
                         FontSize="14"
                         FontWeight="Bold"
-                        Text="VPB Plugin" />
+                        Text="{DynamicResource Ui.VPBPlugin}" />
                     <TextBlock
                         x:Name="VpbStatusText"
                         Margin="0,5,0,0"
-                        Text="Checking..." />
+                        Text="{DynamicResource Ui.Checking}" />
                     <TextBlock
                         x:Name="VpbDetailsText"
                         Margin="0,2,0,0"
@@ -116,7 +116,7 @@
                     Height="32"
                     VerticalAlignment="Center"
                     Click="VpbUpdateButton_Click"
-                    Content="Update"
+                    Content="{DynamicResource Ui.Update2}"
                     Visibility="Collapsed" />
             </Grid>
         </Border>
@@ -126,7 +126,7 @@
             Grid.Row="4"
             Margin="0,0,0,8"
             HorizontalAlignment="Center"
-            Content="Check for updates on startup"
+            Content="{DynamicResource Ui.CheckForUpdatesOnStartup2}"
             IsChecked="{Binding CheckForAppUpdates, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
         <Button
@@ -135,6 +135,6 @@
             Height="32"
             HorizontalAlignment="Center"
             Click="CloseButton_Click"
-            Content="Close" />
+            Content="{DynamicResource Ui.Close}" />
     </Grid>
 </Window>

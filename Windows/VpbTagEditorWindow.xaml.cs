@@ -106,15 +106,15 @@ namespace VPM
                 ? "Hidden by a local preference. The data pack still carries it; VPM just stops showing it."
                 : "From the creator's Hub resource listing. Read-only — type the same word above to add it as your own tag.";
 
-            public string ScopeActionLabel => HiddenHere ? "Show here" : "Hide here";
+            public string ScopeActionLabel => HiddenHere ? UiText.Get("ShowHere") : UiText.Get("HideHere");
 
             public string ScopeActionTip => SelectionSize > 1
-                ? "Hide this tag on the selected packages only."
+                ? UiText.Get("HideThisTagOnTheSelectedPackagesOnly")
                 : "Hide this tag on this package only — for when the creator's tag is wrong here.";
 
-            public string GlobalActionLabel => HiddenEverywhere ? "Show everywhere" : "Hide everywhere";
+            public string GlobalActionLabel => HiddenEverywhere ? UiText.Get("ShowEverywhere") : UiText.Get("HideEverywhere");
 
-            public string GlobalActionTip => "Hide this tag across the whole library.";
+            public string GlobalActionTip => UiText.Get("HideThisTagAcrossTheWholeLibrary");
 
             public event PropertyChangedEventHandler PropertyChanged;
 
@@ -323,7 +323,7 @@ namespace VPM
             if (normalized.Length == 0)
             {
                 HintText.Text = string.IsNullOrWhiteSpace(TagInput.Text)
-                    ? "Type a tag name first."
+                    ? UiText.Get("TypeATagNameFirst")
                     : "That name cannot be used as a tag (line breaks and control characters are not allowed).";
                 return;
             }
@@ -364,8 +364,8 @@ namespace VPM
             if (addCount == 0 && removeCount == 0 && hubHideCount == 0 && hubShowCount == 0)
             {
                 HintText.Text = _allRows.Count == 0
-                    ? "No tags exist yet — type a name above and press Enter to create one."
-                    : "Type to search, Enter to create a new tag.";
+                    ? UiText.Get("NoTagsExistYetTypeANameAbove")
+                    : UiText.Get("TypeToSearchEnterToCreateANew");
                 return;
             }
 

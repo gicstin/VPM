@@ -2,7 +2,7 @@
     x:Class="VPM.Windows.HubResourceDetailWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    Title="Resource Details"
+    Title="{DynamicResource Ui.ResourceDetails}"
     Width="700"
     Height="600"
     Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
@@ -44,14 +44,14 @@
                     FontSize="18"
                     FontWeight="Bold"
                     Foreground="{DynamicResource {x:Static SystemColors.WindowTextBrushKey}}"
-                    Text="Resource Title"
+                    Text="{DynamicResource Ui.ResourceTitle}"
                     TextWrapping="Wrap" />
                 <TextBlock
                     x:Name="CreatorText"
                     Margin="0,4,0,0"
                     FontSize="13"
                     Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
-                    Text="by Creator" />
+                    Text="{DynamicResource Ui.ByCreator}" />
                 <TextBlock
                     x:Name="TagLineText"
                     Margin="0,8,0,0"
@@ -70,7 +70,7 @@
                             x:Name="TypeText"
                             FontSize="11"
                             Foreground="White"
-                            Text="Type" />
+                            Text="{DynamicResource Ui.Type2}" />
                     </Border>
                     <Border
                         Margin="0,0,8,0"
@@ -81,7 +81,7 @@
                             x:Name="CategoryText"
                             FontSize="11"
                             Foreground="White"
-                            Text="🎁 Free" />
+                            Text="{DynamicResource Ui.Free}" />
                     </Border>
                     <TextBlock
                         Margin="8,0,0,0"
@@ -113,7 +113,7 @@
                 FontSize="14"
                 FontWeight="SemiBold"
                 Foreground="{DynamicResource {x:Static SystemColors.WindowTextBrushKey}}"
-                Text="📦 Package Files" />
+                Text="{DynamicResource Ui.PackageFiles}" />
 
             <ScrollViewer
                 Grid.Row="1"
@@ -169,7 +169,7 @@
                                             <TextBlock
                                                 FontSize="10"
                                                 Foreground="White"
-                                                Text="✓ In Library" />
+                                                Text="{DynamicResource Ui.InLibrary}" />
                                         </Border>
                                     </StackPanel>
 
@@ -179,7 +179,7 @@
                                         Width="100"
                                         Height="32"
                                         Click="DownloadFile_Click"
-                                        Content="⬇ Download"
+                                        Content="{DynamicResource Ui.Download2}"
                                         IsEnabled="{Binding CanDownload}"
                                         Tag="{Binding}" />
                                 </Grid>
@@ -203,7 +203,7 @@
                 Grid.Column="0"
                 VerticalAlignment="Center"
                 Foreground="{DynamicResource {x:Static SystemColors.WindowTextBrushKey}}"
-                Text="Ready" />
+                Text="{DynamicResource Ui.Ready}" />
 
             <!--  Buttons  -->
             <StackPanel Grid.Column="1" Orientation="Horizontal">
@@ -212,7 +212,7 @@
                     Margin="0,0,16,0"
                     VerticalAlignment="Center"
                     Checked="HideInstalledCheck_Changed"
-                    Content="Hide Installed"
+                    Content="{DynamicResource Ui.HideInstalled}"
                     Unchecked="HideInstalledCheck_Changed" />
                 <Button
                     x:Name="DownloadAllButton"
@@ -220,12 +220,12 @@
                     Height="32"
                     Margin="0,0,8,0"
                     Click="DownloadAll_Click"
-                    Content="⬇ Download All" />
+                    Content="{DynamicResource Ui.DownloadAll}" />
                 <Button
                     Width="80"
                     Height="32"
                     Click="Close_Click"
-                    Content="Close" />
+                    Content="{DynamicResource Ui.Close}" />
             </StackPanel>
         </Grid>
     </Grid>

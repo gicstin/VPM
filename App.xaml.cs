@@ -70,6 +70,7 @@ namespace VPM
             {
                 // Load settings to check if this is first launch
                 var settingsManager = new SettingsManager();
+                UiText.Apply(settingsManager.Settings.UiLanguage);
                 UiScaleService.Bind(settingsManager);
                 
                 if (settingsManager.Settings.IsFirstLaunch)

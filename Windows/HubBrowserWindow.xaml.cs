@@ -858,7 +858,7 @@ namespace VPM.Windows
                 // Set dropdown to saved value BEFORE subscribing to event to avoid unnecessary save
                 foreach (ComboBoxItem item in OldVersionHandlingDropdown.Items)
                 {
-                    if (item.Content?.ToString() == _oldVersionHandling)
+                    if (item.Tag as string == _oldVersionHandling)
                     {
                         OldVersionHandlingDropdown.SelectedItem = item;
                         break;
@@ -1001,7 +1001,7 @@ namespace VPM.Windows
         {
             if (OldVersionHandlingDropdown.SelectedItem is ComboBoxItem item)
             {
-                _oldVersionHandling = item.Content?.ToString() ?? "No Change";
+                _oldVersionHandling = item.Tag as string ?? "No Change";
                 
                 // Save to settings immediately
                 _settingsManager.UpdateSetting("OldVersionHandling", _oldVersionHandling);
@@ -1275,7 +1275,7 @@ namespace VPM.Windows
                 Debug.WriteLine($"[HubBrowserWindow] Failed to open URL in browser ({context}): {ex}");
                 try
                 {
-                    StatusText.Text = $"Failed to open browser: {ex.GetType().Name}: {ex.Message}";
+                    StatusText.Text = (UiText.IsChinese ? $"打开浏览器失败 {ex.GetType().Name}: {ex.Message}" : $"Failed to open browser: {ex.GetType().Name}: {ex.Message}");
                 }
                 catch
                 {
@@ -1437,7 +1437,7 @@ namespace VPM.Windows
             catch (Exception ex)
             {
                 Debug.WriteLine($"[HubBrowserWindow] Failed to open URL in browser ({context}): {ex}");
-                try { StatusText.Text = $"Failed to open browser: {ex.GetType().Name}: {ex.Message}"; } catch { }
+                try { StatusText.Text = (UiText.IsChinese ? $"打开浏览器失败 {ex.GetType().Name}: {ex.Message}" : $"Failed to open browser: {ex.GetType().Name}: {ex.Message}"); } catch { }
             }
         }
         
@@ -2307,11 +2307,11 @@ namespace VPM.Windows
                 
                 if (_hasLoadedSubDependencies)
                 {
-                    LoadSubDependenciesButton.Content = "Sub-dependencies Loaded";
+                    LoadSubDependenciesButton.Content = UiText.Get("SubDependenciesLoaded");
                 }
                 else if (!_isSubDependencyLoading)
                 {
-                    LoadSubDependenciesButton.Content = "Find Sub-Dependencies";
+                    LoadSubDependenciesButton.Content = UiText.Get("FindSubDependencies2");
                 }
                 // If _isSubDependencyLoading is true, we leave the content alone 
                 // so it can show progress or "Initializing..." from the click handler
@@ -2447,11 +2447,11 @@ namespace VPM.Windows
                 
                 if (_hasLoadedSubDependencies)
                 {
-                    LoadSubDependenciesButton.Content = "Sub-dependencies Loaded";
+                    LoadSubDependenciesButton.Content = UiText.Get("SubDependenciesLoaded");
                 }
                 else
                 {
-                    LoadSubDependenciesButton.Content = _isSubDependencyLoading ? "Searching sub-dependencies..." : "Find Sub-Dependencies";
+                    LoadSubDependenciesButton.Content = _isSubDependencyLoading ? "Searching sub-dependencies..." : UiText.Get("FindSubDependencies2");
                 }
                 
                 LoadSubDependenciesButton.Visibility = Visibility.Visible;
@@ -2477,7 +2477,7 @@ namespace VPM.Windows
             DetailCreator.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#4A90D9"));
             DetailCreator.TextDecorations = TextDecorations.Underline;
             DetailCreator.Cursor = Cursors.Hand;  // Clickable
-            DetailCreator.ToolTip = "Click to filter by this creator";
+            DetailCreator.ToolTip = UiText.Get("ClickToFilterByThisCreator");
             
             // Category (Type) with filter link
             if (!string.IsNullOrEmpty(detail.Type))
@@ -2753,7 +2753,7 @@ namespace VPM.Windows
                 if (LoadSubDependenciesButton != null)
                 {
                     LoadSubDependenciesButton.IsEnabled = !_hasLoadedSubDependencies;
-                    LoadSubDependenciesButton.Content = _hasLoadedSubDependencies ? "Sub-dependencies Loaded" : "Find Sub-Dependencies";
+                    LoadSubDependenciesButton.Content = _hasLoadedSubDependencies ? UiText.Get("SubDependenciesLoaded") : UiText.Get("FindSubDependencies2");
                 }
             }
         }
@@ -2889,7 +2889,7 @@ namespace VPM.Windows
                 }
                 else
                 {
-                    vm.Status = "✓ In Library";
+                    vm.Status = UiText.Get("InLibrary");
                     vm.StatusColor = new SolidColorBrush(Colors.LimeGreen);
                     vm.CanDownload = false;
                     vm.ButtonText = "✓";
@@ -3155,7 +3155,7 @@ namespace VPM.Windows
                 DetailPanelColumn.Width = new GridLength(PanelWidth);
                 DetailPanelSplitter.Visibility = Visibility.Visible;
                 TogglePanelButton.Content = "▶";
-                TogglePanelButton.ToolTip = "Hide details panel";
+                TogglePanelButton.ToolTip = UiText.Get("HideDetailsPanel");
                 _isPanelExpanded = true;
 
                 ApplyGoldenRatioSizing(force: true);
@@ -3169,7 +3169,7 @@ namespace VPM.Windows
                 DetailPanelColumn.Width = new GridLength(0);
                 DetailPanelSplitter.Visibility = Visibility.Collapsed;
                 TogglePanelButton.Content = "◀";
-                TogglePanelButton.ToolTip = "Show details panel";
+                TogglePanelButton.ToolTip = UiText.Get("ShowDetailsPanel");
                 _isPanelExpanded = false;
 
                 ApplyGoldenRatioSizing(force: true);
@@ -3230,7 +3230,7 @@ namespace VPM.Windows
 
                 if (PrevPageButton != null)
                 {
-                    PrevPageButton.Content = compact ? "◀" : "◀ Prev";
+                    PrevPageButton.Content = compact ? "◀" : UiText.Get("Prev");
                     PrevPageButton.ToolTip = compact ? "Previous page" : null;
                 }
                 if (NextPageButton != null)
@@ -3785,7 +3785,7 @@ namespace VPM.Windows
             // Progress container (with cancel button) will be hidden after delay
             
             // Show completed state briefly, then revert to button
-            DownloadProgressText.Text = "✓ All Downloads Complete";
+            DownloadProgressText.Text = UiText.Get("AllDownloadsComplete");
             DownloadProgressDetail.Text = "";
             DownloadAllProgressBar.Value = 100;
 
@@ -3909,7 +3909,7 @@ namespace VPM.Windows
                         {
                             case DownloadStatus.Downloading:
                                 _lastDownloadUiProgressPercent = -1;
-                                file.Status = file.HasUpdate ? "Updating..." : "Downloading...";
+                                file.Status = file.HasUpdate ? UiText.Get("Updating") : "Downloading...";
                                 file.StatusColor = new SolidColorBrush(Colors.Yellow);
                                 file.IsDownloading = true;
                                 file.ButtonText = "✕";  // Show cancel button

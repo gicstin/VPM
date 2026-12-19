@@ -3,10 +3,11 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:app="clr-namespace:VPM"
     xmlns:local="clr-namespace:VPM.Windows"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
-    Title="VPM - Hub Browser"
+    Title="{DynamicResource Ui.VPMHubBrowser}"
     Width="1400"
     Height="900"
     Background="#FF202020"
@@ -16,6 +17,17 @@
     mc:Ignorable="d">
 
     <Window.Resources>
+        <app:LocalizedLabelConverter x:Key="LocalizedLabelConverter" />
+        <DataTemplate x:Key="OptionText">
+            <TextBlock>
+                <TextBlock.Text>
+                    <MultiBinding Converter="{StaticResource LocalizedLabelConverter}" ConverterParameter="Hub" Mode="OneWay">
+                        <Binding />
+                        <Binding Source="{x:Static app:UiText.Current}" Path="Language" />
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+        </DataTemplate>
         <BooleanToVisibilityConverter x:Key="BoolToVis" />
         <local:InverseBooleanToVisibilityConverter x:Key="InverseBoolToVis" />
         <local:ProgressToArcConverter x:Key="ProgressToArc" />
@@ -394,7 +406,7 @@
                 Click="ToggleOverviewPanel_Click"
                 Content="◀"
                 FontSize="10"
-                ToolTip="Hide overview panel">
+                ToolTip="{DynamicResource Ui.HideOverviewPanel}">
                 <Button.Resources>
                     <Style TargetType="Border">
                         <Setter Property="CornerRadius" Value="0,4,4,0" />
@@ -420,26 +432,26 @@
                         <RadioButton
                             x:Name="TabOverview"
                             Click="OverviewTab_Click"
-                            Content="📄 Overview"
+                            Content="{DynamicResource Ui.Overview}"
                             GroupName="OverviewTabs"
                             IsChecked="True"
                             Style="{StaticResource DetailTabStyle}" />
                         <RadioButton
                             x:Name="TabUpdates"
                             Click="OverviewTab_Click"
-                            Content="🔄 Updates"
+                            Content="{DynamicResource Ui.Updates}"
                             GroupName="OverviewTabs"
                             Style="{StaticResource DetailTabStyle}" />
                         <RadioButton
                             x:Name="TabReviews"
                             Click="OverviewTab_Click"
-                            Content="⭐ Reviews"
+                            Content="{DynamicResource Ui.Reviews}"
                             GroupName="OverviewTabs"
                             Style="{StaticResource DetailTabStyle}" />
                         <RadioButton
                             x:Name="TabDiscussion"
                             Click="OverviewTab_Click"
-                            Content="💬 Discussion"
+                            Content="{DynamicResource Ui.Discussion}"
                             GroupName="OverviewTabs"
                             Style="{StaticResource DetailTabStyle}" />
                     </StackPanel>
@@ -458,7 +470,7 @@
                                 HorizontalAlignment="Center"
                                 FontSize="14"
                                 Foreground="{StaticResource DarkText}"
-                                Text="Loading..." />
+                                Text="{DynamicResource Ui.Loading}" />
                             <ProgressBar
                                 Width="200"
                                 Height="4"
@@ -491,7 +503,7 @@
                                 HorizontalAlignment="Center"
                                 FontSize="14"
                                 Foreground="{StaticResource DarkTextSecondary}"
-                                Text="Select a resource to view its overview"
+                                Text="{DynamicResource Ui.SelectAResourceToViewItsOverview}"
                                 TextAlignment="Center"
                                 TextWrapping="Wrap" />
                         </StackPanel>
@@ -517,7 +529,7 @@
                                 HorizontalAlignment="Center"
                                 FontSize="14"
                                 Foreground="{StaticResource DarkText}"
-                                Text="Unable to load content"
+                                Text="{DynamicResource Ui.UnableToLoadContent}"
                                 TextAlignment="Center"
                                 TextWrapping="Wrap" />
                             <Button
@@ -525,7 +537,7 @@
                                 Margin="0,16,0,0"
                                 Padding="16,8"
                                 Click="OpenInBrowser_Click"
-                                Content="🔗 Open in Browser" />
+                                Content="{DynamicResource Ui.OpenInBrowser}" />
                         </StackPanel>
                     </Border>
                 </Grid>
@@ -600,25 +612,25 @@
                         <RadioButton
                             x:Name="TabWorkBrowse"
                             Click="WorkViewTab_Click"
-                            Content="Browse"
+                            Content="{DynamicResource Ui.Browse}"
                             GroupName="HubWorkView"
                             IsChecked="True"
                             Style="{StaticResource HubSegmentRadioStyle}"
-                            ToolTip="Browse Hub resources (Ctrl+1)" />
+                            ToolTip="{DynamicResource Ui.BrowseHubResourcesCtrl1}" />
                         <RadioButton
                             x:Name="TabWorkUpdates"
                             Click="WorkViewTab_Click"
-                            Content="Updates"
+                            Content="{DynamicResource Ui.Updates2}"
                             GroupName="HubWorkView"
                             Style="{StaticResource HubSegmentRadioStyle}"
-                            ToolTip="Packages in your library with newer Hub versions (Ctrl+2)" />
+                            ToolTip="{DynamicResource Ui.PackagesInYourLibraryWithNewerHubVersions}" />
                         <RadioButton
                             x:Name="TabWorkMissing"
                             Click="WorkViewTab_Click"
-                            Content="Missing"
+                            Content="{DynamicResource Ui.Missing}"
                             GroupName="HubWorkView"
                             Style="{StaticResource HubSegmentRadioStyle}"
-                            ToolTip="Dependencies referenced by your library that are not on disk (Ctrl+3)" />
+                            ToolTip="{DynamicResource Ui.DependenciesReferencedByYourLibraryThatAreNot}" />
                     </StackPanel>
 
                     <Grid
@@ -646,7 +658,7 @@
                             FontSize="13"
                             Foreground="{StaticResource DarkTextSecondary}"
                             IsHitTestVisible="False"
-                            Text="Search titles, creators, tags..."
+                            Text="{DynamicResource Ui.SearchTitlesCreatorsTags}"
                             Visibility="Visible" />
                         <Button
                             x:Name="ClearSearchButton"
@@ -661,7 +673,7 @@
                             Content="✕"
                             FontSize="12"
                             Foreground="{StaticResource DarkTextSecondary}"
-                            ToolTip="Clear search"
+                            ToolTip="{DynamicResource Ui.ClearSearch}"
                             Visibility="{Binding ClearSearchVisibility}">
                             <Button.Style>
                                 <Style TargetType="Button">
@@ -742,7 +754,7 @@
                                 </Style>
                             </Button.Style>
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="⬇ Downloads: " />
+                                <TextBlock Text="{DynamicResource Ui.Downloads}" />
                                 <TextBlock
                                     x:Name="DownloadQueueCountText"
                                     FontWeight="Bold"
@@ -759,10 +771,10 @@
                         Padding="12,0"
                         Command="{Binding RefreshCommand}"
                         FontSize="14"
-                        ToolTip="Refresh">
+                        ToolTip="{DynamicResource Ui.Refresh}">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock x:Name="RefreshButtonIcon" Margin="0,0,6,0" Text="🔄" />
-                            <TextBlock x:Name="RefreshButtonLabel" Text="Refresh" />
+                            <TextBlock x:Name="RefreshButtonLabel" Text="{DynamicResource Ui.Refresh}" />
                         </StackPanel>
                     </Button>
 
@@ -776,7 +788,7 @@
                             Margin="0,0,4,0"
                             Padding="12,0"
                             Command="{Binding PrevPageCommand}"
-                            Content="◀ Prev" />
+                            Content="{DynamicResource Ui.Prev}" />
                         <StackPanel
                             Margin="4,0"
                             VerticalAlignment="Center"
@@ -786,7 +798,7 @@
                                 Margin="0,0,4,0"
                                 VerticalAlignment="Center"
                                 Foreground="{StaticResource DarkText}"
-                                Text="Page" />
+                                Text="{DynamicResource Ui.Page}" />
                             <TextBox
                                 x:Name="PageNumberBox"
                                 Width="40"
@@ -803,7 +815,7 @@
                                 Margin="4,0"
                                 VerticalAlignment="Center"
                                 Foreground="{StaticResource DarkText}"
-                                Text="of" />
+                                Text="/" />
                             <TextBlock
                                 x:Name="TotalPagesText"
                                 VerticalAlignment="Center"
@@ -815,7 +827,7 @@
                             Margin="4,0,0,0"
                             Padding="12,0"
                             Command="{Binding NextPageCommand}"
-                            Content="Next ▶" />
+                            Content="{DynamicResource Ui.Next}" />
                         <TextBlock
                             x:Name="TotalCountText"
                             Margin="12,0,0,0"
@@ -841,10 +853,11 @@
                             Margin="0,0,4,0"
                             VerticalAlignment="Center"
                             Foreground="{StaticResource DarkText}"
-                            Text="Scope:" />
+                            Text="{DynamicResource Ui.Scope}" />
                         <ComboBox
                             x:Name="HostedOptionFilter"
                             MinWidth="160"
+                            ItemTemplate="{StaticResource OptionText}"
                             ItemsSource="{Binding ScopeOptions}"
                             SelectedItem="{Binding Scope, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                             ToolTip="{Binding SelectedItem, RelativeSource={RelativeSource Self}}" />
@@ -859,10 +872,11 @@
                             Margin="0,0,4,0"
                             VerticalAlignment="Center"
                             Foreground="{StaticResource DarkText}"
-                            Text="Category:" />
+                            Text="{DynamicResource Ui.Category}" />
                         <ComboBox
                             x:Name="CategoryFilter"
                             Width="110"
+                            ItemTemplate="{StaticResource OptionText}"
                             ItemsSource="{Binding Categories}"
                             SelectedItem="{Binding Category, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                     </StackPanel>
@@ -876,7 +890,7 @@
                             Margin="0,0,4,0"
                             VerticalAlignment="Center"
                             Foreground="{StaticResource DarkText}"
-                            Text="Creator:" />
+                            Text="{DynamicResource Ui.Creator}" />
                         <ComboBox
                             x:Name="CreatorFilter"
                             Width="160"
@@ -896,10 +910,11 @@
                             Margin="0,0,4,0"
                             VerticalAlignment="Center"
                             Foreground="{StaticResource DarkText}"
-                            Text="Type:" />
+                            Text="{DynamicResource Ui.Type}" />
                         <ComboBox
                             x:Name="PayTypeFilter"
                             Width="75"
+                            ItemTemplate="{StaticResource OptionText}"
                             ItemsSource="{Binding PayTypeOptions}"
                             SelectedItem="{Binding PayType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                     </StackPanel>
@@ -913,10 +928,11 @@
                             Margin="0,0,4,0"
                             VerticalAlignment="Center"
                             Foreground="{StaticResource DarkText}"
-                            Text="Sort:" />
+                            Text="{DynamicResource Ui.Sort}" />
                         <ComboBox
                             x:Name="SortFilter"
                             Width="140"
+                            ItemTemplate="{StaticResource OptionText}"
                             ItemsSource="{Binding SortOptions}"
                             SelectedItem="{Binding Sort, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                     </StackPanel>
@@ -930,10 +946,11 @@
                             Margin="0,0,4,0"
                             VerticalAlignment="Center"
                             Foreground="{StaticResource DarkText}"
-                            Text="Then:" />
+                            Text="{DynamicResource Ui.Then}" />
                         <ComboBox
                             x:Name="SortSecondaryFilter"
                             Width="110"
+                            ItemTemplate="{StaticResource OptionText}"
                             ItemsSource="{Binding SortSecondaryOptions}"
                             SelectedItem="{Binding SortSecondary, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                     </StackPanel>
@@ -947,7 +964,7 @@
                             Margin="0,0,4,0"
                             VerticalAlignment="Center"
                             Foreground="{StaticResource DarkText}"
-                            Text="Tags:" />
+                            Text="{DynamicResource Ui.Tags}" />
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="110" />
@@ -980,7 +997,7 @@
                                 </ToggleButton.Template>
                                 <TextBlock
                                     x:Name="TagsDisplayText"
-                                    Text="All"
+                                    Text="{DynamicResource Ui.All}"
                                     TextTrimming="CharacterEllipsis" />
                             </ToggleButton>
 
@@ -1080,7 +1097,7 @@
                         x:Name="OnlyDownloadableCheck"
                         Margin="0,0,12,0"
                         VerticalAlignment="Center"
-                        Content="Only Downloadable"
+                        Content="{DynamicResource Ui.OnlyDownloadable}"
                         Foreground="{StaticResource DarkText}"
                         IsChecked="False"
                         IsEnabled="False"
@@ -1096,35 +1113,35 @@
                             VerticalAlignment="Center"
                             FontSize="12"
                             Foreground="{StaticResource DarkTextSecondary}"
-                            Text="Library:" />
+                            Text="{DynamicResource Ui.Library}" />
                         <RadioButton
                             x:Name="FilterLibAll"
                             Click="LibraryFilter_Click"
-                            Content="All"
+                            Content="{DynamicResource Ui.All}"
                             GroupName="HubLibraryFilter"
                             IsChecked="True"
                             Style="{StaticResource HubSegmentRadioStyle}" />
                         <RadioButton
                             x:Name="FilterLibNotInLibrary"
                             Click="LibraryFilter_Click"
-                            Content="Not in library"
+                            Content="{DynamicResource Ui.NotInLibrary}"
                             GroupName="HubLibraryFilter"
                             Style="{StaticResource HubSegmentRadioStyle}"
-                            ToolTip="Hide resources already on disk" />
+                            ToolTip="{DynamicResource Ui.HideResourcesAlreadyOnDisk}" />
                         <RadioButton
                             x:Name="FilterLibUpdates"
                             Click="LibraryFilter_Click"
-                            Content="Updates"
+                            Content="{DynamicResource Ui.Updates2}"
                             GroupName="HubLibraryFilter"
                             Style="{StaticResource HubSegmentRadioStyle}"
-                            ToolTip="Only resources on this page with a newer Hub version" />
+                            ToolTip="{DynamicResource Ui.OnlyResourcesOnThisPageWithANewer}" />
                         <RadioButton
                             x:Name="FilterLibMissing"
                             Click="LibraryFilter_Click"
-                            Content="Missing deps"
+                            Content="{DynamicResource Ui.MissingDeps}"
                             GroupName="HubLibraryFilter"
                             Style="{StaticResource HubSegmentRadioStyle}"
-                            ToolTip="Only resources on this page with missing dependencies" />
+                            ToolTip="{DynamicResource Ui.OnlyResourcesOnThisPageWithMissingDependencies}" />
                     </StackPanel>
                 </WrapPanel>
 
@@ -1151,7 +1168,7 @@
                             Margin="0,0,8,0"
                             VerticalAlignment="Center"
                             Foreground="{StaticResource DarkTextSecondary}"
-                            Text="Active:" />
+                            Text="{DynamicResource Ui.Active}" />
 
                         <ItemsControl x:Name="ActiveFiltersItems" Grid.Column="1">
                             <ItemsControl.ItemsPanel>
@@ -1183,7 +1200,7 @@
                             Margin="8,0,0,0"
                             Padding="12,4"
                             Click="ClearAllFilters_Click"
-                            Content="Clear all" />
+                            Content="{DynamicResource Ui.ClearAll}" />
                     </Grid>
                 </Border>
 
@@ -1210,7 +1227,7 @@
                                     HorizontalAlignment="Center"
                                     FontSize="16"
                                     Foreground="{StaticResource DarkText}"
-                                    Text="Loading..." />
+                                    Text="{DynamicResource Ui.Loading}" />
                                 <ProgressBar
                                     Width="200"
                                     Height="20"
@@ -1239,20 +1256,20 @@
                                     HorizontalAlignment="Center"
                                     FontSize="16"
                                     Foreground="{StaticResource DarkText}"
-                                    Text="No results found"
+                                    Text="{DynamicResource Ui.NoResultsFound}"
                                     TextAlignment="Center" />
                                 <TextBlock
                                     Margin="0,6,0,0"
                                     HorizontalAlignment="Center"
                                     FontSize="12"
                                     Foreground="{StaticResource DarkTextSecondary}"
-                                    Text="Try adjusting filters or clearing search."
+                                    Text="{DynamicResource Ui.TryAdjustingFiltersOrClearingSearch}"
                                     TextAlignment="Center" />
                                 <Button
                                     Margin="0,14,0,0"
                                     Padding="16,0"
                                     Command="{Binding ClearAllFiltersCommand}"
-                                    Content="Clear All Filters" />
+                                    Content="{DynamicResource Ui.ClearAllFilters}" />
                             </StackPanel>
                         </Border>
 
@@ -1276,7 +1293,7 @@
                                     HorizontalAlignment="Center"
                                     FontSize="16"
                                     Foreground="{StaticResource DarkText}"
-                                    Text="Could not load results"
+                                    Text="{DynamicResource Ui.CouldNotLoadResults}"
                                     TextAlignment="Center" />
                                 <TextBlock
                                     x:Name="ErrorResultsText"
@@ -1295,12 +1312,12 @@
                                     <Button
                                         Padding="16,8"
                                         Command="{Binding SearchCommand}"
-                                        Content="Retry" />
+                                        Content="{DynamicResource Ui.Retry}" />
                                     <Button
                                         Margin="10,0,0,0"
                                         Padding="16,8"
                                         Command="{Binding ClearAllFiltersCommand}"
-                                        Content="Clear Filters" />
+                                        Content="{DynamicResource Ui.ClearFilters}" />
                                 </StackPanel>
                             </StackPanel>
                         </Border>
@@ -1409,7 +1426,7 @@
                                                     HorizontalAlignment="Center"
                                                     VerticalAlignment="Center"
                                                     Foreground="#909090"
-                                                    Text="No preview">
+                                                    Text="{DynamicResource Ui.NoPreview}">
                                                     <TextBlock.Style>
                                                         <Style TargetType="TextBlock">
                                                             <Setter Property="Visibility" Value="Collapsed" />
@@ -1441,7 +1458,7 @@
                                                         <TextBlock
                                                             FontSize="10"
                                                             Foreground="White"
-                                                            Text="✓ In Library" />
+                                                            Text="{DynamicResource Ui.InLibrary}" />
                                                     </Border>
                                                     <Border
                                                         Margin="4,0,0,0"
@@ -1452,7 +1469,7 @@
                                                         <TextBlock
                                                             FontSize="10"
                                                             Foreground="White"
-                                                            Text="⬆ Update" />
+                                                            Text="{DynamicResource Ui.Update}" />
                                                     </Border>
                                                 </StackPanel>
 
@@ -1492,12 +1509,12 @@
                                                         Padding="4,2"
                                                         Background="#795548"
                                                         CornerRadius="2"
-                                                        ToolTip="Requires external download"
+                                                        ToolTip="{DynamicResource Ui.RequiresExternalDownload}"
                                                         Visibility="{Binding IsExternallyHosted, Converter={StaticResource BoolToVis}}">
                                                         <TextBlock
                                                             FontSize="10"
                                                             Foreground="White"
-                                                            Text="🔗 External" />
+                                                            Text="{DynamicResource Ui.External2}" />
                                                     </Border>
                                                 </StackPanel>
 
@@ -1524,7 +1541,7 @@
                                                             FontSize="14"
                                                             FontWeight="SemiBold"
                                                             Foreground="#E0E0E0"
-                                                            ToolTip="Download or update package and dependencies"
+                                                            ToolTip="{DynamicResource Ui.DownloadOrUpdatePackageAndDependencies}"
                                                             Visibility="{Binding ShowsCardDownloadAll, Converter={StaticResource BoolToVis}}">
                                                             <Button.Template>
                                                                 <ControlTemplate TargetType="Button">
@@ -1636,7 +1653,7 @@
                                                         Padding="3,0"
                                                         Background="#607D8B"
                                                         CornerRadius="3"
-                                                        ToolTip="Open in system browser">
+                                                        ToolTip="{DynamicResource Ui.OpenInSystemBrowser}">
                                                         <Border.Style>
                                                             <Style TargetType="Border">
                                                                 <Setter Property="Visibility" Value="Visible" />
@@ -1713,7 +1730,7 @@
                                                         Margin="0,0,10,0"
                                                         FontSize="11"
                                                         Foreground="{StaticResource DarkTextSecondary}"
-                                                        ToolTip="Download count">
+                                                        ToolTip="{DynamicResource Ui.DownloadCount}">
                                                         <Run Text="⬇" />
                                                         <Run Text="{Binding DownloadCount, Mode=OneWay}" />
                                                     </TextBlock>
@@ -1724,7 +1741,7 @@
                                                         Margin="0,0,10,0"
                                                         FontSize="11"
                                                         Foreground="{StaticResource DarkTextSecondary}"
-                                                        ToolTip="Rating (number of ratings)">
+                                                        ToolTip="{DynamicResource Ui.RatingNumberOfRatings}">
                                                         <Run Text="⭐" />
                                                         <Run Text="{Binding RatingDisplay, Mode=OneWay}" />
                                                     </TextBlock>
@@ -1809,14 +1826,14 @@
                                     HorizontalAlignment="Center"
                                     FontSize="14"
                                     Foreground="{StaticResource DarkText}"
-                                    Text="No results match this library filter."
+                                    Text="{DynamicResource Ui.NoResultsMatchThisLibraryFilter}"
                                     TextAlignment="Center"
                                     TextWrapping="Wrap" />
                                 <Button
                                     Margin="0,14,0,0"
                                     Padding="16,0"
                                     Click="ShowAllLibraryFilter_Click"
-                                    Content="Show all on this page" />
+                                    Content="{DynamicResource Ui.ShowAllOnThisPage}" />
                             </StackPanel>
                         </Border>
                             </Grid>
@@ -1846,32 +1863,32 @@
                                             VerticalAlignment="Center"
                                             FontSize="12"
                                             Foreground="{StaticResource DarkTextSecondary}"
-                                            Text="Checking for updates…" />
+                                            Text="{DynamicResource Ui.CheckingForUpdates}" />
                                     </StackPanel>
                                     <TextBlock
                                         VerticalAlignment="Center"
                                         FontSize="13"
                                         FontWeight="SemiBold"
                                         Foreground="{StaticResource DarkText}"
-                                        Text="Library updates" />
+                                        Text="{DynamicResource Ui.LibraryUpdates}" />
                                     <Button
                                         x:Name="UpdatesDownloadSelectedButton"
                                         Margin="12,0,0,0"
                                         Padding="12,4"
                                         Click="DownloadSelectedUpdates_Click"
-                                        Content="Update selected" />
+                                        Content="{DynamicResource Ui.UpdateSelected}" />
                                     <Button
                                         x:Name="UpdatesDownloadAllButton"
                                         Margin="6,0,0,0"
                                         Padding="12,4"
                                         Click="DownloadAllUpdates_Click"
-                                        Content="Update all" />
+                                        Content="{DynamicResource Ui.UpdateAll}" />
                                     <Button
                                         x:Name="UpdatesRefreshButton"
                                         Margin="6,0,0,0"
                                         Padding="12,4"
                                         Click="RefreshUpdates_Click"
-                                        Content="Refresh" />
+                                        Content="{DynamicResource Ui.Refresh}" />
                                 </DockPanel>
                                 <DataGrid
                                     x:Name="UpdatesWorkGrid"
@@ -1904,19 +1921,19 @@
                                         <DataGridTextColumn
                                             Width="*"
                                             Binding="{Binding Filename}"
-                                            Header="Package" />
+                                            Header="{DynamicResource Ui.Package}" />
                                         <DataGridTextColumn
                                             Width="110"
                                             Binding="{Binding VersionChange}"
-                                            Header="Local → Hub" />
+                                            Header="{DynamicResource Ui.LocalHub}" />
                                         <DataGridTextColumn
                                             Width="90"
                                             Binding="{Binding FileSizeFormatted}"
-                                            Header="Size" />
+                                            Header="{DynamicResource Ui.Size}" />
                                         <DataGridTextColumn
                                             Width="160"
                                             Binding="{Binding Status}"
-                                            Header="Status" />
+                                            Header="{DynamicResource Ui.Status}" />
                                         <DataGridTemplateColumn Width="110" Header="">
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
@@ -1942,7 +1959,7 @@
                                         VerticalAlignment="Center"
                                         FontSize="14"
                                         Foreground="{StaticResource DarkText}"
-                                        Text="All packages are up to date."
+                                        Text="{DynamicResource Ui.AllPackagesAreUpToDate}"
                                         TextAlignment="Center" />
                                 </Border>
                                 <Grid
@@ -1959,7 +1976,7 @@
                                             HorizontalAlignment="Center"
                                             FontSize="16"
                                             Foreground="{StaticResource DarkText}"
-                                            Text="Checking for updates…" />
+                                            Text="{DynamicResource Ui.CheckingForUpdates}" />
                                         <ProgressBar
                                             Width="200"
                                             Height="20"
@@ -1994,42 +2011,42 @@
                                             VerticalAlignment="Center"
                                             FontSize="12"
                                             Foreground="{StaticResource DarkTextSecondary}"
-                                            Text="Scanning for missing dependencies…" />
+                                            Text="{DynamicResource Ui.ScanningForMissingDependencies}" />
                                     </StackPanel>
                                     <TextBlock
                                         VerticalAlignment="Center"
                                         FontSize="13"
                                         FontWeight="SemiBold"
                                         Foreground="{StaticResource DarkText}"
-                                        Text="Missing dependencies" />
+                                        Text="{DynamicResource Ui.MissingDependencies}" />
                                     <Button
                                         x:Name="MissingDownloadSelectedButton"
                                         Margin="12,0,0,0"
                                         Padding="12,4"
                                         Click="DownloadSelectedMissing_Click"
-                                        Content="Download selected" />
+                                        Content="{DynamicResource Ui.DownloadSelected}" />
                                     <Button
                                         x:Name="MissingDownloadAllButton"
                                         Margin="6,0,0,0"
                                         Padding="12,4"
                                         Click="DownloadAllMissing_Click"
-                                        Content="Download all on Hub" />
+                                        Content="{DynamicResource Ui.DownloadAllOnHub}" />
                                     <Button
                                         Margin="6,0,0,0"
                                         Padding="12,4"
                                         Click="MissingDepsSaveListButton_Click"
-                                        Content="Save list" />
+                                        Content="{DynamicResource Ui.SaveList}" />
                                     <Button
                                         Margin="6,0,0,0"
                                         Padding="12,4"
                                         Click="MissingDepsCopyListButton_Click"
-                                        Content="Copy list" />
+                                        Content="{DynamicResource Ui.CopyList}" />
                                     <Button
                                         x:Name="MissingRefreshButton"
                                         Margin="6,0,0,0"
                                         Padding="12,4"
                                         Click="RefreshMissing_Click"
-                                        Content="Refresh" />
+                                        Content="{DynamicResource Ui.Refresh}" />
                                 </DockPanel>
                                 <DataGrid
                                     x:Name="MissingWorkGrid"
@@ -2062,15 +2079,15 @@
                                         <DataGridTextColumn
                                             Width="*"
                                             Binding="{Binding Filename}"
-                                            Header="Package" />
+                                            Header="{DynamicResource Ui.Package}" />
                                         <DataGridTextColumn
                                             Width="90"
                                             Binding="{Binding FileSizeFormatted}"
-                                            Header="Size" />
+                                            Header="{DynamicResource Ui.Size}" />
                                         <DataGridTextColumn
                                             Width="140"
                                             Binding="{Binding Status}"
-                                            Header="Status" />
+                                            Header="{DynamicResource Ui.Status}" />
                                         <DataGridTemplateColumn Width="120" Header="">
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
@@ -2096,7 +2113,7 @@
                                         VerticalAlignment="Center"
                                         FontSize="14"
                                         Foreground="{StaticResource DarkText}"
-                                        Text="No missing dependencies."
+                                        Text="{DynamicResource Ui.NoMissingDependencies}"
                                         TextAlignment="Center"
                                         TextWrapping="Wrap" />
                                 </Border>
@@ -2114,7 +2131,7 @@
                                             HorizontalAlignment="Center"
                                             FontSize="16"
                                             Foreground="{StaticResource DarkText}"
-                                            Text="Scanning for missing dependencies…" />
+                                            Text="{DynamicResource Ui.ScanningForMissingDependencies}" />
                                         <ProgressBar
                                             Width="200"
                                             Height="20"
@@ -2163,16 +2180,16 @@
                                             FontSize="13"
                                             FontWeight="SemiBold"
                                             Foreground="{StaticResource DarkText}"
-                                            Text="📥 Download Queue" />
+                                            Text="{DynamicResource Ui.DownloadQueue}" />
                                         <Button
                                             x:Name="OpenDownloadingButton"
                                             Grid.Column="1"
                                             Margin="0,0,8,0"
                                             Padding="6,2"
                                             Click="OpenDownloading_Click"
-                                            Content="📂 View Details"
+                                            Content="{DynamicResource Ui.ViewDetails}"
                                             FontSize="10"
-                                            ToolTip="Open detail panels for downloading resources"
+                                            ToolTip="{DynamicResource Ui.OpenDetailPanelsForDownloadingResources}"
                                             Visibility="Collapsed">
                                             <Button.Style>
                                                 <Style TargetType="Button">
@@ -2263,7 +2280,7 @@
                                                             FontSize="14"
                                                             FontWeight="Bold"
                                                             Tag="{Binding}"
-                                                            ToolTip="Cancel Download"
+                                                            ToolTip="{DynamicResource Ui.CancelDownload}"
                                                             Visibility="{Binding CanCancel, Converter={StaticResource BoolToVis}}">
                                                             <Button.Style>
                                                                 <Style TargetType="Button">
@@ -2345,7 +2362,7 @@
                                         Padding="10,4"
                                         HorizontalAlignment="Right"
                                         Click="CancelAllDownloads_Click"
-                                        Content="Cancel All"
+                                        Content="{DynamicResource Ui.CancelAll}"
                                         FontSize="11">
                                         <Button.Style>
                                             <Style TargetType="Button">
@@ -2402,7 +2419,7 @@
                     Click="TogglePanel_Click"
                     Content="▶"
                     FontSize="10"
-                    ToolTip="Hide details panel">
+                    ToolTip="{DynamicResource Ui.HideDetailsPanel}">
                     <Button.Resources>
                         <Style TargetType="Border">
                             <Setter Property="CornerRadius" Value="4,0,0,4" />
@@ -2457,7 +2474,7 @@
                                         Click="OpenResourceLandingInBrowser_Click"
                                         Cursor="Hand"
                                         FontSize="12"
-                                        ToolTip="Open in system browser"
+                                        ToolTip="{DynamicResource Ui.OpenInSystemBrowser}"
                                         Visibility="Collapsed">
                                         <Button.Style>
                                             <Style TargetType="Button">
@@ -2503,7 +2520,7 @@
                                         Click="CopyResourceLandingLink_Click"
                                         Cursor="Hand"
                                         FontSize="12"
-                                        ToolTip="Copy Hub link"
+                                        ToolTip="{DynamicResource Ui.CopyHubLink}"
                                         Visibility="Collapsed">
                                         <Button.Style>
                                             <Style TargetType="Button">
@@ -2578,7 +2595,7 @@
                                 MouseLeftButtonDown="DetailCreator_Click"
                                 Text=""
                                 TextDecorations="Underline"
-                                ToolTip="Click to filter by this creator" />
+                                ToolTip="{DynamicResource Ui.ClickToFilterByThisCreator}" />
                             <!--  Support Creator Link  -->
                             <TextBlock
                                 x:Name="SupportCreatorButton"
@@ -2588,9 +2605,9 @@
                                 FontSize="14"
                                 Foreground="#E85B9C"
                                 MouseLeftButtonDown="SupportCreator_Click"
-                                Text="( ♥️ Support Author )"
+                                Text="{DynamicResource Ui.SupportAuthor}"
                                 TextDecorations="Underline"
-                                ToolTip="Open creator's support/promotional page"
+                                ToolTip="{DynamicResource Ui.OpenCreatorSSupportPromotionalPage}"
                                 Visibility="Collapsed" />
                         </StackPanel>
 
@@ -2611,9 +2628,9 @@
                                 Padding="8,4"
                                 HorizontalAlignment="Stretch"
                                 Click="MissingDepsSaveListButton_Click"
-                                Content="💾 Save list to file"
+                                Content="{DynamicResource Ui.SaveListToFile}"
                                 FontSize="12"
-                                ToolTip="Save missing dependencies list to a text file" />
+                                ToolTip="{DynamicResource Ui.SaveMissingDependenciesListToATextFile}" />
                             <Button
                                 x:Name="MissingDepsCopyListButton"
                                 Grid.Column="1"
@@ -2621,9 +2638,9 @@
                                 Padding="8,4"
                                 HorizontalAlignment="Stretch"
                                 Click="MissingDepsCopyListButton_Click"
-                                Content="📋 Copy list to clipboard"
+                                Content="{DynamicResource Ui.CopyListToClipboard}"
                                 FontSize="12"
-                                ToolTip="Copy missing dependencies list to clipboard" />
+                                ToolTip="{DynamicResource Ui.CopyMissingDependenciesListToClipboard}" />
                         </Grid>
 
                         <!--  Navigation Stack Controls Row  -->
@@ -2650,7 +2667,7 @@
                                 Click="StackDropdownButton_Click"
                                 Content="▼"
                                 FontSize="9"
-                                ToolTip="Show all items in stack - click to navigate">
+                                ToolTip="{DynamicResource Ui.ShowAllItemsInStackClickToNavigate}">
                                 <Button.Style>
                                     <Style TargetType="Button">
                                         <Setter Property="Background" Value="Transparent" />
@@ -2689,7 +2706,7 @@
                                 Click="ClearStackButton_Click"
                                 Content="✕"
                                 FontSize="9"
-                                ToolTip="Clear navigation stack">
+                                ToolTip="{DynamicResource Ui.ClearNavigationStack}">
                                 <Button.Style>
                                     <Style TargetType="Button">
                                         <Setter Property="Background" Value="Transparent" />
@@ -2808,7 +2825,7 @@
                                 <TextBlock
                                     FontSize="10"
                                     Foreground="White"
-                                    Text="✓ In Library" />
+                                    Text="{DynamicResource Ui.InLibrary}" />
                             </Border>
                             <Border
                                 x:Name="DetailUpdateBadge"
@@ -2820,7 +2837,7 @@
                                 <TextBlock
                                     FontSize="10"
                                     Foreground="White"
-                                    Text="⬆ Update Available" />
+                                    Text="{DynamicResource Ui.UpdateAvailable}" />
                             </Border>
                             <Border
                                 x:Name="DetailExternalBadge"
@@ -2828,12 +2845,12 @@
                                 Padding="6,3"
                                 Background="#795548"
                                 CornerRadius="3"
-                                ToolTip="Requires external download"
+                                ToolTip="{DynamicResource Ui.RequiresExternalDownload}"
                                 Visibility="Collapsed">
                                 <TextBlock
                                     FontSize="10"
                                     Foreground="White"
-                                    Text="🔗 External" />
+                                    Text="{DynamicResource Ui.External2}" />
                             </Border>
                         </WrapPanel>
 
@@ -2873,7 +2890,7 @@
                                 MouseLeftButtonDown="DetailCategory_Click"
                                 Text=""
                                 TextDecorations="Underline"
-                                ToolTip="Click to filter by this category"
+                                ToolTip="{DynamicResource Ui.ClickToFilterByThisCategory}"
                                 Visibility="Collapsed" />
                             <TextBlock
                                 x:Name="DetailDownloads"
@@ -2881,21 +2898,21 @@
                                 FontSize="12"
                                 Foreground="{StaticResource DarkTextSecondary}"
                                 Text=""
-                                ToolTip="Download count" />
+                                ToolTip="{DynamicResource Ui.DownloadCount}" />
                             <TextBlock
                                 x:Name="DetailRating"
                                 Margin="0,0,14,4"
                                 FontSize="12"
                                 Foreground="{StaticResource DarkTextSecondary}"
                                 Text=""
-                                ToolTip="Rating (number of ratings)" />
+                                ToolTip="{DynamicResource Ui.RatingNumberOfRatings}" />
                             <TextBlock
                                 x:Name="DetailDependencies"
                                 Margin="0,0,14,4"
                                 FontSize="12"
                                 Foreground="#E57373"
                                 Text=""
-                                ToolTip="Number of dependencies required"
+                                ToolTip="{DynamicResource Ui.NumberOfDependenciesRequired}"
                                 Visibility="Collapsed" />
                             <TextBlock
                                 x:Name="DetailFileSize"
@@ -2903,7 +2920,7 @@
                                 FontSize="12"
                                 Foreground="{StaticResource DarkTextSecondary}"
                                 Text=""
-                                ToolTip="Total file size"
+                                ToolTip="{DynamicResource Ui.TotalFileSize}"
                                 Visibility="Collapsed" />
                             <TextBlock
                                 x:Name="DetailLastUpdate"
@@ -2911,7 +2928,7 @@
                                 FontSize="12"
                                 Foreground="#909090"
                                 Text=""
-                                ToolTip="Last updated"
+                                ToolTip="{DynamicResource Ui.LastUpdated}"
                                 Visibility="Collapsed" />
                         </WrapPanel>
 
@@ -2937,7 +2954,7 @@
                             FontSize="13"
                             FontWeight="SemiBold"
                             Foreground="{StaticResource DarkText}"
-                            Text="📦 Package Files" />
+                            Text="{DynamicResource Ui.PackageFiles}" />
 
                         <!--  Download All Button / Progress Bar  -->
                         <Grid x:Name="DownloadAllContainer" Margin="0,6,0,10">
@@ -2956,7 +2973,7 @@
                                 HorizontalAlignment="Stretch"
                                 VerticalContentAlignment="Center"
                                 Click="DownloadAll_Click"
-                                Content="⬇ Download All"
+                                Content="{DynamicResource Ui.DownloadAll}"
                                 FontSize="12"
                                 FontWeight="SemiBold" />
 
@@ -2988,19 +3005,19 @@
                                             BorderBrush="{StaticResource DarkBorder}"
                                             Foreground="{StaticResource DarkText}">
                                             <TextBlock LineHeight="16" TextWrapping="Wrap">
-                                                <Run FontWeight="SemiBold" Text="No Change:" />
+                                                <Run FontWeight="SemiBold" Text="{DynamicResource Ui.NoChange}" />
                                                 <LineBreak />
-                                                <Run Text="Keep all old versions in their original location" />
-                                                <LineBreak />
-                                                <LineBreak />
-                                                <Run FontWeight="SemiBold" Text="Archive All Old:" />
-                                                <LineBreak />
-                                                <Run Text="Move all old versions to \ArchivedPackages\OldPackages\" />
+                                                <Run Text="{DynamicResource Ui.KeepAllOldVersionsInTheirOriginalLocation}" />
                                                 <LineBreak />
                                                 <LineBreak />
-                                                <Run FontWeight="SemiBold" Text="Discard All Old:" />
+                                                <Run FontWeight="SemiBold" Text="{DynamicResource Ui.ArchiveAllOld2}" />
                                                 <LineBreak />
-                                                <Run Text="Move all old versions to \DeletedPackages\OldVersions\" />
+                                                <Run Text="{DynamicResource Ui.MoveAllOldVersionsToArchivedPackagesOldPackages}" />
+                                                <LineBreak />
+                                                <LineBreak />
+                                                <Run FontWeight="SemiBold" Text="{DynamicResource Ui.DiscardAllOld}" />
+                                                <LineBreak />
+                                                <Run Text="{DynamicResource Ui.MoveAllOldVersionsToDeletedPackagesOldVersions}" />
                                             </TextBlock>
                                         </ToolTip>
                                     </TextBlock.ToolTip>
@@ -3012,16 +3029,16 @@
                                     VerticalAlignment="Center"
                                     FontSize="11"
                                     Foreground="{StaticResource DarkTextSecondary}"
-                                    Text="After Update Complete -&gt;" />
+                                    Text="{DynamicResource Ui.AfterUpdateComplete}" />
 
                                 <ComboBox
                                     x:Name="OldVersionHandlingDropdown"
                                     Grid.Column="2"
                                     HorizontalAlignment="Stretch"
                                     FontSize="11">
-                                    <ComboBoxItem Content="No Change" IsSelected="True" />
-                                    <ComboBoxItem Content="Archive All Old" />
-                                    <ComboBoxItem Content="Discard All Old" />
+                                    <ComboBoxItem Tag="No Change" Content="{DynamicResource Ui.NoChange2}" IsSelected="True" />
+                                    <ComboBoxItem Tag="Archive All Old" Content="{DynamicResource Ui.ArchiveAllOld}" />
+                                    <ComboBoxItem Tag="Discard All Old" Content="{DynamicResource Ui.DiscardAllOld2}" />
                                 </ComboBox>
                             </Grid>
 
@@ -3029,18 +3046,18 @@
                                 <CheckBox
                                     x:Name="LoadAfterDownloadCheck"
                                     Checked="LoadAfterDownloadCheck_Changed"
-                                    Content=" Load Dependencies After Download"
+                                    Content="{DynamicResource Ui.LoadDependenciesAfterDownload}"
                                     Style="{StaticResource HubOptionCheckBoxStyle}"
-                                    ToolTip="After downloading a package, automatically load its dependencies."
+                                    ToolTip="{DynamicResource Ui.AfterDownloadingAPackageAutomaticallyLoadItsDependencies}"
                                     Unchecked="LoadAfterDownloadCheck_Changed" />
 
                                 <CheckBox
                                     x:Name="HideInstalledCheck"
                                     Margin="0,4,0,0"
                                     Checked="HideInstalledCheck_Changed"
-                                    Content=" Hide Installed Packages"
+                                    Content="{DynamicResource Ui.HideInstalledPackages}"
                                     Style="{StaticResource HubOptionCheckBoxStyle}"
-                                    ToolTip="Hide packages and dependencies that are already in your library."
+                                    ToolTip="{DynamicResource Ui.HidePackagesAndDependenciesThatAreAlreadyIn}"
                                     Unchecked="HideInstalledCheck_Changed" />
                             </StackPanel>
 
@@ -3082,7 +3099,7 @@
                                                 FontSize="11"
                                                 FontWeight="SemiBold"
                                                 Foreground="White"
-                                                Text="Downloading..." />
+                                                Text="{DynamicResource Ui.Downloading}" />
                                             <TextBlock
                                                 x:Name="DownloadProgressDetail"
                                                 HorizontalAlignment="Center"
@@ -3102,7 +3119,7 @@
                                     Click="CancelAllDetailDownloads_Click"
                                     FontSize="12"
                                     FontWeight="SemiBold"
-                                    ToolTip="Cancel all active downloads">
+                                    ToolTip="{DynamicResource Ui.CancelAllActiveDownloads}">
                                     <Button.Style>
                                         <Style TargetType="Button">
                                             <Setter Property="Background" Value="#FFCC3333" />
@@ -3123,7 +3140,7 @@
                                                                 FontSize="12"
                                                                 FontWeight="SemiBold"
                                                                 Foreground="White"
-                                                                Text="✕ Cancel" />
+                                                                Text="{DynamicResource Ui.Cancel2}" />
                                                         </Border>
                                                         <ControlTemplate.Triggers>
                                                             <Trigger Property="IsMouseOver" Value="True">
@@ -3145,7 +3162,7 @@
                             Margin="0,12,0,6"
                             Padding="10,6"
                             Click="LoadSubDependenciesButton_Click"
-                            Content="🔍 Find Sub-Dependencies"
+                            Content="{DynamicResource Ui.FindSubDependencies}"
                             FontSize="12"
                             FontWeight="SemiBold"
                             Visibility="Visible" />
@@ -3163,7 +3180,7 @@
                                 FontSize="13"
                                 FontWeight="SemiBold"
                                 Foreground="{StaticResource DarkText}"
-                                Text="🔗 Sub-dependencies (0)" />
+                                Text="{DynamicResource Ui.SubDependencies0}" />
                         </Border>
 
                         <!--  Sub-dependencies List  -->
@@ -3212,7 +3229,7 @@
                                                             <Setter Property="Background" Value="#FF333333" />
                                                             <Setter Property="Foreground" Value="#FFE0E0E0" />
                                                             <Setter Property="BorderBrush" Value="#FF4A4A4A" />
-                                                            <Setter Property="ToolTip" Value="Download" />
+                                                            <Setter Property="ToolTip" Value="{DynamicResource Ui.Download}" />
                                                             <Setter Property="Template">
                                                                 <Setter.Value>
                                                                     <ControlTemplate TargetType="Button">
@@ -3241,13 +3258,13 @@
                                                                 <DataTrigger Binding="{Binding HasUpdate}" Value="True">
                                                                     <Setter Property="Background" Value="#FFFF8C00" />
                                                                     <Setter Property="Foreground" Value="White" />
-                                                                    <Setter Property="ToolTip" Value="Download Update" />
+                                                                    <Setter Property="ToolTip" Value="{DynamicResource Ui.DownloadUpdate}" />
                                                                 </DataTrigger>
                                                                 <DataTrigger Binding="{Binding IsDownloading}" Value="True">
                                                                     <Setter Property="Background" Value="#FFCC3333" />
                                                                     <Setter Property="Foreground" Value="White" />
                                                                     <Setter Property="Content" Value="✕" />
-                                                                    <Setter Property="ToolTip" Value="Cancel Download" />
+                                                                    <Setter Property="ToolTip" Value="{DynamicResource Ui.CancelDownload}" />
                                                                     <Setter Property="FontWeight" Value="Bold" />
                                                                 </DataTrigger>
                                                             </Style.Triggers>
@@ -3263,7 +3280,7 @@
                                                     Content="📂"
                                                     FontSize="12"
                                                     Tag="{Binding}"
-                                                    ToolTip="Open in Explorer"
+                                                    ToolTip="{DynamicResource Ui.OpenInExplorer}"
                                                     Visibility="Collapsed">
                                                     <Button.Style>
                                                         <Style TargetType="Button">
@@ -3316,7 +3333,7 @@
                                 FontSize="13"
                                 FontWeight="SemiBold"
                                 Foreground="{StaticResource DarkText}"
-                                Text="📄 Files" />
+                                Text="{DynamicResource Ui.Files}" />
                             <Border
                                 Grid.Column="1"
                                 Width="150"
@@ -3341,7 +3358,7 @@
                                         FontSize="10"
                                         Foreground="#888888"
                                         IsHitTestVisible="False"
-                                        Text="Filter files..."
+                                        Text="{DynamicResource Ui.FilterFiles}"
                                         Visibility="{Binding Text, ElementName=DetailSearchBox, Converter={StaticResource NullToVis}, ConverterParameter=invert}" />
                                 </Grid>
                             </Border>
@@ -3404,7 +3421,7 @@
                                                             <Setter Property="Background" Value="#FF333333" />
                                                             <Setter Property="Foreground" Value="#FFE0E0E0" />
                                                             <Setter Property="BorderBrush" Value="#FF4A4A4A" />
-                                                            <Setter Property="ToolTip" Value="Download" />
+                                                            <Setter Property="ToolTip" Value="{DynamicResource Ui.Download}" />
                                                             <Setter Property="Template">
                                                                 <Setter.Value>
                                                                     <ControlTemplate TargetType="Button">
@@ -3433,13 +3450,13 @@
                                                                 <DataTrigger Binding="{Binding HasUpdate}" Value="True">
                                                                     <Setter Property="Background" Value="#FFFF8C00" />
                                                                     <Setter Property="Foreground" Value="White" />
-                                                                    <Setter Property="ToolTip" Value="Download Update" />
+                                                                    <Setter Property="ToolTip" Value="{DynamicResource Ui.DownloadUpdate}" />
                                                                 </DataTrigger>
                                                                 <DataTrigger Binding="{Binding IsDownloading}" Value="True">
                                                                     <Setter Property="Background" Value="#FFCC3333" />
                                                                     <Setter Property="Foreground" Value="White" />
                                                                     <Setter Property="Content" Value="✕" />
-                                                                    <Setter Property="ToolTip" Value="Cancel Download" />
+                                                                    <Setter Property="ToolTip" Value="{DynamicResource Ui.CancelDownload}" />
                                                                     <Setter Property="FontWeight" Value="Bold" />
                                                                 </DataTrigger>
                                                             </Style.Triggers>
@@ -3456,7 +3473,7 @@
                                                     Content="📂"
                                                     FontSize="12"
                                                     Tag="{Binding}"
-                                                    ToolTip="Open in Explorer"
+                                                    ToolTip="{DynamicResource Ui.OpenInExplorer}"
                                                     Visibility="Collapsed">
                                                     <Button.Style>
                                                         <Style TargetType="Button">
@@ -3505,7 +3522,7 @@
                             FontWeight="SemiBold"
                             Foreground="{StaticResource DarkText}"
                             Visibility="Collapsed">
-                            <Run x:Name="DependenciesHeaderText" Text="🔗 Dependencies" />
+                            <Run x:Name="DependenciesHeaderText" Text="{DynamicResource Ui.Dependencies2}" />
                         </TextBlock>
 
                         <ItemsControl x:Name="DetailDependenciesControl" Margin="0,6,0,0">
@@ -3557,7 +3574,7 @@
                                                             <Setter Property="Background" Value="#FF333333" />
                                                             <Setter Property="Foreground" Value="#FFE0E0E0" />
                                                             <Setter Property="BorderBrush" Value="#FF4A4A4A" />
-                                                            <Setter Property="ToolTip" Value="Download" />
+                                                            <Setter Property="ToolTip" Value="{DynamicResource Ui.Download}" />
                                                             <Setter Property="Template">
                                                                 <Setter.Value>
                                                                     <ControlTemplate TargetType="Button">
@@ -3586,13 +3603,13 @@
                                                                 <DataTrigger Binding="{Binding HasUpdate}" Value="True">
                                                                     <Setter Property="Background" Value="#FFFF8C00" />
                                                                     <Setter Property="Foreground" Value="White" />
-                                                                    <Setter Property="ToolTip" Value="Download Update" />
+                                                                    <Setter Property="ToolTip" Value="{DynamicResource Ui.DownloadUpdate}" />
                                                                 </DataTrigger>
                                                                 <DataTrigger Binding="{Binding IsDownloading}" Value="True">
                                                                     <Setter Property="Background" Value="#FFCC3333" />
                                                                     <Setter Property="Foreground" Value="White" />
                                                                     <Setter Property="Content" Value="✕" />
-                                                                    <Setter Property="ToolTip" Value="Cancel Download" />
+                                                                    <Setter Property="ToolTip" Value="{DynamicResource Ui.CancelDownload}" />
                                                                     <Setter Property="FontWeight" Value="Bold" />
                                                                 </DataTrigger>
                                                             </Style.Triggers>
@@ -3609,7 +3626,7 @@
                                                     Content="📂"
                                                     FontSize="12"
                                                     Tag="{Binding}"
-                                                    ToolTip="Open in Explorer"
+                                                    ToolTip="{DynamicResource Ui.OpenInExplorer}"
                                                     Visibility="Collapsed">
                                                     <Button.Style>
                                                         <Style TargetType="Button">
@@ -3679,14 +3696,14 @@
                         FontSize="13"
                         FontWeight="SemiBold"
                         Foreground="{StaticResource DarkText}"
-                        Text="Downloads" />
+                        Text="{DynamicResource Ui.Downloads2}" />
                     <Button
                         x:Name="DownloadDockCancelAll"
                         Grid.Column="1"
                         Margin="0,0,8,0"
                         Padding="12,4"
                         Click="CancelAllDownloads_Click"
-                        Content="Cancel all"
+                        Content="{DynamicResource Ui.CancelAll2}"
                         FontSize="12" />
                     <Button
                         x:Name="DownloadDockToggle"
@@ -3696,7 +3713,7 @@
                         Click="DownloadDockToggle_Click"
                         Content="▼"
                         FontSize="11"
-                        ToolTip="Collapse or expand download list" />
+                        ToolTip="{DynamicResource Ui.CollapseOrExpandDownloadList}" />
                 </Grid>
                 <ScrollViewer
                     x:Name="DownloadDockBody"
@@ -3733,7 +3750,7 @@
                                         Grid.Column="2"
                                         Padding="8,2"
                                         Click="CancelDownload_Click"
-                                        Content="Cancel"
+                                        Content="{DynamicResource Ui.Cancel}"
                                         FontSize="11"
                                         Tag="{Binding}"
                                         Visibility="{Binding CanCancel, Converter={StaticResource BoolToVis}}" />

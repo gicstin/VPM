@@ -24,8 +24,10 @@ namespace VPM
         public Dictionary<string, string> SelectedFilesToKeep { get; } =
             new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
-        public BatchSubfolderSelectionWindow(Dictionary<string, List<string>> packageInstances)
+        private readonly string _repositoryFolder;
+        public BatchSubfolderSelectionWindow(Dictionary<string, List<string>> packageInstances, string repositoryFolder)
         {
+            _repositoryFolder = repositoryFolder;
             InitializeComponent();
             ApplyDarkTitleBar();
             LoadPackageGroups(packageInstances ?? new Dictionary<string, List<string>>());
@@ -78,7 +80,7 @@ namespace VPM
             UpdateStatusText();
         }
 
-        private static PackageVersionItem CreateVersionItem(string filePath)
+        private PackageVersionItem CreateVersionItem(string filePath)
         {
             try
             {
@@ -114,8 +116,9 @@ namespace VPM
             }
         }
 
-        private static string GetRelativePath(string fullPath)
+        private string GetRelativePath(string fullPath)
         {
+            if (VPM.Services.VarRepository.Contains(_repositoryFolder, fullPath)) return UiText.Get("VARRepository2") + Path.GetRelativePath(_repositoryFolder, fullPath);
             try
             {
                 var pathParts = fullPath.Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
@@ -155,7 +158,7 @@ namespace VPM
 
         private void UpdateStatusText()
         {
-            StatusText.Text = $"{_packageGroups.Count} package(s) need a copy selected. Newest copy pre-selected for each.";
+            StatusText.Text = (UiText.IsChinese ? $"有 {_packageGroups.Count} 个包需要选择保留的副本，默认保留最新的副本。" : $"{_packageGroups.Count} package(s) need a copy selected. Newest copy pre-selected for each.");
         }
 
         private void DataGrid_PreventGripperAutoCollapse(object sender, MouseButtonEventArgs e)

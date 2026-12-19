@@ -2,7 +2,7 @@
     x:Class="VPM.Windows.MoveToDestinationsWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    Title="Configure Move To Destinations"
+    Title="{DynamicResource Ui.ConfigureMoveToDestinations}"
     Width="700"
     Height="500"
     MinWidth="500"
@@ -32,16 +32,16 @@
                 FontSize="18"
                 FontWeight="Bold"
                 Foreground="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}"
-                Text="📁 Move To Destinations" />
+                Text="{DynamicResource Ui.MoveToDestinations}" />
             <TextBlock
                 FontSize="13"
                 Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
-                Text="Configure destination folders for quickly moving packages. These will appear in the right-click context menu under 'Move To'."
+                Text="{DynamicResource Ui.ConfigureDestinationFoldersForQuicklyMovingPackagesThese}"
                 TextWrapping="Wrap" />
             <CheckBox
                 x:Name="DisableMoveToConfirmationCheckBox"
                 Margin="0,10,0,0"
-                Content="Disable move confirmation dialogs"
+                Content="{DynamicResource Ui.DisableMoveConfirmationDialogs}"
                 Foreground="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}" />
         </StackPanel>
 
@@ -103,7 +103,7 @@
                     </Style>
                 </DataGrid.RowStyle>
                 <DataGrid.Columns>
-                    <DataGridTemplateColumn Width="60" Header="Color">
+                    <DataGridTemplateColumn Width="60" Header="{DynamicResource Ui.Color}">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <Button
@@ -114,7 +114,7 @@
                                     BorderThickness="1"
                                     Click="ColorPickerButton_Click"
                                     Cursor="Hand"
-                                    ToolTip="Click to change status color">
+                                    ToolTip="{DynamicResource Ui.ClickToChangeStatusColor}">
                                     <Button.Template>
                                         <ControlTemplate TargetType="Button">
                                             <Border
@@ -143,7 +143,7 @@
                     <DataGridTextColumn
                         Width="100"
                         Binding="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
-                        Header="Name">
+                        Header="{DynamicResource Ui.Name}">
                         <DataGridTextColumn.ElementStyle>
                             <Style TargetType="TextBlock">
                                 <Setter Property="TextAlignment" Value="Center" />
@@ -155,7 +155,7 @@
                     <DataGridTextColumn
                         Width="*"
                         Binding="{Binding Path, UpdateSourceTrigger=PropertyChanged}"
-                        Header="Path"
+                        Header="{DynamicResource Ui.Path2}"
                         IsReadOnly="True">
                         <DataGridTextColumn.ElementStyle>
                             <Style TargetType="TextBlock">
@@ -168,7 +168,7 @@
                     <DataGridCheckBoxColumn
                         Width="60"
                         Binding="{Binding ShowInMainTable, UpdateSourceTrigger=PropertyChanged}"
-                        Header="Show">
+                        Header="{DynamicResource Ui.Show}">
                         <DataGridCheckBoxColumn.ElementStyle>
                             <Style TargetType="CheckBox">
                                 <Setter Property="HorizontalAlignment" Value="Center" />
@@ -180,7 +180,7 @@
                     <DataGridTextColumn
                         Width="120"
                         Binding="{Binding Description, UpdateSourceTrigger=PropertyChanged}"
-                        Header="Description">
+                        Header="{DynamicResource Ui.Description}">
                         <DataGridTextColumn.ElementStyle>
                             <Style TargetType="TextBlock">
                                 <Setter Property="TextAlignment" Value="Center" />
@@ -203,14 +203,14 @@
                 Height="32"
                 Margin="0,0,10,0"
                 Click="AddButton_Click"
-                Content="➕ Add" />
+                Content="{DynamicResource Ui.Add2}" />
             <Button
                 x:Name="EditButton"
                 Width="80"
                 Height="32"
                 Margin="0,0,10,0"
                 Click="EditButton_Click"
-                Content="✏️ Edit"
+                Content="{DynamicResource Ui.Edit}"
                 IsEnabled="False" />
             <Button
                 x:Name="RemoveButton"
@@ -218,7 +218,7 @@
                 Height="32"
                 Margin="0,0,10,0"
                 Click="RemoveButton_Click"
-                Content="🗑️ Remove"
+                Content="{DynamicResource Ui.Remove}"
                 IsEnabled="False" />
             <Button
                 x:Name="MoveUpButton"
@@ -226,14 +226,14 @@
                 Height="32"
                 Margin="0,0,10,0"
                 Click="MoveUpButton_Click"
-                Content="⬆️ Up"
+                Content="{DynamicResource Ui.Up}"
                 IsEnabled="False" />
             <Button
                 x:Name="MoveDownButton"
                 Width="80"
                 Height="32"
                 Click="MoveDownButton_Click"
-                Content="⬇️ Down"
+                Content="{DynamicResource Ui.Down}"
                 IsEnabled="False" />
         </StackPanel>
 
@@ -263,13 +263,13 @@
                     MinWidth="100"
                     Margin="0,0,10,0"
                     Click="SaveButton_Click"
-                    Content="💾 Save"
+                    Content="{DynamicResource Ui.Save}"
                     FontWeight="SemiBold" />
                 <Button
                     Height="36"
                     MinWidth="80"
                     Click="CancelButton_Click"
-                    Content="Cancel" />
+                    Content="{DynamicResource Ui.Cancel}" />
             </StackPanel>
         </Grid>
     </Grid>

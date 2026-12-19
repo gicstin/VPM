@@ -291,6 +291,7 @@
     </Style>
 
     <!--  Shared Filter ListBoxItem Style  -->
+    <local:LocalizedLabelConverter x:Key="LocalizedLabelConverter" />
     <Style x:Key="FilterListBoxItemStyle" TargetType="ListBoxItem">
         <Setter Property="Padding" Value="6" />
         <Setter Property="Template">
@@ -299,8 +300,15 @@
                     <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
                         <TextBlock
                             Margin="6,0,0,0"
-                            Text="{Binding}"
-                            TextWrapping="Wrap" />
+                            TextWrapping="Wrap">
+                            <TextBlock.Text>
+                                <MultiBinding Converter="{StaticResource LocalizedLabelConverter}" Mode="OneWay">
+                                    <Binding />
+                                    <Binding Path="Name" RelativeSource="{RelativeSource AncestorType=ListBox}" />
+                                    <Binding Source="{x:Static local:UiText.Current}" Path="Language" />
+                                </MultiBinding>
+                            </TextBlock.Text>
+                        </TextBlock>
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
@@ -661,7 +669,7 @@
         <Setter Property="Margin" Value="0,0,6,0" />
         <Setter Property="Padding" Value="0" />
         <Setter Property="FontSize" Value="15" />
-        <Setter Property="ToolTip" Value="Toggle filter section visibility" />
+        <Setter Property="ToolTip" Value="{DynamicResource Ui.ToggleFilterSectionVisibility}" />
     </Style>
 
     <!--  Filter Move Up Button Style  -->
@@ -676,7 +684,7 @@
         <Setter Property="Content" Value="▲" />
         <Setter Property="FontSize" Value="12" />
         <Setter Property="FontWeight" Value="Bold" />
-        <Setter Property="ToolTip" Value="Move filter up" />
+        <Setter Property="ToolTip" Value="{DynamicResource Ui.MoveFilterUp}" />
     </Style>
 
     <!--  Filter Move Down Button Style  -->
@@ -691,7 +699,7 @@
         <Setter Property="Content" Value="▼" />
         <Setter Property="FontSize" Value="12" />
         <Setter Property="FontWeight" Value="Bold" />
-        <Setter Property="ToolTip" Value="Move filter down" />
+        <Setter Property="ToolTip" Value="{DynamicResource Ui.MoveFilterDown}" />
     </Style>
 
     <!--  Filter Sort Button Style  -->
@@ -705,7 +713,7 @@
         <Setter Property="Content" Value="⇅" />
         <Setter Property="FontSize" Value="12" />
         <Setter Property="FontWeight" Value="Bold" />
-        <Setter Property="ToolTip" Value="Sort alphabetically" />
+        <Setter Property="ToolTip" Value="{DynamicResource Ui.SortAlphabetically}" />
     </Style>
 
     <!--  Filter Clear Button Style  -->
@@ -719,7 +727,7 @@
         <Setter Property="Content" Value="✕" />
         <Setter Property="FontSize" Value="12" />
         <Setter Property="FontWeight" Value="Bold" />
-        <Setter Property="ToolTip" Value="Clear filter" />
+        <Setter Property="ToolTip" Value="{DynamicResource Ui.ClearFilter}" />
         <Setter Property="Visibility" Value="Collapsed" />
     </Style>
 

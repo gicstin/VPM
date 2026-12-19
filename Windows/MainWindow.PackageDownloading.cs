@@ -100,7 +100,7 @@ namespace VPM
             if (_packageDownloader == null)
             {
                 CustomMessageBox.Show("Package downloader is not initialized. Please select a VAM folder first.",
-                    "Download Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    UiText.Get("DownloadError"), MessageBoxButton.OK, MessageBoxImage.Warning);
                 return false;
             }
             
@@ -135,7 +135,7 @@ namespace VPM
             catch (Exception ex)
             {
                 CustomMessageBox.Show($"Error downloading package: {ex.Message}",
-                    "Download Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    UiText.Get("DownloadError"), MessageBoxButton.OK, MessageBoxImage.Error);
                 return false;
             }
         }
@@ -149,7 +149,7 @@ namespace VPM
             if (_packageDownloader == null)
             {
                 CustomMessageBox.Show("Package downloader is not initialized. Please select a VAM folder first.",
-                    "Download Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    UiText.Get("DownloadError"), MessageBoxButton.OK, MessageBoxImage.Warning);
                 return new Dictionary<string, bool>();
             }
             
@@ -169,7 +169,7 @@ namespace VPM
                     if (!loadResult)
                     {
                         CustomMessageBox.Show("Failed to load package download list. Please try updating the online database first.",
-                            "Download Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                            UiText.Get("DownloadError"), MessageBoxButton.OK, MessageBoxImage.Warning);
                         return new Dictionary<string, bool>();
                     }
                 }
@@ -251,7 +251,7 @@ namespace VPM
             catch (Exception ex)
             {
                 CustomMessageBox.Show($"Error downloading packages: {ex.Message}",
-                    "Download Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    UiText.Get("DownloadError"), MessageBoxButton.OK, MessageBoxImage.Error);
                 return new Dictionary<string, bool>();
             }
         }
@@ -271,7 +271,7 @@ namespace VPM
                 
                 if (missingDeps.Count == 0)
                 {
-                    CustomMessageBox.Show("No missing dependencies found.",
+                    CustomMessageBox.Show(UiText.Get("NoMissingDependenciesFound"),
                         "No Missing Dependencies", MessageBoxButton.OK, MessageBoxImage.Information);
                     return;
                 }
@@ -281,7 +281,7 @@ namespace VPM
             catch (Exception ex)
             {
                 CustomMessageBox.Show($"Error downloading missing dependencies: {ex.Message}",
-                    "Download Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    UiText.Get("DownloadError"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         
@@ -318,7 +318,7 @@ namespace VPM
             catch (Exception ex)
             {
                 CustomMessageBox.Show($"Error downloading selected dependencies: {ex.Message}",
-                    "Download Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    UiText.Get("DownloadError"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         
@@ -388,7 +388,7 @@ namespace VPM
                 try
                 {
                     // Update progress window if it exists
-                    string message = e.AlreadyExisted ? "Package already exists" : "Download completed successfully";
+                    string message = e.AlreadyExisted ? "Package already exists" : UiText.Get("DownloadCompletedSuccessfully");
                     _currentProgressWindow?.MarkCompleted(e.PackageName, true, message);
                     
                     // Update dependency status after download completes

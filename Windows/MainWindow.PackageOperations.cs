@@ -174,7 +174,7 @@ namespace VPM
                 var regularPackages = selectedPackages.Where(p => !p.IsExternal && p.Status == "Available").ToList();
                 var totalCount = externalPackages.Count + regularPackages.Count;
 
-                ShowMainTableLoading("Loading packages...", totalCount);
+                ShowMainTableLoading(UiText.Get("LoadingPackages"), totalCount);
 
                 try
                 {
@@ -350,7 +350,7 @@ namespace VPM
             }
             catch (Exception)
             {
-                MessageBox.Show("Error during load operation", "Error",
+                MessageBox.Show("Error during load operation", UiText.Get("Error"),
                                MessageBoxButton.OK, MessageBoxImage.Error);
                 SetStatus("Load operation failed");
             }
@@ -688,7 +688,7 @@ namespace VPM
             catch (Exception ex)
             {
                 if (interactive)
-                    MessageBox.Show($"Error during load operation: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show($"Error during load operation: {ex.Message}", UiText.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
                 SetStatus("Load operation failed");
                 return (false, 0);
             }
@@ -704,7 +704,7 @@ namespace VPM
 
                 if (selectedPackages.Count == 0)
                 {
-                    MessageBox.Show("No packages selected.", "No Packages",
+                    MessageBox.Show(UiText.Get("NoPackagesSelected2"), "No Packages",
                                    MessageBoxButton.OK, MessageBoxImage.Information);
                     return;
                 }
@@ -723,7 +723,7 @@ namespace VPM
             }
             catch (Exception)
             {
-                MessageBox.Show("Error during load operation", "Error",
+                MessageBox.Show("Error during load operation", UiText.Get("Error"),
                                MessageBoxButton.OK, MessageBoxImage.Error);
                 SetStatus("Load operation failed");
             }
@@ -885,7 +885,7 @@ namespace VPM
             }
             catch (Exception)
             {
-                MessageBox.Show("Error unloading dependencies", "Error",
+                MessageBox.Show("Error unloading dependencies", UiText.Get("Error"),
                                MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
@@ -953,7 +953,7 @@ namespace VPM
                 var regularDeps = selectedDependencies.Where(d => d.Status == "Available" || d.Status == "Outdated" || d.Status == "Archived").ToList();
                 var totalCount = externalDeps.Count + regularDeps.Count;
 
-                ShowDependenciesTableLoading("Loading dependencies...", totalCount);
+                ShowDependenciesTableLoading(UiText.Get("LoadingDependencies"), totalCount);
 
                 try
                 {
@@ -1122,7 +1122,7 @@ namespace VPM
             }
             catch (Exception)
             {
-                MessageBox.Show("Error during load operation", "Error",
+                MessageBox.Show("Error during load operation", UiText.Get("Error"),
                                MessageBoxButton.OK, MessageBoxImage.Error);
                 SetStatus("Load operation failed");
             }
@@ -1274,7 +1274,7 @@ namespace VPM
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error unloading dependencies: {ex.Message}", "Error",
+                MessageBox.Show($"Error unloading dependencies: {ex.Message}", UiText.Get("Error"),
                                MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
@@ -1329,7 +1329,7 @@ namespace VPM
             }
             catch (Exception)
             {
-                MessageBox.Show("Error copying to clipboard", "Error",
+                MessageBox.Show("Error copying to clipboard", UiText.Get("Error"),
                                MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
@@ -1387,7 +1387,7 @@ namespace VPM
 
                 var dependencyNames = allAvailableDependencies.Select(d => d.DisplayName).ToList();
 
-                ShowDependenciesTableLoading("Loading dependencies...", dependencyNames.Count);
+                ShowDependenciesTableLoading(UiText.Get("LoadingDependencies"), dependencyNames.Count);
 
                 try
                 {
@@ -1483,7 +1483,7 @@ namespace VPM
             }
             catch (Exception)
             {
-                MessageBox.Show("Error during load operation", "Error",
+                MessageBox.Show("Error during load operation", UiText.Get("Error"),
                                MessageBoxButton.OK, MessageBoxImage.Error);
                 SetStatus("Load operation failed");
             }
@@ -1554,8 +1554,8 @@ namespace VPM
                     {
                         var availableCount = Dependencies.Count(d => d.Status == "Available" || d.Status == "Outdated" || d.Status == "Archived" || d.Status?.StartsWith("#") == true);
                         var allVerb = PackageStatusDisplay.UseWhitelistVerbs
-                            ? (availableCount == 1 ? "✅ Whitelist Dependency" : "✅ Whitelist All Dependencies")
-                            : (availableCount == 1 ? "📥 Load Dependency" : "📥 Load All Dependencies");
+                            ? (availableCount == 1 ? UiText.Get("WhitelistDependency") : UiText.Get("WhitelistAllDependencies"))
+                            : (availableCount == 1 ? UiText.Get("LoadDependency") : UiText.Get("LoadAllDependencies"));
                         var shortcut = selectedItems.Count == 1 ? "Space" : "Ctrl+Space";
                         LoadAllDependenciesButton.Content = FormatActionButton(allVerb, availableCount, shortcut);
                     }
@@ -1595,8 +1595,8 @@ namespace VPM
                     // Show Fix Duplicates button
                     FixDuplicatesButton.Visibility = Visibility.Visible;
                     FixDuplicatesButton.Content = duplicateCount == 1
-                        ? "🔧 Fix Duplicates"
-                        : $"🔧 Fix Duplicates ({duplicateCount})";
+                        ? UiText.Get("FixDuplicates2")
+                        : (UiText.IsChinese ? $"🔧 处理重复包 ({duplicateCount})" : $"🔧 Fix Duplicates ({duplicateCount})");
                     return;
                 }
 
@@ -1610,8 +1610,8 @@ namespace VPM
                 {
                     ArchiveOldButton.Visibility = Visibility.Visible;
                     ArchiveOldButton.Content = oldVersionCount == 1 
-                        ? "📦 Archive" 
-                        : $"📦 Archive ({oldVersionCount})";
+                        ? UiText.Get("Archive2")
+                        : (UiText.IsChinese ? $"📦 归档 ({oldVersionCount})" : $"📦 Archive ({oldVersionCount})");
                 }
                 else
                 {
@@ -1664,9 +1664,9 @@ namespace VPM
                     if (baBlocksLoad)
                     {
                         LoadPackagesButton.Content = loadVerb;
-                        LoadPackagesButton.ToolTip = "Disabled while BrowserAssist is managing packages";
+                        LoadPackagesButton.ToolTip = UiText.Get("DisabledWhileBrowserAssistIsManagingPackages");
                         LoadPackagesWithDepsButton.Content = depsVerb;
-                        LoadPackagesWithDepsButton.ToolTip = "Disabled while BrowserAssist is managing packages";
+                        LoadPackagesWithDepsButton.ToolTip = UiText.Get("DisabledWhileBrowserAssistIsManagingPackages");
                     }
                     else if (allSameStatus && normalizedStatuses[0] == "Available")
                     {
@@ -2269,7 +2269,7 @@ namespace VPM
                     SetStatus($"{skipped} locked by VPB, skipped");
                 if (oldVersions.Count == 0)
                 {
-                    DarkMessageBox.Show("Nothing to archive (all remaining are VPB-locked).", "Archive Old Versions",
+                    DarkMessageBox.Show("Nothing to archive (all remaining are VPB-locked).", UiText.Get("ArchiveOldVersions"),
                         MessageBoxButton.OK, MessageBoxImage.Information);
                     return;
                 }
@@ -2425,7 +2425,7 @@ namespace VPM
             catch (Exception ex)
             {
                 SetStatus($"Error archiving old versions: {ex.Message}");
-                DarkMessageBox.Show($"Failed to archive old versions: {ex.Message}", "Error", 
+                DarkMessageBox.Show((UiText.IsChinese ? $"归档旧版本失败 {ex.Message}" : $"Failed to archive old versions: {ex.Message}"), UiText.Get("Error"),
                                   MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }

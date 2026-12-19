@@ -80,24 +80,24 @@ namespace VPM
                         return;
                     }
                     
-                    SetStatus("Checking for package updates...");
+                    SetStatus(UiText.Get("CheckingForPackageUpdates"));
                 
                 // Load package source (local links.txt or Hub resources)
                 var sourceLoaded = await _updateChecker.LoadPackageSourceAsync();
                 if (!sourceLoaded)
                 {
-                    SetStatus("Failed to load package source for update checking");
+                    SetStatus(UiText.Get("FailedToLoadPackageSourceForUpdateChecking"));
                     return;
                 }
                 
                 // Show which source is being used
                 if (_updateChecker.IsUsingLocalLinks)
                 {
-                    SetStatus("Checking for updates using local links.txt...");
+                    SetStatus(UiText.Get("CheckingForUpdatesUsingLocalLinksTxt"));
                 }
                 else
                 {
-                    SetStatus("Checking for updates using Hub resources...");
+                    SetStatus(UiText.Get("CheckingForUpdatesUsingHubResources"));
                 }
                 
                 // CRITICAL FIX: Use the UNFILTERED package metadata, not the filtered UI collection!
@@ -156,7 +156,7 @@ namespace VPM
                 
                 if (onDiskPackages.Count == 0)
                 {
-                    SetStatus("No packages to check for updates");
+                    SetStatus(UiText.Get("NoPackagesToCheckForUpdates"));
                     return;
                 }
                 
@@ -180,12 +180,14 @@ namespace VPM
                     UpdateCheckUpdatesButton();
                 });
                 
-                    // Only show status if updates found - otherwise keep "Ready" status
+                    // Report when the background update check has completed.
                     if (_updateCount > 0)
                     {
-                        var sourceInfo = _updateChecker.IsUsingLocalLinks ? " (from links.txt)" : " (from Hub)";
-                        SetStatus($"Found {_updateCount} package update(s) available{sourceInfo}");
+                        var sourceInfo = _updateChecker.IsUsingLocalLinks ? UiText.Get("FromLinksTxt") : UiText.Get("FromHub");
+                        SetStatus((UiText.IsChinese ? $"发现 {_updateCount} 个可更新的包{sourceInfo}" : $"Found {_updateCount} package update(s) available{sourceInfo}"));
                     }
+                    else if (StatusText?.Text?.StartsWith(UiText.Get("CheckingForUpdatesUsing")) == true)
+                        SetStatus(UiText.Get("Ready"));
                 }
                 finally
                 {
@@ -195,7 +197,7 @@ namespace VPM
             }
             catch (Exception)
             {
-                SetStatus("Error checking for updates");
+                SetStatus(UiText.Get("ErrorCheckingForUpdates"));
             }
         }
         
@@ -310,7 +312,7 @@ namespace VPM
             try
             {
                 // Button removed from menu - this method is kept for compatibility
-                SetStatus("Checking for updates...");
+                SetStatus(UiText.Get("CheckingForUpdates2"));
                 await CheckForPackageUpdatesAsync();
                 
                 // If no updates found, return early
@@ -322,8 +324,8 @@ namespace VPM
                 // Otherwise, button shows results - open downloads window if updates available
                 if (_availableUpdatePackages == null || _availableUpdatePackages.Count == 0)
                 {
-                    CustomMessageBox.Show("No updates available.",
-                        "No Updates", MessageBoxButton.OK, MessageBoxImage.Information);
+                    CustomMessageBox.Show(UiText.Get("NoUpdatesAvailable"),
+                        UiText.Get("NoUpdates"), MessageBoxButton.OK, MessageBoxImage.Information);
                     return;
                 }
                 
@@ -331,8 +333,8 @@ namespace VPM
                 if (string.IsNullOrEmpty(_selectedFolder))
                 {
                     CustomMessageBox.Show(
-                        "Please select a VAM root folder first.",
-                        "No Folder Selected",
+                        UiText.Get("PleaseSelectAVAMRootFolderFirst"),
+                        UiText.Get("NoFolderSelected"),
                         MessageBoxButton.OK,
                         MessageBoxImage.Information);
                     return;
@@ -407,7 +409,7 @@ namespace VPM
             catch (Exception ex)
             {
                 CustomMessageBox.Show($"Error opening downloads window: {ex.Message}", 
-                    "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    UiText.Get("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         

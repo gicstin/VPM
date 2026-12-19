@@ -26,7 +26,7 @@ namespace VPM.Services
             _packageFileManager = packageFileManager; // Optional, but recommended for robust file operations
             _scanControl = scanControl;
             _addonPackagesFolder = Path.Combine(vamRootFolder ?? throw new ArgumentNullException(nameof(vamRootFolder)), "AddonPackages");
-            _allPackagesFolder = Path.Combine(vamRootFolder, "AllPackages");
+            _allPackagesFolder = packageFileManager?.RepositoryFolder ?? VarRepository.Default(vamRootFolder);
         }
 
         /// <summary>

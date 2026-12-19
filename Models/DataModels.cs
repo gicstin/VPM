@@ -458,13 +458,13 @@ namespace VPM.Models
             }
         }
         public string FileSizeFormatted => FormatHelper.FormatFileSize(FileSize);
-        public string DateFormatted => ModifiedDate?.ToString("MMM dd, yyyy") ?? "Unknown";
+        public string DateFormatted => ModifiedDate?.ToString("yyyy-MM-dd") ?? "Unknown";
         
         /// <summary>
         /// Pre-computed metadata line to reduce visual tree complexity in DataGrid
         /// Combines Deps, Dependents, Size, and Date into a single string
         /// </summary>
-        public string MetadataLine => $"Deps: {DependencyCount}  •  Dependents: {DependentsCount}  •  Size: {FileSizeFormatted}  •  Date: {DateFormatted}";
+        public string MetadataLine => (UiText.IsChinese ? $"依赖 {DependencyCount}  •  引用方 {DependentsCount}  •  大小 {FileSizeFormatted}  •  日期 {DateFormatted}" : $"Deps: {DependencyCount}  •  Used by: {DependentsCount}  •  {FileSizeFormatted}  •  {DateFormatted}");
         
         public string VersionStatus => IsLatestVersion ? "" : "Outdated";
         

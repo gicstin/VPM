@@ -446,6 +446,7 @@ namespace VPM
         /// </summary>
         private string GetRelativeDisplayPath(string fullPath)
         {
+            if (VPM.Services.VarRepository.Contains(_allPackagesPath, fullPath)) return UiText.Get("VARRepository2") + Path.GetRelativePath(_allPackagesPath, fullPath);
             try
             {
                 // Find the main folder (AddonPackages or AllPackages) in the path
@@ -523,7 +524,7 @@ namespace VPM
                 deleteCount += CountFilesToDelete(item);
             }
 
-            FixDuplicatesButton.Content = $"Fix Duplicates ({deleteCount})";
+            FixDuplicatesButton.Content = (UiText.IsChinese ? $"处理重复包 ({deleteCount})" : $"Fix Duplicates ({deleteCount})");
             FixDuplicatesButton.IsEnabled = hasSelection && deleteCount > 0;
         }
 
@@ -556,7 +557,7 @@ namespace VPM
 
         private void UpdateStatusText()
         {
-            StatusText.Text = $"Found {_duplicatePackages.Count} duplicate package(s)";
+            StatusText.Text = (UiText.IsChinese ? $"发现 {_duplicatePackages.Count} 个重复包" : $"Found {_duplicatePackages.Count} duplicate package(s)");
         }
 
         private void DuplicatesDataGrid_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
@@ -723,7 +724,7 @@ namespace VPM
 
             if (selectionGroups.Count > 0)
             {
-                var batchSelectionWindow = new BatchSubfolderSelectionWindow(selectionGroups)
+                var batchSelectionWindow = new BatchSubfolderSelectionWindow(selectionGroups, _allPackagesPath)
                 {
                     Owner = this
                 };
@@ -731,7 +732,7 @@ namespace VPM
                 var selectionResult = batchSelectionWindow.ShowDialog();
                 if (selectionResult != true)
                 {
-                    DarkMessageBox.Show("Duplicate fix cancelled. No files were changed.", "Fix Duplicates",
+                    DarkMessageBox.Show("Duplicate fix cancelled. No files were changed.", UiText.Get("FixDuplicates"),
                         MessageBoxButton.OK, MessageBoxImage.Information);
                     return;
                 }
@@ -824,7 +825,7 @@ namespace VPM
                         locked.Add(uid);
                     int skipped = packagesToDelete.RemoveAll(p => locked.Contains(VpbLockedPackagesStore.UidFromVarPath(p)));
                     if (skipped > 0)
-                        DarkMessageBox.Show($"{skipped} file(s) locked by VPB, skipped.", "Fix Duplicates",
+                        DarkMessageBox.Show($"{skipped} file(s) locked by VPB, skipped.", UiText.Get("FixDuplicates"),
                             MessageBoxButton.OK, MessageBoxImage.Information);
                 }
             }
@@ -832,7 +833,7 @@ namespace VPM
 
             if (packagesToDelete.Count == 0)
             {
-                DarkMessageBox.Show("No packages selected for deletion or moving.", "Fix Duplicates", 
+                DarkMessageBox.Show("No packages selected for deletion or moving.", UiText.Get("FixDuplicates"),
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }

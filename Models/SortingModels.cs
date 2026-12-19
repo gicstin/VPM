@@ -153,7 +153,8 @@ namespace VPM.Models
         {
             var field = value.GetType().GetField(value.ToString());
             var attribute = (DescriptionAttribute)Attribute.GetCustomAttribute(field, typeof(DescriptionAttribute));
-            return attribute?.Description ?? value.ToString();
+            var name = attribute?.Description ?? value.ToString();
+            return LocalizedLabelConverter.Label(name);
         }
 
         public static string GetDisplayText(this Enum value, bool isAscending)

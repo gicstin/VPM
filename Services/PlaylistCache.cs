@@ -24,7 +24,7 @@ namespace VPM.Services
             if (string.IsNullOrEmpty(cacheFolder))
             {
                 var appDataPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-                _cacheDirectory = Path.Combine(appDataPath, "VPM", "Cache");
+                _cacheDirectory = Path.Combine(appDataPath, "VPM-zhCN", "Cache");
             }
             else
             {

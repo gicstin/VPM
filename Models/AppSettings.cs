@@ -14,11 +14,13 @@ namespace VPM.Models
         private bool _isFirstLaunch = true;
         
         // UI Settings
+        private string _uiLanguage = UiText.Chinese;
         private string _theme = "System";
         private double _uiScale = 1.0;
         private int _imageColumns = 3;
         private bool _imageMatchWidth = false;
         private string _selectedFolder = "";
+        private string _varRepositoryFolder = "";
         private string _cacheFolder = "";
         private bool _cascadeFiltering = true;
         
@@ -181,6 +183,12 @@ namespace VPM.Models
         }
 
         // UI Settings Properties
+        public string UiLanguage
+        {
+            get => _uiLanguage;
+            set => SetProperty(ref _uiLanguage, UiText.Normalize(value));
+        }
+
         public string Theme
         {
             get => _theme;
@@ -210,6 +218,12 @@ namespace VPM.Models
         {
             get => _preferredImageAreaTab;
             set => SetProperty(ref _preferredImageAreaTab, value ?? "Images");
+        }
+
+        public string VarRepositoryFolder
+        {
+            get => _varRepositoryFolder;
+            set => SetProperty(ref _varRepositoryFolder, value ?? "");
         }
 
         public string SelectedFolder

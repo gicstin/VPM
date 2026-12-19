@@ -72,8 +72,11 @@ namespace VPM
             ApplyVpbToolbarState(check.IsInstalled, check.IsUpdateAvailable, check.IsPinned, check.PinnedVersion);
         }
 
+        private (bool Installed, bool UpdateAvailable, bool Pinned, string Version) _vpbToolbarState;
+
         private void ApplyVpbToolbarState(bool installed, bool updateAvailable, bool pinned = false, string pinnedVersion = null)
         {
+            _vpbToolbarState = (installed, updateAvailable, pinned, pinnedVersion);
             if (VpbPatchToolbarButton == null) return;
 
             bool gold;
@@ -82,28 +85,28 @@ namespace VPM
             if (!installed)
             {
                 gold = true;
-                content = "🧩 Install VPB";
-                tooltip = "Install VPB plugin for VaM";
+                content = UiText.Get("InstallVPB");
+                tooltip = UiText.Get("InstallVPBPluginForVaM");
             }
             else if (pinned)
             {
                 gold = false;
-                content = "🧩 VPB pinned";
+                content = UiText.Get("VPBPinned");
                 tooltip = string.IsNullOrWhiteSpace(pinnedVersion)
-                    ? "Pinned to an earlier VPB build — open to manage versions"
-                    : $"Pinned to VPB {pinnedVersion} — open to manage versions";
+                    ? UiText.Get("PinnedToAnEarlierVPBBuildOpenTo")
+                    : (UiText.IsChinese ? $"已固定到 VPB {pinnedVersion}，点击管理版本" : $"Pinned to VPB {pinnedVersion} — open to manage versions");
             }
             else if (updateAvailable)
             {
                 gold = false;
-                content = "🧩 Update VPB";
-                tooltip = "Update VPB plugin";
+                content = UiText.Get("UpdateVPB");
+                tooltip = UiText.Get("UpdateVPBPlugin");
             }
             else
             {
                 gold = false;
-                content = "🧩 Patch VaM";
-                tooltip = "Open VPB patcher";
+                content = UiText.Get("PatchVaM");
+                tooltip = UiText.Get("OpenVPBPatcher");
             }
 
             VpbPatchToolbarButton.Content = content;
@@ -230,8 +233,8 @@ namespace VPM
             var sb = new System.Text.StringBuilder(lead);
             if (sb.Length > 0) sb.Append('\n');
             sb.Append(look.HasAnything
-                ? $"{look.CoveredPackageCount:N0} packages matched by VPB's data packs."
-                : "No data packs applied yet — apply them in VPB's gallery settings.");
+                ? (UiText.IsChinese ? $"VPB 数据包已匹配 {look.CoveredPackageCount:N0} 个包。" : $"{look.CoveredPackageCount:N0} packages matched by VPB's data packs.")
+                : UiText.Get("NoDataPacksAppliedYetApplyThemIn"));
 
             var provenance = look.ProvenanceBlock();
             if (provenance.Length > 0) sb.Append('\n').Append(provenance);
@@ -247,27 +250,27 @@ namespace VPM
             if (VpbLookSearchMenuItem != null)
             {
                 VpbLookSearchMenuItem.ToolTip = VpbDataPackTooltip(
-                    "Search the \"this looks like\" subject and category VPB's Look-A-Pedia data pack matched to "
-                    + "each package, so searching Jinx finds a look named Kinx.");
+                    UiText.Get("SearchTheThisLooksLikeSubjectAndCategory2")
+                    + UiText.Get("EachPackageSoSearchingJinxFindsALook"));
             }
 
             if (VpbLookFilterExpandedGrid != null)
             {
                 VpbLookFilterExpandedGrid.ToolTip = VpbDataPackTooltip(
-                    "Filter by the \"this looks like\" subject Look-A-Pedia matched to each package.");
+                    UiText.Get("FilterByTheThisLooksLikeSubjectLook"));
             }
 
             if (VpbHubCategoryFilterExpandedGrid != null)
             {
                 VpbHubCategoryFilterExpandedGrid.ToolTip = VpbDataPackTooltip(
-                    "Filter by the category the creator uploaded the var under on the Hub — so Scenes means "
-                    + "real scenes, and a clothing var shipped inside a scene still reads as Clothing.");
+                    UiText.Get("FilterByTheCategoryTheCreatorUploadedThe")
+                    + UiText.Get("RealScenesAndAClothingVarShippedInside"));
             }
 
             if (VpbHubTagFilterExpandedGrid != null)
             {
                 VpbHubTagFilterExpandedGrid.ToolTip = VpbDataPackTooltip(
-                    "Filter by the tags the creator put on the Hub resource this package came from.");
+                    UiText.Get("FilterByTheTagsTheCreatorPutOn"));
             }
         }
 
@@ -704,7 +707,7 @@ namespace VPM
             var result = VpbRatingWriter.SetRatings(_selectedFolder, changes);
             if (!result.Success)
             {
-                DarkMessageBox.Show(result.Message, "VPB rating", MessageBoxButton.OK, MessageBoxImage.Warning);
+                DarkMessageBox.Show(result.Message, UiText.Get("VPBRating"), MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -738,7 +741,7 @@ namespace VPM
             var result = VpbRatingWriter.SetFileRatings(_selectedFolder, changes);
             if (!result.Success)
             {
-                DarkMessageBox.Show(result.Message, "VPB rating", MessageBoxButton.OK, MessageBoxImage.Warning);
+                DarkMessageBox.Show(result.Message, UiText.Get("VPBRating"), MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -777,7 +780,7 @@ namespace VPM
                 "VPB loads ratings once when VaM starts and rewrites the whole file when it saves, so a " +
                 "rating set here can be overwritten if you also rate something inside VPB before closing VaM.\n\n" +
                 "Rate anyway?",
-                "VaM is running",
+                UiText.Get("VaMIsRunning"),
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Warning);
 
@@ -800,7 +803,7 @@ namespace VPM
                 rateMenuItem.IsEnabled = customTargets.Count > 0 && !string.IsNullOrEmpty(_selectedFolder);
                 if (!rateMenuItem.IsEnabled) return;
 
-                rateMenuItem.Header = customTargets.Count > 1 ? $"⭐ Rate {customTargets.Count} items in VPB" : "⭐ Rate in VPB";
+                rateMenuItem.Header = customTargets.Count > 1 ? (UiText.IsChinese ? $"⭐ 为 {customTargets.Count} 项评分" : $"⭐ Rate {customTargets.Count} items in VPB") : UiText.Get("RateInVPB");
                 FillVpbRateMenuItems(rateMenuItem, customTargets.Select(t => t.VpbRating).Distinct().ToList());
                 return;
             }
@@ -809,7 +812,7 @@ namespace VPM
             rateMenuItem.IsEnabled = targets.Count > 0 && !string.IsNullOrEmpty(_selectedFolder);
             if (!rateMenuItem.IsEnabled) return;
 
-            rateMenuItem.Header = targets.Count > 1 ? $"⭐ Rate {targets.Count} packages in VPB" : "⭐ Rate in VPB";
+            rateMenuItem.Header = targets.Count > 1 ? (UiText.IsChinese ? $"⭐ 为 {targets.Count} 个包评分" : $"⭐ Rate {targets.Count} packages in VPB") : UiText.Get("RateInVPB");
             FillVpbRateMenuItems(rateMenuItem, targets.Select(t => t.VpbRating).Distinct().ToList());
         }
 
@@ -830,7 +833,7 @@ namespace VPM
             }
 
             rateMenuItem.Items.Add(new Separator());
-            var clear = new MenuItem { Header = "Clear rating", Tag = 0, IsChecked = current == 0 };
+            var clear = new MenuItem { Header = UiText.Get("ClearRating"), Tag = 0, IsChecked = current == 0 };
             clear.Click += VpbRate_Click;
             rateMenuItem.Items.Add(clear);
         }
@@ -850,9 +853,9 @@ namespace VPM
             tagsMenuItem.IsEnabled = keys.Count > 0 && !string.IsNullOrEmpty(_selectedFolder);
             if (!tagsMenuItem.IsEnabled) return;
 
-            tagsMenuItem.Header = count > 1 ? $"🏷 VPB Tags ({count} {noun})" : "🏷 VPB Tags";
+            tagsMenuItem.Header = count > 1 ? (UiText.IsChinese ? $"🏷 VPB 标签（{count} 项）" : $"🏷 VPB Tags ({count} {noun})") : UiText.Get("VPBTags");
 
-            var editItem = new MenuItem { Header = "🏷 Edit tags…" };
+            var editItem = new MenuItem { Header = UiText.Get("EditTags") };
             editItem.Click += EditVpbTags_Click;
             tagsMenuItem.Items.Add(editItem);
 
@@ -876,7 +879,7 @@ namespace VPM
                     : keys.Count(u => _vpbData.HasTag(u, tag));
                 var item = new MenuItem
                 {
-                    Header = carrying > 0 && carrying < keys.Count ? $"{tag}  ({carrying} of {keys.Count})" : tag,
+                    Header = carrying > 0 && carrying < keys.Count ? $"{tag}  ({carrying}/{keys.Count})" : tag,
                     Tag = tag,
                     IsCheckable = false,
                     IsChecked = carrying == keys.Count
@@ -1127,7 +1130,7 @@ namespace VPM
             {
                 VpbTagsScopeText.Text = _currentContentMode == "Custom"
                     ? "Select an item to manage its VPB tags"
-                    : "Select a package to manage its VPB tags";
+                    : UiText.Get("SelectAPackageToManageItsVPBTags");
                 if (VpbCurrentTagsPanel != null) VpbCurrentTagsPanel.ItemsSource = null;
                 if (VpbTagSuggestionList != null) VpbTagSuggestionList.ItemsSource = null;
                 if (VpbHubTagsPanel != null) VpbHubTagsPanel.ItemsSource = null;

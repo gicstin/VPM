@@ -14,6 +14,7 @@ namespace VPM.Services
         public double FileSizeSmallMax { get; set; } = 10;
         public double FileSizeMediumMax { get; set; } = 100;
         
+        public string RepositoryFolder { get; set; }
         public FavoritesManager FavoritesManager { get; set; } = null;
         
         public string SelectedStatus { get; set; } = null;
@@ -1227,20 +1228,18 @@ namespace VPM.Services
             
             // Look for AddonPackages or AllPackages in the path
             string addonPackagesMarker = $"{Path.DirectorySeparatorChar}AddonPackages{Path.DirectorySeparatorChar}";
-            string allPackagesMarker = $"{Path.DirectorySeparatorChar}AllPackages{Path.DirectorySeparatorChar}";
+
             
             int markerIndex = -1;
             
-            if (pathToCheck.Contains(addonPackagesMarker, StringComparison.OrdinalIgnoreCase))
+            if (VarRepository.Contains(RepositoryFolder, pathToCheck))
+                markerIndex = Path.TrimEndingDirectorySeparator(RepositoryFolder).Length + 1;
+            else if (pathToCheck.Contains(addonPackagesMarker, StringComparison.OrdinalIgnoreCase))
             {
                 markerIndex = pathToCheck.IndexOf(addonPackagesMarker, StringComparison.OrdinalIgnoreCase);
                 markerIndex += addonPackagesMarker.Length;
             }
-            else if (pathToCheck.Contains(allPackagesMarker, StringComparison.OrdinalIgnoreCase))
-            {
-                markerIndex = pathToCheck.IndexOf(allPackagesMarker, StringComparison.OrdinalIgnoreCase);
-                markerIndex += allPackagesMarker.Length;
-            }
+
             
             if (markerIndex > 0)
             {

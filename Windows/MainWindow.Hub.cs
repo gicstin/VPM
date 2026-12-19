@@ -45,7 +45,7 @@ namespace VPM
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Failed to open Hub Browser:\n\n{ex.Message}", "Error",
+                MessageBox.Show($"Failed to open Hub Browser:\n\n{ex.Message}", UiText.Get("Error"),
                     MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
@@ -122,7 +122,7 @@ namespace VPM
                 if (System.IO.Directory.Exists(addonPackages))
                     return addonPackages;
 
-                var allPackages = System.IO.Path.Combine(_settingsManager.Settings.SelectedFolder, "AllPackages");
+                var allPackages = RepositoryFolder;
                 if (System.IO.Directory.Exists(allPackages))
                     return allPackages;
 

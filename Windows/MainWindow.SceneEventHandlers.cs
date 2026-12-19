@@ -28,17 +28,7 @@ namespace VPM
         {
             if (sender is ComboBox comboBox && comboBox.SelectedItem is ComboBoxItem selectedItem)
             {
-                string content = selectedItem.Content.ToString();
-                
-                // Extract mode from content (e.g., "📦 Packages" -> "Packages")
-                string newMode = content switch
-                {
-                    "📦 Packages" => "Packages",
-                    "🎨 Custom" => "Custom",
-                    _ => "Packages"
-                };
-                
-                SwitchContentMode(newMode);
+                SwitchContentMode(selectedItem.Tag as string ?? "Packages");
             }
         }
 
@@ -98,16 +88,9 @@ namespace VPM
             // Update the dropdown to select the current mode
             if (ContentModeDropdown != null)
             {
-                string displayText = mode switch
-                {
-                    "Packages" => "📦 Packages",
-                    "Custom" => "🎨 Custom",
-                    _ => "📦 Packages"
-                };
-                
                 for (int i = 0; i < ContentModeDropdown.Items.Count; i++)
                 {
-                    if (ContentModeDropdown.Items[i] is ComboBoxItem item && item.Content.ToString() == displayText)
+                    if (ContentModeDropdown.Items[i] is ComboBoxItem item && item.Tag as string == mode)
                     {
                         ContentModeDropdown.SelectedIndex = i;
                         break;
@@ -193,7 +176,7 @@ namespace VPM
                     CustomAtomSearchClearButton.Visibility = Visibility.Collapsed;
                 
                 PackageSortButton.IsEnabled = true;
-                PackageSortButton.ToolTip = "Sort (Scroll to navigate)";
+                PackageSortButton.ToolTip = UiText.Get("SortScrollToNavigate2");
                 
                 DependenciesTabsContainer.Visibility = Visibility.Visible;
                 DependentsTab.Visibility = Visibility.Collapsed;
@@ -617,7 +600,7 @@ namespace VPM
 
             var contextMenu = new ContextMenu();
 
-            var copyItem = new MenuItem { Header = "Copy" };
+            var copyItem = new MenuItem { Header = UiText.Get("Copy") };
             copyItem.Click += (s, e) => CopySceneContent(dataGrid);
             contextMenu.Items.Add(copyItem);
 
@@ -1865,7 +1848,7 @@ namespace VPM
                     {
                         // Open folder and select the file
                         OpenFolderAndSelectFile(scene.FilePath);
-                        SetStatus($"Opened folder for: {scene.DisplayName}");
+                        SetStatus((UiText.IsChinese ? $"已打开所在目录 {scene.DisplayName}" : $"Opened folder for: {scene.DisplayName}"));
                         e.Handled = true;
                     }
                     else
@@ -1913,7 +1896,7 @@ namespace VPM
                     {
                         // Open folder and select the file
                         OpenFolderAndSelectFile(item.FilePath);
-                        SetStatus($"Opened folder for: {item.DisplayName}");
+                        SetStatus((UiText.IsChinese ? $"已打开所在目录 {item.DisplayName}" : $"Opened folder for: {item.DisplayName}"));
                         e.Handled = true;
                     }
                     else

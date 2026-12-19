@@ -21,6 +21,7 @@ namespace VPM.Services
         private readonly string _rootFolder;
         private readonly string _addonPackagesFolder;
         private readonly string _allPackagesFolder;
+        public string RepositoryFolder => _allPackagesFolder;
         private readonly string _archivedPackagesFolder;
 
         // Package management
@@ -100,12 +101,12 @@ namespace VPM.Services
             return _packageStatusIndex.GetOrAdd(packageName, _ => "Not Found");
         }
 
-        public PackageFileManager(string vamRootFolder, ImageManager imageManager)
+        public PackageFileManager(string vamRootFolder, ImageManager imageManager, string repositoryFolder = null)
         {
             _imageManager = imageManager ?? throw new ArgumentNullException(nameof(imageManager));
             _rootFolder = vamRootFolder ?? throw new ArgumentNullException(nameof(vamRootFolder));
             _addonPackagesFolder = Path.Combine(_rootFolder, "AddonPackages");
-            _allPackagesFolder = Path.Combine(_rootFolder, "AllPackages");
+            _allPackagesFolder = repositoryFolder ?? VarRepository.Default(_rootFolder);
             _archivedPackagesFolder = Path.Combine(_rootFolder, "ArchivedPackages");
             
             // Enhanced pattern to parse VAR filenames with better error handling
@@ -1064,7 +1065,7 @@ namespace VPM.Services
                 }
 
                 // If the target file is already in AddonPackages, it's already loaded
-                if (targetFile.StartsWith(_addonPackagesFolder, StringComparison.OrdinalIgnoreCase))
+                if (VarRepository.Contains(_addonPackagesFolder, targetFile))
                 {
                     OperationCompleted?.Invoke(this, new PackageOperationEventArgs
                     {
@@ -1080,7 +1081,7 @@ namespace VPM.Services
                 
                 // Preserve subfolder structure when moving from AllPackages to AddonPackages
                 string relativePath;
-                if (sourceFile.StartsWith(_allPackagesFolder, StringComparison.OrdinalIgnoreCase))
+                if (VarRepository.Contains(_allPackagesFolder, sourceFile))
                 {
                     relativePath = Path.GetRelativePath(_allPackagesFolder, sourceFile);
                 }
@@ -1382,9 +1383,11 @@ namespace VPM.Services
                 var relativePath = Path.GetRelativePath(_addonPackagesFolder, sourceFile);
                 var destinationFile = Path.Combine(_allPackagesFolder, relativePath);
 
-                // Check if destination already exists
+                // A separate repository may already contain an independently managed copy.
                 if (File.Exists(destinationFile))
                 {
+                    if (!string.Equals(_allPackagesFolder, VarRepository.Default(_rootFolder), StringComparison.OrdinalIgnoreCase))
+                        return (false, (UiText.IsChinese ? $"仓库中已有同名文件，已保留两份。请先处理重复包。\n{destinationFile}" : $"A file with this name already exists in the repository. Both copies were kept. Resolve the duplicate first.\n{destinationFile}"), null);
                     try
                     {
                         if (!handlesAlreadyReleased)
@@ -2068,7 +2071,7 @@ namespace VPM.Services
                     return;
 
                 // Don't remove the root folders themselves
-                if (string.Equals(Path.GetFullPath(directoryPath), Path.GetFullPath(rootFolder), StringComparison.OrdinalIgnoreCase))
+                if (!VarRepository.Contains(rootFolder, directoryPath))
                     return;
 
                 // Check if directory is empty (no files and no subdirectories)
@@ -2240,12 +2243,12 @@ namespace VPM.Services
             if (!string.IsNullOrEmpty(exact))
             {
                 info.CurrentPath = exact;
-                if (exact.StartsWith(_addonPackagesFolder, StringComparison.OrdinalIgnoreCase))
+                if (VarRepository.Contains(_addonPackagesFolder, exact))
                 {
                     info.Status = "Loaded";
                     info.LoadedPath = exact;
                 }
-                else if (exact.StartsWith(_allPackagesFolder, StringComparison.OrdinalIgnoreCase))
+                else if (VarRepository.Contains(_allPackagesFolder, exact))
                 {
                     info.Status = "Available";
                     info.AvailablePath = exact;

@@ -43,11 +43,11 @@ namespace VPM
                     DetectedPathText.Text = $"📝 {_selectedPath}";
                     
                     // Update manual selection title
-                    ManualSelectionTitle.Text = "✗ Or Choose a Different Folder";
+                    ManualSelectionTitle.Text = UiText.Get("OrChooseADifferentFolder");
                     
                     // Enable continue button
                     ContinueButton.IsEnabled = true;
-                    StatusText.Text = "✓ Ready to continue with detected path";
+                    StatusText.Text = UiText.Get("ReadyToContinueWithDetectedPath");
                 }
                 else
                 {
@@ -65,10 +65,10 @@ namespace VPM
                             
                             AutoDetectedPanel.Visibility = Visibility.Visible;
                             DetectedPathText.Text = $"📝 {_selectedPath}";
-                            ManualSelectionTitle.Text = "✗ Or Choose a Different Folder";
+                            ManualSelectionTitle.Text = UiText.Get("OrChooseADifferentFolder");
                             
                             ContinueButton.IsEnabled = true;
-                            StatusText.Text = "✓ Ready to continue with detected path";
+                            StatusText.Text = UiText.Get("ReadyToContinueWithDetectedPath");
                         }
                     }
                 }
@@ -105,7 +105,7 @@ namespace VPM
             // Use FolderBrowserDialog (Windows Forms) for better folder selection
             using (var dialog = new System.Windows.Forms.FolderBrowserDialog())
             {
-                dialog.Description = "Select your VaM game folder (contains VaM.exe and AddonPackages)";
+                dialog.Description = UiText.Get("SelectYourVaMGameFolderContainsVaMExe");
                 dialog.ShowNewFolderButton = false;
 
                 if (dialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
@@ -122,20 +122,20 @@ namespace VPM
 
                         // Enable continue button
                         ContinueButton.IsEnabled = true;
-                        StatusText.Text = "✓ Valid game folder selected";
+                        StatusText.Text = UiText.Get("ValidGameFolderSelected");
                     }
                     else
                     {
                         MessageBox.Show(
-                            "The selected folder doesn't appear to be a valid VaM game folder.\n\n" +
-                            "Please select the folder that contains:\n" +
+                            UiText.Get("TheSelectedFolderDoesnTAppearToBe") +
+                            UiText.Get("PleaseSelectTheFolderThatContains") +
                             "• VaM.exe\n" +
-                            "• AddonPackages folder",
-                            "Invalid Game Folder",
+                            UiText.Get("AddonPackagesFolder"),
+                            UiText.Get("InvalidGameFolder"),
                             MessageBoxButton.OK,
                             MessageBoxImage.Warning);
 
-                        StatusText.Text = "– Invalid folder selected. Please try again.";
+                        StatusText.Text = UiText.Get("InvalidFolderSelectedPleaseTryAgain");
                     }
                 }
             }
@@ -151,8 +151,8 @@ namespace VPM
             else
             {
                 MessageBox.Show(
-                    "Please select a valid VaM game folder before continuing.",
-                    "No Folder Selected",
+                    UiText.Get("PleaseSelectAValidVaMGameFolderBefore"),
+                    UiText.Get("NoFolderSelected"),
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
             }

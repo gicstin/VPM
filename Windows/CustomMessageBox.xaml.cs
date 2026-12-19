@@ -67,23 +67,23 @@ namespace VPM
             switch (buttons)
             {
                 case MessageBoxButton.OK:
-                    AddButton("OK", MessageBoxResult.OK, true);
+                    AddButton(UiText.Get("OK"), MessageBoxResult.OK, true);
                     break;
 
                 case MessageBoxButton.OKCancel:
-                    AddButton("OK", MessageBoxResult.OK, true);
-                    AddButton("Cancel", MessageBoxResult.Cancel, false, true);
+                    AddButton(UiText.Get("OK"), MessageBoxResult.OK, true);
+                    AddButton(UiText.Get("Cancel"), MessageBoxResult.Cancel, false, true);
                     break;
 
                 case MessageBoxButton.YesNo:
-                    AddButton("Yes", MessageBoxResult.Yes, true);
-                    AddButton("No", MessageBoxResult.No, false, true);
+                    AddButton(UiText.Get("Yes"), MessageBoxResult.Yes, true);
+                    AddButton(UiText.Get("No"), MessageBoxResult.No, false, true);
                     break;
 
                 case MessageBoxButton.YesNoCancel:
-                    AddButton("Yes", MessageBoxResult.Yes, true);
-                    AddButton("No", MessageBoxResult.No, false);
-                    AddButton("Cancel", MessageBoxResult.Cancel, false, true);
+                    AddButton(UiText.Get("Yes"), MessageBoxResult.Yes, true);
+                    AddButton(UiText.Get("No"), MessageBoxResult.No, false);
+                    AddButton(UiText.Get("Cancel"), MessageBoxResult.Cancel, false, true);
                     break;
             }
         }

@@ -56,7 +56,7 @@ namespace VPM.Windows
                     StatusText = "Queued",
                     StatusColor = Brushes.Gray,
                     Progress = 0,
-                    ProgressText = "Waiting to start..."
+                    ProgressText = UiText.Get("WaitingToStart")
                 };
                 
                 _downloadItems.Add(item);
@@ -188,7 +188,7 @@ namespace VPM.Windows
                     {
                         item.StatusText = "✓ Completed";
                         item.StatusColor = new SolidColorBrush(Color.FromRgb(76, 175, 80)); // Green
-                        item.ProgressText = message ?? "Download completed successfully";
+                        item.ProgressText = message ?? UiText.Get("DownloadCompletedSuccessfully");
                     }
                     else
                     {
@@ -252,7 +252,7 @@ namespace VPM.Windows
                 {
                     item.StatusText = "Cancelled";
                     item.StatusColor = Brushes.Orange;
-                    item.ProgressText = "Download cancelled";
+                    item.ProgressText = UiText.Get("DownloadCancelled");
                     item.CancelButtonVisibility = Visibility.Collapsed;
                     
                     _completedCount++;
@@ -303,15 +303,15 @@ namespace VPM.Windows
         private void OnAllDownloadsCompleted()
         {
             _allCompleted = true;
-            CancelAllButton.Content = "Clear Completed";
+            CancelAllButton.Content = UiText.Get("ClearCompleted");
             CancelAllButton.IsEnabled = true;
             UpdateCancelButtonVisibility();
         }
 
         private void CancelAllButton_Click(object sender, RoutedEventArgs e)
         {
-            // Check if button says "Clear Completed" (all downloads done)
-            if (CancelAllButton.Content.ToString() == "Clear Completed")
+            // Check if button says "清除已完成项" (all downloads done)
+            if (CancelAllButton.Content.ToString() == UiText.Get("ClearCompleted"))
             {
                 // Clear all completed/failed/cancelled items
                 var itemsToRemove = _downloadItems.Where(d => 
@@ -333,7 +333,7 @@ namespace VPM.Windows
                 if (_downloadItems.Count == 0)
                 {
                     // No items left, reset to initial state
-                    CancelAllButton.Content = "Cancel All";
+                    CancelAllButton.Content = UiText.Get("CancelAll");
                     CancelAllButton.IsEnabled = true;
                     _allCompleted = false;
                     _completedCount = 0;
@@ -342,7 +342,7 @@ namespace VPM.Windows
                 else
                 {
                     // Reset button if there are still active downloads
-                    CancelAllButton.Content = "Cancel All";
+                    CancelAllButton.Content = UiText.Get("CancelAll");
                     _allCompleted = false;
                 }
             }
@@ -406,7 +406,7 @@ namespace VPM.Windows
                     // Just update the UI - the download will be ignored when it tries to complete
                     item.StatusText = "Cancelled";
                     item.StatusColor = Brushes.Orange;
-                    item.ProgressText = "Download cancelled by user";
+                    item.ProgressText = UiText.Get("DownloadCancelledByUser");
                     
                     // Hide the cancel button - no retry option
                     item.CancelButtonVisibility = Visibility.Collapsed;
@@ -450,7 +450,7 @@ namespace VPM.Windows
         private Visibility _cancelButtonVisibility = Visibility.Visible;
         private string _cancelButtonText = "✓";
         private Brush _cancelButtonColor = new SolidColorBrush(Color.FromRgb(196, 43, 28)); // Red
-        private string _cancelButtonTooltip = "Cancel download";
+        private string _cancelButtonTooltip = UiText.Get("CancelDownload2");
 
         public event PropertyChangedEventHandler PropertyChanged;
 

@@ -454,7 +454,7 @@
                 Grid.Column="1"
                 VerticalAlignment="Center"
                 Click="Refresh_Click"
-                Content="↻  Check again"
+                Content="{DynamicResource Ui.CheckAgain}"
                 IsEnabled="{Binding NotBusy}"
                 Style="{StaticResource VpbQuietButton}" />
         </Grid>
@@ -522,7 +522,7 @@
                         Content="{Binding ReturnToLatestText}"
                         IsEnabled="{Binding NotBusy}"
                         Style="{StaticResource VpbQuietButton}"
-                        ToolTip="Stop following the pinned build and track the branch again."
+                        ToolTip="{DynamicResource Ui.StopFollowingThePinnedBuildAndTrackThe}"
                         Visibility="{Binding ReturnToLatestVisibility}" />
                 </StackPanel>
 
@@ -577,7 +577,7 @@
                 </Grid.ColumnDefinitions>
 
                 <StackPanel Grid.Column="0" VerticalAlignment="Bottom">
-                    <TextBlock Style="{StaticResource VpbSectionLabel}" Text="VERSIONS" />
+                    <TextBlock Style="{StaticResource VpbSectionLabel}" Text="{DynamicResource Ui.VERSIONS}" />
                     <TextBlock
                         Margin="0,3,0,0"
                         Foreground="{DynamicResource SecondaryTextBrush}"
@@ -598,7 +598,7 @@
                         VerticalAlignment="Center"
                         Foreground="{DynamicResource SecondaryTextBrush}"
                         FontSize="12"
-                        Text="Branch" />
+                        Text="{DynamicResource Ui.Branch}" />
                     <ComboBox
                         Width="160"
                         Height="32"
@@ -607,7 +607,7 @@
                         ItemsSource="{Binding Branches}"
                         SelectedItem="{Binding SelectedBranch, Mode=TwoWay}"
                         Style="{StaticResource VpbComboBox}"
-                        ToolTip="Each branch publishes its own builds. Switching branch clears any pin." />
+                        ToolTip="{DynamicResource Ui.EachBranchPublishesItsOwnBuildsSwitchingBranch}" />
                 </StackPanel>
 
                 <Grid
@@ -626,7 +626,7 @@
                         Foreground="{DynamicResource SecondaryTextBrush}"
                         FontSize="12"
                         IsHitTestVisible="False"
-                        Text="Filter by version or notes">
+                        Text="{DynamicResource Ui.FilterByVersionOrNotes}">
                         <TextBlock.Style>
                             <Style TargetType="TextBlock">
                                 <Setter Property="Visibility" Value="Collapsed" />
@@ -728,7 +728,7 @@
                                         Foreground="{DynamicResource SecondaryTextBrush}"
                                         FontSize="11"
                                         FontStyle="Italic"
-                                        Text="Below the rollback floor"
+                                        Text="{DynamicResource Ui.BelowTheRollbackFloor}"
                                         TextWrapping="Wrap"
                                         Visibility="{Binding BlockedVisibility}" />
                                 </Grid>
@@ -760,7 +760,7 @@
             Margin="0,14,0,0"
             Collapsed="Advanced_Collapsed"
             Expanded="Advanced_Expanded"
-            Header="Advanced"
+            Header="{DynamicResource Ui.Advanced}"
             IsExpanded="False"
             Style="{StaticResource VpbExpander}">
             <Border
@@ -791,7 +791,7 @@
                                 VerticalAlignment="Center"
                                 Foreground="{DynamicResource SecondaryTextBrush}"
                                 FontSize="12"
-                                Text="Branch" />
+                                Text="{DynamicResource Ui.Branch}" />
                             <ComboBox
                                 Width="190"
                                 Height="34"
@@ -801,14 +801,14 @@
                                 ItemsSource="{Binding Branches}"
                                 SelectedItem="{Binding SelectedBranch, Mode=TwoWay}"
                                 Style="{StaticResource VpbComboBox}"
-                                ToolTip="Each branch publishes its own builds. Switching branch clears any pin." />
+                                ToolTip="{DynamicResource Ui.EachBranchPublishesItsOwnBuildsSwitchingBranch}" />
                         </StackPanel>
 
                         <CheckBox
                             Grid.Column="1"
                             Margin="24,0,0,0"
                             VerticalAlignment="Center"
-                            Content="Force reinstall — rewrite every patch file even when the checksum already matches"
+                            Content="{DynamicResource Ui.ForceReinstallRewriteEveryPatchFileEvenWhen}"
                             IsChecked="{Binding ForceReinstall}"
                             IsEnabled="{Binding NotBusy}"
                             Style="{StaticResource VpbCheckBox}" />
@@ -826,15 +826,15 @@
                                 Margin="0,0,10,0"
                                 VerticalAlignment="Center"
                                 Click="Repair_Click"
-                                Content="Reinstall current build"
+                                Content="{DynamicResource Ui.ReinstallCurrentBuild}"
                                 IsEnabled="{Binding NotBusy}"
                                 Style="{StaticResource VpbQuietButton}"
-                                ToolTip="Re-fetch every file for the ref this install follows. Use this to repair a damaged or half-applied install." />
+                                ToolTip="{DynamicResource Ui.ReFetchEveryFileForTheRefThis}" />
                             <Button
                                 Height="34"
                                 VerticalAlignment="Center"
                                 Click="CopyReport_Click"
-                                Content="Copy report"
+                                Content="{DynamicResource Ui.CopyReport}"
                                 Style="{StaticResource VpbQuietButton}" />
                         </StackPanel>
                     </Grid>
@@ -849,14 +849,14 @@
                             Grid.Row="0"
                             Margin="0,0,0,6"
                             Style="{StaticResource VpbSectionLabel}">
-                            <Run Text="FILES" />
+                            <Run Text="{DynamicResource Ui.FILES}" />
                             <Run Foreground="{DynamicResource SecondaryTextBrush}" Text="  —  " />
                             <Run Text="{Binding FileTotal, Mode=OneWay}" />
-                            <Run Text="total," />
+                            <Run Text="{DynamicResource Ui.Total}" />
                             <Run Text="{Binding FileMissing, Mode=OneWay}" />
-                            <Run Text="missing," />
+                            <Run Text="{DynamicResource Ui.Missing2}" />
                             <Run Text="{Binding FileOutdated, Mode=OneWay}" />
-                            <Run Text="outdated" />
+                            <Run Text="{DynamicResource Ui.Outdated}" />
                         </TextBlock>
 
                         <DataGrid
@@ -895,7 +895,7 @@
                                 </Style>
                             </DataGrid.CellStyle>
                             <DataGrid.Columns>
-                                <DataGridTemplateColumn Width="90" Header="Status">
+                                <DataGridTemplateColumn Width="90" Header="{DynamicResource Ui.Status}">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBlock
@@ -910,19 +910,19 @@
                                 <DataGridTextColumn
                                     Width="*"
                                     Binding="{Binding RelativePath}"
-                                    Header="Path" />
+                                    Header="{DynamicResource Ui.Path2}" />
                                 <DataGridTextColumn
                                     Width="200"
                                     Binding="{Binding Reason}"
-                                    Header="Reason" />
+                                    Header="{DynamicResource Ui.Reason}" />
                                 <DataGridTextColumn
                                     Width="180"
                                     Binding="{Binding ExpectedSha}"
-                                    Header="Expected" />
+                                    Header="{DynamicResource Ui.Expected}" />
                                 <DataGridTextColumn
                                     Width="180"
                                     Binding="{Binding LocalSha}"
-                                    Header="Local" />
+                                    Header="{DynamicResource Ui.Local}" />
                             </DataGrid.Columns>
                         </DataGrid>
                     </Grid>
@@ -943,7 +943,7 @@
                                 VerticalAlignment="Center"
                                 Foreground="{DynamicResource SecondaryTextBrush}"
                                 FontSize="12"
-                                Text="Removing the patch restores the files VPB replaced and deletes the ones it added."
+                                Text="{DynamicResource Ui.RemovingThePatchRestoresTheFilesVPBReplaced}"
                                 TextWrapping="Wrap" />
                             <Button
                                 x:Name="UninstallButton"
@@ -951,7 +951,7 @@
                                 Margin="16,0,0,0"
                                 VerticalAlignment="Center"
                                 Click="Uninstall_Click"
-                                Content="Uninstall VPB"
+                                Content="{DynamicResource Ui.UninstallVPB}"
                                 IsEnabled="{Binding NotBusy}"
                                 Style="{StaticResource VpbDangerButton}"
                                 Visibility="{Binding UninstallVisibility}" />
@@ -998,14 +998,14 @@
                     MinWidth="110"
                     Margin="0,0,10,0"
                     Click="Stop_Click"
-                    Content="Stop"
+                    Content="{DynamicResource Ui.Stop}"
                     Style="{StaticResource VpbQuietButton}"
                     Visibility="{Binding ProgressVisibility}" />
                 <Button
                     x:Name="CloseButton"
                     MinWidth="110"
                     Click="Close_Click"
-                    Content="Close"
+                    Content="{DynamicResource Ui.Close}"
                     Style="{StaticResource VpbQuietButton}" />
             </StackPanel>
         </Grid>

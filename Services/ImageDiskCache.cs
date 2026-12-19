@@ -62,7 +62,7 @@ namespace VPM.Services
         {
             // Use AppData for cache storage (same folder as metadata cache)
             var appDataPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-            _cacheDirectory = Path.Combine(appDataPath, "VPM", "Cache");
+            _cacheDirectory = Path.Combine(appDataPath, "VPM-zhCN", "Cache");
             _cacheFilePath = Path.Combine(_cacheDirectory, "PackageImages.cache");
             
             if (!Directory.Exists(_cacheDirectory))
